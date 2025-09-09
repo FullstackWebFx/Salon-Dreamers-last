@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Salon Dreamers — Gift Cards & Shop</title>
+  <meta name="description" content="Подарункові карти, сертифікати та товари Salon Dreamers — миттєва доставка e-gift, стильні пакети, запис до барберів.">
+  <!-- Normalize -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700;800&family=Montserrat:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Tailwind CDN (utilities) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Swiper / AOS / SimpleLightbox / Splide CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.12.1/simple-lightbox.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.0.7/dist/css/splide.min.css">
+
+  <style>
+    :root{
+      --accent: #b57445;
+      --bg-dark: #0b0b0b;
+      --muted: #bdbdbd;
+      --card-radius: 14px;
+      --btn-radius: 8px;
+      --max-width: 1200px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: "Inter", "Source Sans 3", system-ui, -apple-system, "Montserrat", sans-serif;
+      background:var(--bg-dark);
+      color:#f5f5f5;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* Fullscreen background video (site-wide) */
+    .video-bg{
+      position:fixed;
+      inset:0;
+      z-index:-4;
+      overflow:hidden;
+      background: #000;
+    }
+    .video-bg video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter: contrast(.95) brightness(.45) saturate(.95);
+    }
+    .bg-overlay{
+      position:fixed;
+      inset:0;
+      z-index:-3;
+      background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.7) 70%);
+    }
+
+    /* Header */
+    .site-header{
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.12));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      transition: transform .45s cubic-bezier(.2,.9,.2,1), box-shadow .3s;
+    }
+    .site-header.hidden { transform: translateY(-110%); box-shadow:none; }
+    .site-header.show { transform: translateY(0); box-shadow: 0 8px 40px rgba(0,0,0,0.6); }
+
+    .container{ max-width: var(--max-width); margin: 0 auto; padding: 18px; }
+
+    /* Hero */
+    .hero{
+      min-height: 88vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 4.5rem 18px;
+      text-align:center;
+    }
+    .hero-card{
+      width:100%;
+      max-width:1100px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding: 40px;
+      border-radius: 18px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.7);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .hero-title{
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem,4.2vw,3.8rem);
+      margin:0;
+      color:#fff;
+      line-height:1.02;
+      letter-spacing:-0.02em;
+      font-weight:700;
+      text-shadow: 0 8px 40px rgba(0,0,0,0.7);
+    }
+    .hero-sub{
+      margin-top:12px;
+      color:#e9e9e9;
+      font-size: clamp(1rem,1.4vw,1.2rem);
+    }
+    .hero-quote{
+      margin-top:18px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.2rem,1.8vw,2rem);
+      color:#fff;
+      border-left:4px solid rgba(255,255,255,0.06);
+      padding-left:14px;
+      display:inline-block;
+    }
+
+    /* Grid for cards */
+    .cards-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 20px;
+      align-items:stretch;
+    }
+
+    /* Generic card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--card-radius);
+      padding: 16px;
+      min-height: 320px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+      overflow:hidden;
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .card:hover{ transform: translateY(-8px); box-shadow: 0 22px 70px rgba(0,0,0,0.75); }
+
+    .card .media{
+      height:180px;
+      border-radius:10px;
+      overflow:hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+      display:flex; align-items:center; justify-content:center;
+    }
+    .card .media img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .card h3{ margin:10px 0 6px; font-family:"Montserrat",sans-serif; font-weight:700; color:#fff; font-size:1.05rem; }
+    .card p.small{ color:var(--muted); margin:0; }
+
+    /* Staff square cards */
+    .staff-card{
+      aspect-ratio: 1/1;
+      display:flex;
+      flex-direction:column;
+      padding:0;
+      border-radius: var(--card-radius);
+      overflow:hidden;
+      position:relative;
+    }
+    .staff-card .staff-media{ height:100%; width:100%; display:block; object-fit:cover; }
+    .staff-overlay{
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      padding:18px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 20%, rgba(0,0,0,0.6) 75%);
+    }
+    .staff-name{ font-family:"Montserrat",sans-serif; font-weight:700; font-size:1.1rem; color:#fff; margin:0; }
+    .staff-role{ color:var(--muted); margin-top:6px; font-size:.95rem; }
+
+    /* Buttons (square-ish with small radius) */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:10px 16px;
+      border-radius: var(--btn-radius);
+      min-width: 140px;
+      cursor:pointer;
+      user-select:none;
+      font-weight:700;
+      border: none;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{ background: var(--accent); color:#fff; }
+    .btn-secondary{ background: transparent; color:#fff; border:1px solid rgba(255,255,255,0.07); }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,0.7);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:90;
+      padding:20px;
+    }
+    .modal-backdrop.open{ display:flex; }
+    .modal{
+      width: min(980px, 98%);
+      max-height: 90vh;
+      overflow:auto;
+      background: linear-gradient(180deg, #0b0b0b, #0f0f0f);
+      border-radius: 12px;
+      padding:22px;
+      box-shadow: 0 18px 80px rgba(0,0,0,0.8);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .modal .modal-header{ display:flex; justify-content:space-between; gap:10px; align-items:center; }
+    .modal .modal-body{ margin-top:12px; color:#eaeaea; }
+    .modal .section-title{ font-weight:700; margin-top:16px; color:#fff; }
+
+    /* Table */
+    .services-table{ width:100%; border-collapse:collapse; margin-top:10px; font-size:0.98rem; }
+    .services-table th, .services-table td{ padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.03); text-align:left; }
+    .services-table th{ background: rgba(255,255,255,0.02); color:#ddd; font-weight:700; }
+
+    /* Form controls, black selects */
+    .form-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top:10px; }
+    .form-control{ flex:1 1 220px; display:flex; flex-direction:column; }
+    .form-control label{ color:var(--muted); font-size:.9rem; margin-bottom:6px; }
+    .form-control input, .form-control textarea, .form-control select{
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02);
+      color:#fff;
+      outline:none;
+      min-height:44px;
+    }
+    .form-control select{ background:#000; color:#fff; }
+    .form-control textarea{ min-height:100px; resize:vertical; }
+
+    /* Footer */
+    footer{ margin-top:36px; padding:36px 0; border-top:1px solid rgba(255,255,255,0.03); color:var(--muted); }
+
+    /* Accessibility focus */
+    .btn:focus, .form-control input:focus, .form-control select:focus { outline: 3px solid rgba(181,116,69,0.18); outline-offset: 2px; }
+
+    @media (max-width:900px){
+      .hero{ padding: 3rem 14px; }
+      .card .media{ height:160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Video background (must be in img/vid.mp4) -->
+  <div class="video-bg" aria-hidden="true">
+    <video id="bgVideo" autoplay muted loop playsinline>
+      <source src="img/vid.mp4" type="video/mp4">
+      <!-- fallback static bg -->
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a href="#" style="text-decoration:none;color:#fff;">
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.4rem;">Salon Dreamers</div>
+          <div style="font-size:0.8rem;color:var(--muted);">Подаруйте красу — виберіть релакс</div>
+        </a>
+      </div>
+      <nav style="display:flex;align-items:center;gap:12px;">
+        <a href="#services" style="color:var(--muted);text-decoration:none;">Послуги</a>
+        <a href="#gift" style="color:var(--muted);text-decoration:none;">Подарунки</a>
+        <a href="#team" style="color:var(--muted);text-decoration:none;">Команда</a>
+        <a href="#contact" style="color:var(--muted);text-decoration:none;">Контакти</a>
+        <button class="btn btn-primary" onclick="document.getElementById('gift').scrollIntoView({behavior:'smooth'})">Купити подарункову карту</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- Hero -->
+    <section class="hero" role="region" aria-label="Hero">
+      <div class="hero-card" data-aos="fade-up" data-aos-duration="900">
+        <h1 class="hero-title">Подарункові карти Salon Dreamers — подаруйте час, що перетворює</h1>
+        <p class="hero-sub">Електронні e-gift, стильні паперові картки та преміум-набори. Персоналізація, доставка та корпоративні рішення — все, щоб ваш подарунок став подією.</p>
+        <div class="hero-quote">«Подарунок — це увага, увага — це турбота. Даруйте турботу професіоналів.»</div>
+
+        <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;">
+          <button class="btn btn-primary" onclick="document.getElementById('gift').scrollIntoView({behavior:'smooth'})">Подарувати мрію</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('team').scrollIntoView({behavior:'smooth'})">Знайти барбера</button>
+        </div>
+
+        <div style="margin-top:14px;color:var(--muted);">Швидка доставка e-gift на email • Друковані картки з доставкою • Преміум-пакети</div>
+      </div>
+    </section>
+
+    <!-- Quick selection -->
+    <section id="gift" class="container" style="margin-top:28px;">
+      <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;margin-bottom:12px;">Подарункові карти та набори — швидкий вибір</h2>
+      <div class="cards-grid">
+        <!-- E-Gift -->
+        <article class="card" data-aos="fade-up">
+          <div class="media"><img src="img/xx1.webp" alt="e-gift placeholder" /></div>
+          <div>
+            <h3>Digital E-Gift — 1000 ₴</h3>
+            <p class="small">Миттєве надсилання на email або SMS. Ідеально для last-minute подарунків.</p>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:12px;">
+            <button class="btn btn-primary" onclick="openBuyModal('E-Gift',1000)">Купити e-Gift</button>
+            <button class="btn btn-secondary" onclick="openGiftDetails('E-Gift')">Детальніше</button>
+          </div>
+        </article>
+
+        <!-- Printed -->
+        <article class="card" data-aos="fade-up">
+          <div class="media"><img src="img/pa2.jpg" alt="printed card placeholder" /></div>
+          <div>
+            <h3>Printed Gift Card — від 1200 ₴</h3>
+            <p class="small">Елегантна картка в конверті. Можлива доставка кур'єром з пакуванням.</p>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:12px;">
+            <button class="btn btn-primary" onclick="openBuyModal('Printed',1500)">Замовити друковану</button>
+            <button class="btn btn-secondary" onclick="openGiftDetails('Printed')">Детальніше</button>
+          </div>
+        </article>
+
+        <!-- Premium Box -->
+        <article class="card" data-aos="fade-up">
+          <div class="media"><img src="img/pa3.jpg" alt="premium box placeholder" /></div>
+          <div>
+            <h3>Premium Box — 4000 ₴</h3>
+            <p class="small">Розкішна коробка з карткою, міні-засобом та ароматичним саше.</p>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:12px;">
+            <button class="btn btn-primary" onclick="openBuyModal('Premium Box',4000)">Замовити коробку</button>
+            <button class="btn btn-secondary" onclick="openGiftDetails('Premium Box')">Детальніше</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Filters and product grid (Shop) -->
+    <section class="container" style="margin-top:36px;">
+      <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;">
+        <aside style="width:320px; background:rgba(255,255,255,0.02); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);">
+          <h4 style="margin:0 0 10px 0;">Фільтри</h4>
+          <div style="margin-bottom:10px;">
+            <label style="color:var(--muted);display:block;margin-bottom:6px;">Категорія</label>
+            <select style="width:100%;padding:10px;border-radius:8px;background:#000;color:#fff;border:1px solid rgba(255,255,255,0.06);">
+              <option value="">Усі</option>
+              <option>e-Gift</option>
+              <option>Printed</option>
+              <option>Premium Box</option>
+              <option>Абонементи</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label style="color:var(--muted);display:block;margin-bottom:6px;">Бюджет</label>
+            <select style="width:100%;padding:10px;border-radius:8px;background:#000;color:#fff;border:1px solid rgba(255,255,255,0.06);">
+              <option>До 1000 ₴</option>
+              <option>1000–3000 ₴</option>
+              <option>3000+ ₴</option>
+            </select>
+          </div>
+
+          <div style="margin-top:12px;">
+            <button class="btn btn-primary" onclick="alert('Фільтр застосовано (демо).')">Показати</button>
+          </div>
+        </aside>
+
+        <div style="flex:1 1 600px;">
+          <h3 style="margin-top:0;">Товари в магазині</h3>
+          <div class="cards-grid" style="margin-top:12px;">
+            <!-- Product 1 -->
+            <article class="card" data-aos="fade-up">
+              <div class="media"><img src="img/xz1.webp" alt="product placeholder 1" /></div>
+              <div>
+                <h3>Подарункова карта — 500 ₴</h3>
+                <p class="small">Малий подарунок з великим враженням. Підходить для знайомих чи колег.</p>
+              </div>
+              <div style="display:flex;gap:12px;margin-top:12px;">
+                <button class="btn btn-primary" onclick="openBuyModal('GC-500',500)">Купити</button>
+                <button class="btn btn-secondary" onclick="openGiftDetails('GC-500')">Детальніше</button>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="card" data-aos="fade-up">
+              <div class="media"><img src="img/xz2.webp" alt="product placeholder 2" /></div>
+              <div>
+                <h3>Абонемент «3 заходи» — 2500 ₴</h3>
+                <p class="small">Три обрані процедури протягом року. Ідеальний подарунок для постійних клієнтів.</p>
+              </div>
+              <div style="display:flex;gap:12px;margin-top:12px;">
+                <button class="btn btn-primary" onclick="openBuyModal('SUB-3',2500)">Купити</button>
+                <button class="btn btn-secondary" onclick="openGiftDetails('SUB-3')">Детальніше</button>
+              </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="card" data-aos="fade-up">
+              <div class="media"><img src="img/xz3.webp" alt="product placeholder 3" /></div>
+              <div>
+                <h3>Набір догляду — 1200 ₴</h3>
+                <p class="small">Міні-набір: масло для бороди + бальзам. Ідеально доповнення до картки.</p>
+              </div>
+              <div style="display:flex;gap:12px;margin-top:12px;">
+                <button class="btn btn-primary" onclick="openBuyModal('KIT-1200',1200)">Купити</button>
+                <button class="btn btn-secondary" onclick="openGiftDetails('KIT-1200')">Детальніше</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services examples (cards like images with buttons on top) -->
+    <section id="services" class="container" style="margin-top:36px;">
+      <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;margin-bottom:12px;">Популярні послуги</h2>
+      <div class="cards-grid">
+        <article class="staff-card card" data-aos="fade-up">
+          <div class="media"><img src="img/ps1.webp" alt="service 1" /></div>
+          <div class="staff-overlay">
+            <div>
+              <div class="staff-name">Класична стрижка</div>
+              <div class="staff-role">45 хв • Від 650 ₴</div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;">
+              <button class="btn btn-secondary" onclick="openServiceDetails('Класична стрижка')">Детальніше</button>
+              <button class="btn btn-primary" onclick="openBookingModal('Класична стрижка')">Записатись</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="staff-card card" data-aos="fade-up">
+          <div class="media"><img src="img/ps2.jpg" alt="service 2" /></div>
+          <div class="staff-overlay">
+            <div>
+              <div class="staff-name">Фейд + борода</div>
+              <div class="staff-role">60 хв • Від 900 ₴</div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;">
+              <button class="btn btn-secondary" onclick="openServiceDetails('Фейд + борода')">Детальніше</button>
+              <button class="btn btn-primary" onclick="openBookingModal('Фейд + борода')">Записатись</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="staff-card card" data-aos="fade-up">
+          <div class="media"><img src="img/ps3.jpg" alt="service 3" /></div>
+          <div class="staff-overlay">
+            <div>
+              <div class="staff-name">Гоління з гарячим рушником</div>
+              <div class="staff-role">40 хв • 500 ₴</div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;">
+              <button class="btn btn-secondary" onclick="openServiceDetails('Гоління з гарячим рушником')">Детальніше</button>
+              <button class="btn btn-primary" onclick="openBookingModal('Гоління з гарячим рушником')">Записатись</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TEAM (male staff only) -->
+    <section id="team" class="container" style="margin-top:42px;">
+      <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;margin-bottom:8px;">Наша команда барберів</h2>
+      <p class="muted">Професіонали, які створюють стиль, впевненість і комфорт. На кожній карточці — кнопки "Детальніше" та "Записатись".</p>
+
+      <div class="cards-grid" style="margin-top:14px;">
+        <!-- Barber 1 -->
+        <article class="staff-card card" data-aos="fade-up" aria-labelledby="barber-andriy">
+          <div class="media"><img src="img/gg1.png" alt="Andriy - placeholder" /></div>
+          <div class="staff-overlay">
+            <div>
+              <div id="barber-andriy" class="staff-name">Андрій Коваленко</div>
+              <div class="staff-role">Головний барбер • 12 років досвіду</div>
+              <p class="muted" style="margin-top:8px;">Спеціалізація: класичні техніки, фейд, оформлення бороди. Любить персональний підхід та точність.</p>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;">
+              <button class="btn btn-secondary" onclick="openStaffDetails('andriy')">Детальніше</button>
+              <button class="btn btn-primary" onclick="openBookingModal('Сесія з Андрієм')">Записатись</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Barber 2 -->
+        <article class="staff-card card" data-aos="fade-up" aria-labelledby="barber-maksym">
+          <div class="media"><img src="img/gg2.png" alt="Maksym - placeholder" /></div>
+          <div class="staff-overlay">
+            <div>
+              <div id="barber-maksym" class="staff-name">Максим Гнатенко</div>
+              <div class="staff-role">Барбер • Колорист бороди • 8 років</div>
+              <p class="muted" style="margin-top:8px;">Експерт у текстуруванні та сучасних силуетах. Працьовитий та креативний.</p>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;">
+              <button class="btn btn-secondary" onclick="openStaffDetails('maksym')">Детальніше</button>
+              <button class="btn btn-primary" onclick="openBookingModal('Сесія з Максимом')">Записатись</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Barber 3 -->
+        <article class="staff-card card" data-aos="fade-up" aria-labelledby="barber-oleksii">
+          <div class="media"><img src="img/gg3.png" alt="Oleksii - placeholder" /></div>
+          <div class="staff-overlay">
+            <div>
+              <div id="barber-oleksii" class="staff-name">Олексій Мельник</div>
+              <div class="staff-role">Барбер • Викладач • 10 років</div>
+              <p class="muted" style="margin-top:8px;">Майстер класичних стрижок та гоління, проводить тренінги для команди.</p>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;">
+              <button class="btn btn-secondary" onclick="openStaffDetails('oleksii')">Детальніше</button>
+              <button class="btn btn-primary" onclick="openBookingModal('Сесія з Олексієм')">Записатись</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Extended team info block -->
+      <article style="margin-top:20px;background:rgba(255,255,255,0.02);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);">
+        <h3 style="margin-top:0;">Про наших барберів</h3>
+        <p class="muted">Наша команда проходить регулярне навчання — від класичних технік до сучасних трендів. Ми дотримуємося високих стандартів гігієни, надаємо персональні консультації та створюємо образи, які працюють у житті клієнта.</p>
+        <ul style="color:#e9e9e9;margin-top:8px;">
+          <li><strong>Індивідуальний підхід</strong> — аналіз стилю життя та рекомендації по догляду.</li>
+          <li><strong>Гарантія результату</strong> — корекція в межах тижня за потреби.</li>
+          <li><strong>Сертифікати</strong> — усі майстри сертифіковані та регулярно підвищують кваліфікацію.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- FAQ & Policies -->
+    <section class="container" style="margin-top:36px;">
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;">
+        <div style="background:rgba(255,255,255,0.02);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);">
+          <h3 style="margin-top:0;">Питання та відповіді (FAQ)</h3>
+          <div style="margin-top:8px;">
+            <p class="muted"><strong>Чи можна повернути подарункову карту?</strong> Ні, подарункові карти не підлягають поверненню після активації. Невикористані кошти зберігаються на балансі карти.</p>
+            <p class="muted"><strong>Термін дії картки?</strong> 12 місяців з дати покупки. Для корпоративних замовлень умови можуть бути індивідуальними.</p>
+            <p class="muted"><strong>Що робити, якщо e-mail не прийшов?</strong> Перевірте спам, потім напишіть support@salondreamers.ua або зателефонуйте +380 (99) 123-4567.</p>
+          </div>
+        </div>
+
+        <aside style="background:rgba(255,255,255,0.02);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);">
+          <h4 style="margin-top:0;">Політики</h4>
+          <p class="muted">Подарункова карта — не грошовий еквівалент. Не підлягає обміну на готівку. При втраті — звертайтесь у салон з підтвердженням покупки для можливого відновлення.</p>
+          <div style="margin-top:10px;">
+            <button class="btn btn-primary" onclick="alert('Перехід до повних умов (демо).')">Повні умови</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container" style="margin-top:40px;">
+      <div style="background:linear-gradient(180deg, rgba(11,11,11,0.4), rgba(11,11,11,0.6)); padding:24px; border-radius:12px; display:flex;align-items:center;gap:20px;">
+        <div style="flex:1;">
+          <h2 style="margin:0;font-family:'Playfair Display',serif;">Подаруйте релакс — купіть подарункову карту зараз</h2>
+          <p class="muted" style="margin-top:8px;">Миттєва e-gift або елегантна паперова карта з доставкою. Персоналізація та преміум-пакування доступні.</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" onclick="document.getElementById('gift').scrollIntoView({behavior:'smooth'})">Купити зараз</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact">
+      <div class="container" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;">
+        <div style="flex:1 1 320px;">
+          <h3 style="margin:0;font-family:'Montserrat',sans-serif;">Salon Dreamers</h3>
+          <p class="muted">Адреса: м. Київ, вул. Прикладна, 1 • Тел.: +380 (99) 123-4567 • Email: support@salondreamers.ua</p>
+          <div style="margin-top:10px;">
+            <a href="#" style="color:var(--muted);margin-right:8px;"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" style="color:var(--muted);margin-right:8px;"><i class="fa-brands fa-facebook"></i></a>
+          </div>
+        </div>
+
+        <div style="flex:1 1 320px;">
+          <h4 style="margin:0 0 8px 0;">Підписка</h4>
+          <p class="muted">Отримуйте знижки та новини — 5% на перше замовлення при підписці.</p>
+          <form onsubmit="event.preventDefault(); alert('Дякуємо! Підписка оформлена (демо).');">
+            <div style="display:flex;gap:8px;">
+              <input type="email" placeholder="Ваш email" required style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:#0b0b0b;color:#fff;">
+              <button class="btn btn-primary" type="submit">Підписатися</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div style="text-align:center;color:var(--muted);padding:16px;border-top:1px solid rgba(255,255,255,0.02);">© Salon Dreamers, 2025</div>
+    </footer>
+  </main>
+
+  <!-- MODALS -->
+  <!-- Generic modal backdrop -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal" id="modalContent" role="document" aria-live="polite">
+      <div class="modal-header">
+        <div>
+          <div id="modalTitle" style="font-weight:700;font-size:1.12rem;"></div>
+          <div id="modalSubtitle" style="color:var(--muted);font-size:.95rem;"></div>
+        </div>
+        <div>
+          <button class="btn btn-secondary" onclick="closeModal()">Закрити</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Booking modal (form) -->
+  <div id="bookingBackdrop" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal" role="document" aria-live="polite">
+      <div class="modal-header">
+        <div>
+          <div id="bookingTitle" style="font-weight:700;font-size:1.12rem;">Записатись</div>
+          <div id="bookingSubtitle" style="color:var(--muted);font-size:.95rem;">Заповніть форму, щоб забронювати візит</div>
+        </div>
+        <div>
+          <button class="btn btn-secondary" onclick="closeBooking()">Закрити</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <form id="bookingForm" onsubmit="handleBooking(event)">
+          <div class="form-row">
+            <div class="form-control">
+              <label for="bk_name">Ім'я</label>
+              <input id="bk_name" name="name" type="text" placeholder="Ваше ім'я" required>
+            </div>
+            <div class="form-control">
+              <label for="bk_phone">Телефон</label>
+              <input id="bk_phone" name="phone" type="tel" placeholder="+380 (__) ___-__-__" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-control">
+              <label for="bk_email">Email</label>
+              <input id="bk_email" name="email" type="email" placeholder="name@example.com">
+            </div>
+            <div class="form-control">
+              <label for="bk_service">Оберіть послугу</label>
+              <select id="bk_service" name="service" required>
+                <option value="">— Оберіть послугу —</option>
+                <option>Класична стрижка (45 хв)</option>
+                <option>Фейд + борода (60 хв)</option>
+                <option>Гоління з гарячим рушником (40 хв)</option>
+                <option>Преміум-пакет (120 хв)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-control">
+              <label for="bk_date">Дата та час</label>
+              <input id="bk_date" name="datetime" type="datetime-local" required>
+            </div>
+            <div class="form-control">
+              <label for="bk_barber">Бажаний барбер</label>
+              <select id="bk_barber" name="barber">
+                <option value="">— Будь-хто —</option>
+                <option>Андрій Коваленко</option>
+                <option>Максим Гнатенко</option>
+                <option>Олексій Мельник</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-control" style="flex:1 1 100%;">
+              <label for="bk_notes">Додаткова інформація</label>
+              <textarea id="bk_notes" name="notes" placeholder="Наприклад: алергії, побажання щодо зачіски..."></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px;align-items:center;">
+            <button type="submit" class="btn btn-primary">Підтвердити запис</button>
+            <button type="button" class="btn btn-secondary" onclick="closeBooking()">Скасувати</button>
+            <div style="margin-left:auto;color:var(--muted);font-size:.9rem;">Оплата: на місці або онлайн</div>
+          </div>
+
+          <div style="margin-top:14px;color:var(--muted);font-size:.95rem;">
+            <strong>FAQ перед записом:</strong>
+            <p style="margin:6px 0 0;">1) Підтвердження — менеджер з вами зв'яжеться. 2) Перенесення — не пізніше ніж за 12 годин.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CDNs for JS libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.13/bundled/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.12.1/simple-lightbox.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/imask/6.4.2/imask.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.9/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.0.7/dist/js/splide.min.js"></script>
+  <script src="https://unpkg.com/alpinejs@3.12.0/dist/cdn.min.js" defer></script>
+  <!-- Optional frameworks (UMD) -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/vue@3.3.4/dist/vue.global.prod.js"></script>
+
+  <script>
+    // Header hide/show
+    (function(){
+      let lastY = window.scrollY;
+      const header = document.getElementById('siteHeader');
+      header.classList.add('show');
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > lastY && y > 120) { header.classList.remove('show'); header.classList.add('hidden'); }
+        else { header.classList.remove('hidden'); header.classList.add('show'); }
+        lastY = y;
+      });
+    })();
+
+    // AOS init
+    AOS.init({ once:true, duration:700 });
+
+    // Modal & booking handlers
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+
+    function openModal(title, subtitle, htmlContent){
+      modalTitle.innerText = title || '';
+      modalSubtitle.innerText = subtitle || '';
+      modalBody.innerHTML = htmlContent || '';
+      modalBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){ modalBackdrop.classList.remove('open'); modalBody.innerHTML=''; document.body.style.overflow=''; }
+
+    const bookingBackdrop = document.getElementById('bookingBackdrop');
+    function openBookingModal(service){
+      document.getElementById('bookingTitle').innerText = 'Запис: ' + (service || '');
+      document.getElementById('bk_service').value = service || '';
+      bookingBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeBooking(){ bookingBackdrop.classList.remove('open'); document.body.style.overflow=''; }
+
+    // Mask phone input
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const maskInput = document.getElementById('bk_phone');
+        if(maskInput) IMask(maskInput, { mask: '+{380} (00) 000-00-00' });
+      } catch(e){}
+      // Pause background video on small screens to save data
+      try {
+        const v = document.getElementById('bgVideo');
+        if(innerWidth < 700) v.pause();
+      } catch(e){}
+    });
+
+    // Functions to open specific modals (staff, service, gifts)
+    function openStaffDetails(id){
+      let html = '';
+      if(id === 'andriy'){
+        html = staffTemplate({
+          name: 'Андрій Коваленко',
+          title: 'Головний барбер — 12 років досвіду',
+          bio: `Андрій - майстер класичних технік та сучасних фейдів. Проводить тренінги для барберів, бере участь у міжнародних фестивалях. Філософія роботи: "Форма має підкреслювати індивідуальність".`,
+          services: [
+            {name:'Класична чоловіча стрижка', time:'45 хв', price:'650 ₴'},
+            {name:'Фейд + оформлення бороди', time:'60 хв', price:'900 ₴'},
+            {name:'Гоління з гарячим рушником', time:'40 хв', price:'500 ₴'},
+            {name:'Преміум-пакет: стрижка + гоління + масаж', time:'110 хв', price:'1600 ₴'}
+          ],
+          faq: [
+            {q:'Чи можна прийти без запису?', a:'Можливо, але краще запланувати візит заздалегідь, особливо у вихідні.'},
+            {q:'Чи робите ви корекцію після першого візиту?', a:'Так, за потреби — протягом 7 днів можливе корегування.'}
+          ],
+          reviews: [
+            'Андрій зробив ідеальний фейд — рекомендую! — Олександр',
+            'Точність та увага — я завжди повертаюсь. — Ігор'
+          ]
+        });
+      } else if(id === 'maksym'){
+        html = staffTemplate({
+          name: 'Максим Гнатенко',
+          title: 'Барбер • Колорист бороди — 8 років досвіду',
+          bio: `Максим створює сучасні силуети і працює з текстурами та фарбуванням бороди. Бере участь у локальних конкурсах.`,
+          services: [
+            {name:'Текстурування + стайлінг', time:'50 хв', price:'750 ₴'},
+            {name:'Базовий фейд', time:'45 хв', price:'700 ₴'},
+            {name:'Фарбування бороди', time:'40 хв', price:'600 ₴'}
+          ],
+          faq: [
+            {q:'Чи робите ви hair-design?', a:'Так, за попереднім погодженням ескізу.'},
+            {q:'Яку довжину бороди ви обробляєте?', a:'Працюємо з будь-якою довжиною, попередня оцінка безкоштовна.'}
+          ],
+          reviews: [
+            'Максим — майстер своєї справи. — Роман',
+            'Чудова робота з бородою. — Павло'
+          ]
+        });
+      } else {
+        html = staffTemplate({
+          name: 'Олексій Мельник',
+          title: 'Барбер • Викладач — 10 років досвіду',
+          bio: `Олексій — експерт класичних технік. Проводить індивідуальні консультації по стилю та догляду.`,
+          services: [
+            {name:'Класична стрижка (shear)', time:'50 хв', price:'700 ₴'},
+            {name:'Короткий фейд + оформлення бороди', time:'55 хв', price:'850 ₴'},
+            {name:'Гоління з гарячим рушником', time:'40 хв', price:'500 ₴'}
+          ],
+          faq: [
+            {q:'Чи даєте поради по догляду вдома?', a:'Так, кожен клієнт отримує рекомендації.'},
+            {q:'Чи можна замовити виїзний сервіс?', a:'Так, для корпоративів або весіль — за домовленістю.'}
+          ],
+          reviews: [
+            'Висока культура обслуговування — Дмитро',
+            'Професіонал своєї справи — Сергій'
+          ]
+        });
+      }
+      openModal('Інформація про барбера', 'Біографія • Послуги • Відгуки • FAQ', html);
+    }
+
+    function staffTemplate(data){
+      let servicesRows = data.services.map(s => `<tr><td>${s.name}</td><td>${s.time}</td><td style="font-weight:700">${s.price}</td></tr>`).join('');
+      let faqHtml = data.faq.map(f => `<p style="margin:6px 0;"><strong>${f.q}</strong><br><span class="muted">${f.a}</span></p>`).join('');
+      let reviewsHtml = data.reviews.map(r => `<li style="color:#e9e9e9;margin-bottom:6px;">${r}</li>`).join('');
+      return `
+        <div>
+          <h3 style="margin-top:0;">${data.name}</h3>
+          <div style="color:var(--muted);margin-bottom:8px;">${data.title}</div>
+          <p style="color:#e9e9e9;">${data.bio}</p>
+
+          <div class="section-title">Послуги та ціни</div>
+          <table class="services-table" role="table">
+            <thead><tr><th>Послуга</th><th>Тривалість</th><th>Ціна</th></tr></thead>
+            <tbody>
+              ${servicesRows}
+            </tbody>
+          </table>
+
+          <div class="section-title">FAQ</div>
+          <div>${faqHtml}</div>
+
+          <div class="section-title">Відгуки</div>
+          <ul style="margin-top:8px;">${reviewsHtml}</ul>
+
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <button class="btn btn-primary" onclick="openBookingModal('${data.name} — запис')">Записатись</button>
+            <button class="btn btn-secondary" onclick="closeModal()">Закрити</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openServiceDetails(name){
+      const html = `
+        <h4 style="margin-top:0;">${name} — докладно</h4>
+        <p class="muted">Повний опис процедури: підготовка, процес, післядогляд, рекомендації та комбіновані опції.</p>
+        <div class="section-title">Що входить</div>
+        <ul style="color:#e9e9e9;">
+          <li>Консультація з майстром</li>
+          <li>Професійна процедура</li>
+          <li>Поради по догляду вдома</li>
+        </ul>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button class="btn btn-primary" onclick="openBookingModal('${name}')">Записатись</button>
+          <button class="btn btn-secondary" onclick="closeModal()">Закрити</button>
+        </div>
+      `;
+      openModal(name, 'Детально про послугу', html);
+    }
+
+    function openGiftDetails(code){
+      const html = `
+        <h4 style="margin-top:0;">Деталі продукту: ${code}</h4>
+        <p class="muted">Опис: повний опис продукту або картки, що включено, умови використання та доставка.</p>
+        <div class="section-title">Умови</div>
+        <p class="muted">Термін дії: 12 місяців. Втрата картки: звертайтесь у салон з підтвердженням покупки.</p>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button class="btn btn-primary" onclick="openBuyModal('${code}',0)">Купити</button>
+          <button class="btn btn-secondary" onclick="closeModal()">Закрити</button>
+        </div>
+      `;
+      openModal('Деталі товару', '', html);
+    }
+
+    function openBuyModal(code, price){
+      const html = `
+        <h4 style="margin-top:0;">Оформлення покупки: ${code}</h4>
+        <p class="muted">Ціна: ${price ? price + ' ₴' : 'за домовленістю'}. Оберіть доставку та персоналізацію.</p>
+
+        <form onsubmit="event.preventDefault(); alert('Демо: оформлення замовлення для ${code}.'); closeModal();">
+          <div class="form-row">
+            <div class="form-control"><label>Ваше ім'я</label><input required></div>
+            <div class="form-control"><label>Ваш телефон</label><input required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-control"><label>Email отримувача</label><input type="email" required></div>
+            <div class="form-control"><label>Дата доставки (опціонально)</label><input type="date"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-control" style="flex:1 1 100%;"><label>Повідомлення одержувачу (до 200 символів)</label><textarea maxlength="200"></textarea></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <button class="btn btn-primary" type="submit">Оплатити</button>
+            <button class="btn btn-secondary" type="button" onclick="closeModal()">Відмінити</button>
+          </div>
+        </form>
+      `;
+      openModal('Оформлення покупки', '', html);
+    }
+
+    // Booking form submit handler
+    function handleBooking(e){
+      e.preventDefault();
+      const f = e.target;
+      const name = f.name.value || document.getElementById('bk_name').value;
+      const phone = f.phone.value || document.getElementById('bk_phone').value;
+      const service = f.service.value || document.getElementById('bk_service').value;
+      const datetime = f.datetime ? f.datetime.value : (document.getElementById('bk_date') ? document.getElementById('bk_date').value : '');
+      if(!name || !phone || !service || !datetime){
+        alert('Будь ласка, заповніть обов\'язкові поля (Ім\'я, Телефон, Послуга, Дата/Час).');
+        return;
+      }
+      // Demo behaviour - here you would POST to backend
+      alert('Дякуємо, ' + name + '! Ваш запис на "' + service + '" прийнято. Ми зв\'яжемося для підтвердження.');
+      f.reset();
+      closeBooking();
+    }
+
+    // Close modals on ESC
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape'){
+        if(modalBackdrop.classList.contains('open')) closeModal();
+        if(bookingBackdrop.classList.contains('open')) closeBooking();
+      }
+    });
+
+  </script>
+</body>
+</html>

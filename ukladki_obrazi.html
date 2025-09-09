@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Salon Dreamers — Укладки & Святкові образи</title>
+  <meta name="description" content="Salon Dreamers — професійні святкові укладки та стрижки. Індивідуальний підхід, сертифіковані майстри, запис онлайн." />
+  <meta name="theme-color" content="#0b0b0b">
+
+  <!-- ---------- FONTS (many professional fonts as requested) ---------- -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Libre+Baskerville:wght@400;700&family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;600;700&family=Montserrat:wght@400;600;700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Normalize / AOS / SimpleLightbox / FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.12.1/simple-lightbox.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <!-- Tailwind for utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --brand: #b57445;
+      --brand-dark:#8e5a35;
+      --bg:#050505;
+      --muted: rgba(255,255,255,0.82);
+      --card-radius: 12px;
+      --btn-h: 48px;
+      --btn-min-w: 140px;
+      --accent: #b57445;
+    }
+    html,body{height:100%}
+    html{ scroll-behavior: smooth; }
+    body{
+      margin:0; background:var(--bg); color:#fff; font-family:"Inter",system-ui,Arial;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* ---------- BACKGROUND SLIDESHOW (KEEP THESE 15 IMAGES) ---------- */
+    .bg-slideshow{ position:fixed; inset:0; z-index:-20; overflow:hidden; pointer-events:none; }
+    .bg-slide{ position:absolute; inset:0; background-position:center; background-size:cover; background-repeat:no-repeat; opacity:0; transition:opacity 1100ms ease-in-out, transform 1100ms; transform:scale(1.02); will-change:opacity,transform; filter:contrast(.96) saturate(.96) blur(.2px); }
+    .bg-slide.show{ opacity:1; transform:scale(1); }
+    .bg-overlay{ position:fixed; inset:0; z-index:-19; background: linear-gradient(180deg, rgba(0,0,0,0.08) 10%, rgba(0,0,0,0.72) 80%); backdrop-filter: blur(5px) saturate(.95); }
+
+    /* ---------- HEADER (square with gentle rounding) ---------- */
+    header.site-header{
+      position:fixed; left:16px; right:16px; top:16px; height:68px; display:flex; align-items:center; justify-content:space-between; gap:12px; z-index:1000;
+      background: linear-gradient(180deg, rgba(10,10,10,0.78), rgba(10,10,10,0.45));
+      border-radius:10px; padding:10px 18px; border:1px solid rgba(255,255,255,0.04);
+      transition: transform .38s cubic-bezier(.2,.9,.3,1), opacity .38s, box-shadow .38s;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px) saturate(.9);
+      will-change: transform, opacity;
+    }
+    header.site-header.hidden { transform: translateY(-120%); opacity:0; pointer-events:none; }
+    header.site-header.scrolled { box-shadow: 0 14px 50px rgba(0,0,0,0.65); }
+
+    .logo{ font-family:"Playfair Display",serif; font-size:20px; font-weight:800; cursor:pointer; color:#fff; letter-spacing:0.4px; }
+    nav.top-nav{ display:flex; gap:12px; align-items:center; }
+    nav.top-nav a{ color:var(--muted); text-decoration:none; font-weight:700; font-size:14px; cursor:pointer; padding:8px 10px; border-radius:8px; }
+    nav.top-nav a:hover{ color:var(--brand); background: rgba(255,255,255,0.02); }
+
+    .header-cta{ display:flex; gap:8px; align-items:center; }
+
+    /* ---------- HERO ---------- */
+    main.hero{ min-height:86vh; display:flex; align-items:center; padding:120px 20px 60px; position:relative; z-index:10; }
+    .hero-inner{ max-width:1300px; margin:0 auto; display:grid; grid-template-columns: 1fr 420px; gap:30px; align-items:start; }
+    @media (max-width:1000px){ .hero-inner{ grid-template-columns: 1fr; } header.site-header{ left:10px; right:10px; } }
+
+    .kicker{ text-transform:uppercase; font-size:13px; letter-spacing:1.4px; color:var(--muted); margin-bottom:8px; display:flex; gap:8px; align-items:center; }
+    h1.hero-title{ font-family:"Playfair Display",serif; font-size:64px; line-height:1.02; margin:6px 0 12px; color:#fff; font-weight:800; letter-spacing:-0.6px; text-shadow:0 8px 30px rgba(0,0,0,0.6); }
+    @media (max-width:640px){ h1.hero-title{ font-size:36px; } }
+
+    .hero-statement{
+      margin-top:18px; font-family:"Libre Baskerville",serif; font-size:30px; font-weight:700; color:#fff; max-width:900px;
+      text-shadow: 0 8px 30px rgba(0,0,0,0.7);
+    }
+    @media (max-width:980px){ .hero-statement{ font-size:22px; } }
+
+    .btn{ min-width:var(--btn-min-w); height:var(--btn-h); border-radius:10px; border:none; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; justify-content:center; padding:0 18px; transition: transform .18s ease, box-shadow .2s ease, background .28s ease; color:#fff; background: linear-gradient(90deg,var(--brand), var(--brand-dark)); box-shadow:0 14px 40px rgba(181,116,69,0.12); }
+    .btn:hover{ transform:translateY(-3px); box-shadow:0 30px 80px rgba(0,0,0,0.6); background: linear-gradient(90deg, #cc8a5d, var(--brand)); }
+    .btn-outline{ min-width:var(--btn-min-w); height:var(--btn-h); border-radius:10px; background:transparent; border:1px solid rgba(181,116,69,0.9); color:var(--brand); font-weight:800; }
+    .btn-outline:hover{ background: rgba(181,116,69,0.06); color:#fff; transform:translateY(-3px); }
+
+    /* ---------- SERVICE & MASTER CARDS (image overlay style) ---------- */
+    .cards{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px; margin:22px auto; max-width:1300px; padding:0 12px; }
+    @media (max-width:1160px){ .cards{ grid-template-columns: repeat(2,1fr);} }
+    @media (max-width:640px){ .cards{ grid-template-columns: 1fr; } }
+
+    .card-img{
+      position:relative; overflow:hidden; border-radius:var(--card-radius); min-height:340px; background:#0b0b0b; border:1px solid rgba(255,255,255,0.03);
+      display:flex; align-items:flex-end; justify-content:flex-start;
+      transition: transform .36s, box-shadow .36s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    }
+    .card-img img{ width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.45); transition: transform .6s ease; }
+    .card-img:hover img{ transform:scale(1.06); filter:brightness(.5); }
+
+    .card-overlay{
+      position:absolute; inset:auto 12px 12px 12px; z-index:6; color:#fff; width:calc(100% - 24px);
+      display:flex; flex-direction:column; gap:8px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.45)); padding:14px; border-radius:8px;
+    }
+    .card-category{ text-transform:uppercase; font-size:12px; color:var(--muted); letter-spacing:1px; font-weight:700; }
+    .card-title{ font-family:"Playfair Display",serif; font-size:20px; margin:0; font-weight:800; }
+    .card-desc{ color:rgba(255,255,255,0.92); font-size:14px; }
+    .card-meta{ color:var(--muted); font-size:13px; }
+
+    .card-ctas{ display:flex; gap:10px; align-items:center; margin-top:6px; }
+
+    /* ---------- PACKAGES ---------- */
+    .packages{ display:grid; grid-template-columns: repeat(3,1fr); gap:16px; max-width:1300px; margin:28px auto; padding:0 12px; }
+    @media (max-width:980px){ .packages{ grid-template-columns: repeat(2,1fr);} }
+    @media (max-width:640px){ .packages{ grid-template-columns: 1fr;} }
+    .package{ background: rgba(255,255,255,0.02); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03); min-height:220px; display:flex; flex-direction:column; gap:10px; }
+
+    /* ---------- BEFORE/AFTER ---------- */
+    .ba-wrap{ max-width:1100px; margin:36px auto; padding:0 12px; }
+    .ba-card{ position:relative; height:480px; border-radius:12px; overflow:hidden; background:#0b0b0b; border:1px solid rgba(255,255,255,0.03); }
+    .ba-before, .ba-after{ position:absolute; inset:0; background-size:cover; background-position:center; background-repeat:no-repeat; }
+    .ba-handle{ position:absolute; z-index:40; top:0; bottom:0; left:50%; transform:translateX(-50%); width:6px; display:flex; align-items:center; justify-content:center; cursor:ew-resize; transition:left .12s; }
+    .ba-handle:before{ content:''; position:absolute; inset:0; background: var(--accent); border-radius:6px; opacity:0.95; transform:translateX(0); filter:blur(0.6px); }
+    .ba-handle .dot{ position:relative; width:46px; height:46px; border-radius:50%; background:rgba(0,0,0,0.28); border:2px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; color:#fff; z-index:60; box-shadow:0 10px 30px rgba(0,0,0,0.6); }
+    .ba-handle .dot i{ color:#fff; font-size:18px; }
+
+    /* ---------- GALLERY ---------- */
+    .gallery-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:14px; max-width:1300px; margin:18px auto; padding:0 12px; }
+    @media (max-width:980px){ .gallery-grid{ grid-template-columns: repeat(2,1fr);} }
+    @media (max-width:640px){ .gallery-grid{ grid-template-columns: 1fr;} }
+    .gallery-item{ background:#0b0b0b; border-radius:12px; overflow:hidden; position:relative; min-height:160px; display:flex; align-items:end; border:1px solid rgba(255,255,255,0.04); }
+    .gallery-caption{ position:absolute; left:12px; bottom:12px; color:#fff; font-weight:700; background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15)); padding:8px 12px; border-radius:8px; font-size:14px; }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .test-list{ display:grid; grid-template-columns: repeat(3,1fr); gap:12px; max-width:1300px; margin:20px auto; padding:0 12px; }
+    @media (max-width:980px){ .test-list{ grid-template-columns: repeat(2,1fr);} }
+    @media (max-width:640px){ .test-list{ grid-template-columns: 1fr;} }
+    .testimonial{ background: rgba(255,255,255,0.02); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03); min-height:160px; display:flex; flex-direction:column; gap:10px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-wrap{ max-width:1000px; margin:0 auto; padding:0 12px; }
+    .faq-item{ background: rgba(255,255,255,0.02); padding:16px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); margin-top:10px; }
+
+    /* ---------- MODAL ---------- */
+    .modal-backdrop{ position:fixed; inset:0; z-index:1200; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.8); padding:20px; }
+    .modal{ width:min(1100px,96%); max-height:88vh; overflow:auto; background: linear-gradient(180deg, rgba(6,6,6,0.98), rgba(12,12,12,0.98)); border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,0.04); box-shadow:0 40px 120px rgba(0,0,0,0.9); animation:modalIn .28s ease; }
+    @keyframes modalIn{ from{ opacity:0; transform:scale(.98);} to{ opacity:1; transform:scale(1);} }
+
+    input[type="text"], input[type="email"], input[type="tel"], input[type="datetime-local"], select, textarea {
+      background: rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.06); padding:12px 14px; border-radius:10px; width:100%; font-size:14px;
+    }
+    .error{ color:#ff6b6b; font-size:13px; margin-top:6px; }
+
+    footer.site-footer{ background:#060606; padding:42px 12px; margin-top:40px; border-top:1px solid rgba(255,255,255,0.03); }
+    @media (max-width:640px){
+      header.site-header{ left:8px; right:8px; top:8px; padding:10px; }
+      .btn{ font-size:14px; min-width:120px; }
+      .cards{ gap:12px; }
+    }
+  </style>
+</head>
+<body x-data="app()" x-init="init()" class="antialiased">
+
+  <!-- SITE-WIDE BG SLIDESHOW (IMPORTANT: keep these 15 files in img/) -->
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-overlay" aria-hidden="true"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" :class="{ 'hidden': headerHidden, 'scrolled': headerScrolled }" role="banner" aria-label="Головна навігація">
+    <div class="logo" @click.prevent="scrollTo('#hero')" tabindex="0">Salon Dreamers</div>
+
+    <nav class="top-nav" role="navigation" aria-label="Головне меню">
+      <a @click.prevent="scrollTo('#services')">Послуги</a>
+      <a @click.prevent="scrollTo('#packages')">Пакети</a>
+      <a @click.prevent="scrollTo('#masters')">Майстри</a>
+      <a @click.prevent="scrollTo('#cases')">Кейси</a>
+      <a @click.prevent="scrollTo('#gallery')">Галерея</a>
+      <a @click.prevent="scrollTo('#reviews')">Відгуки</a>
+      <a @click.prevent="scrollTo('#faq')">FAQ</a>
+      <a @click.prevent="scrollTo('#contacts')">Контакти</a>
+    </nav>
+
+    <div class="header-cta">
+      <button class="btn" @click.prevent="openBooking()">Записатися</button>
+      <button class="btn-outline" @click.prevent="scrollTo('#contacts')">Контакти</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="hero" class="hero" role="main" aria-label="Головна секція">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="kicker"><i class="fa-solid fa-scissors"></i> Укладки & Святкові образи</div>
+        <h1 class="hero-title" data-aos="fade-up">Образ, що залишається в пам'яті</h1>
+
+        <!-- LARGE PROFESSIONAL STATEMENT -->
+        <div class="hero-statement" data-aos="fade-up" data-aos-delay="200">
+          Ми створюємо не просто укладки — ми створюємо історії. Стиль, що витримує день, емоції та камеру.
+        </div>
+
+        <p class="lead" style="margin-top:12px;" data-aos="fade-up" data-aos-delay="320">
+          Salon Dreamers — студія перетворень: індивідуальна консультація, майстерність, сертифіковані засоби та неперевершений результат.
+        </p>
+
+        <div class="hero-ctas" data-aos="fade-up" data-aos-delay="440">
+          <button class="btn" @click="openBooking()">Записатися</button>
+          <button class="btn-outline" @click="scrollTo('#services')">Детальніше про послуги</button>
+        </div>
+
+        <p style="margin-top:14px; color:var(--muted);">вул. Прикладу, 12 • <a href="tel:+380501112233" style="color:var(--brand); text-decoration:none;">+38 (050) 111-22-33</a></p>
+      </div>
+
+      <aside class="hero-right hidden-mobile" aria-hidden="true" style="align-self:start;">
+        <div style="width:420px; display:flex; flex-direction:column; gap:12px;">
+          <div class="package" style="padding:14px;">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <div style="flex:1;">
+                <div class="card-category">Тест-образ</div>
+                <div class="card-title" style="font-size:16px;">Тест-драйв перед великим днем</div>
+                <div style="color:var(--muted); margin-top:6px; font-size:13px;">Тест-укладка для очікуваного образу, включає фото-звіт та рекомендації.</div>
+              </div>
+              <div>
+                <button class="btn btn-outline" @click="openPackageModal('Тест-драйв')">Детальніше</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="package" style="padding:14px;">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <div style="flex:1;">
+                <div class="card-category">Промо</div>
+                <div class="card-title" style="font-size:16px;">Сезонні пропозиції</div>
+                <div style="color:var(--muted); margin-top:6px; font-size:13px;">Знижки на пакети та бонуси для постійних клієнтів.</div>
+              </div>
+              <div>
+                <button class="btn" @click="openPromo('Сезонна знижка')">Детальніше</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ABOUT (expanded & elevated) -->
+  <section id="about" class="max-w-[1300px] mx-auto px-4 py-6" aria-labelledby="about-title">
+    <div class="bg-[rgba(255,255,255,0.02)] p-6 rounded-xl border border-[rgba(255,255,255,0.03)]" data-aos="fade-up">
+      <h2 id="about-title" class="font-serif text-2xl">Про Salon Dreamers — більше ніж салон</h2>
+      <p class="mt-3 text-justify" style="color:var(--muted);">
+        Salon Dreamers — студія перетворень, де кожен образ створюється з урахуванням індивідуальності клієнта, типу волосся, структури обличчя та заходу. Ми поєднуємо класичні техніки з інноваційними рішеннями: багатошарова фіксація, зональна стабілізація каркасу, термозахисти та фотостійкі фінішні засоби.
+      </p>
+
+      <div class="grid grid-cols-3 gap-4 mt-6">
+        <div class="p-4 bg-[rgba(255,255,255,0.02)] rounded-md border border-[rgba(255,255,255,0.03)]">
+          <div class="font-bold">Досвід</div>
+          <div class="mt-1" style="color:var(--muted)">Середній стаж майстрів — 8 років. Постійне підвищення кваліфікації та навчальні програми.</div>
+        </div>
+        <div class="p-4 bg-[rgba(255,255,255,0.02)] rounded-md border border-[rgba(255,255,255,0.03)]">
+          <div class="font-bold">Гарантія</div>
+          <div class="mt-1" style="color:var(--muted)">Корекція образу в день заходу — у випадку технічної проблеми. Професійна підтримка після процедури.</div>
+        </div>
+        <div class="p-4 bg-[rgba(255,255,255,0.02)] rounded-md border border-[rgba(255,255,255,0.03)]">
+          <div class="font-bold">Сертифікати / Продукти</div>
+          <div class="mt-1" style="color:var(--muted)">Професійні бренди, що відповідають стандартам та мають фотостійкість для зйомок.</div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm" style="color:var(--muted);">
+        <div>
+          <div class="font-semibold mb-1">Процес роботи</div>
+          <ol class="ml-4">
+            <li>Аналіз волосся та бажаного референсу</li>
+            <li>План дій та тест-образ (за потреби)</li>
+            <li>День заходу: чіткий таймінг, запас інструментів, корекція</li>
+          </ol>
+        </div>
+        <div>
+          <div class="font-semibold mb-1">Наші гарантії</div>
+          <ul class="ml-4">
+            <li>Стабільний результат у різних умовах</li>
+            <li>Письмові рекомендації після процедури</li>
+            <li>Можливість термінової корекції</li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold mb-1">Переваги</div>
+          <ul class="ml-4">
+            <li>Індивідуальний підхід</li>
+            <li>Професійні матеріали</li>
+            <li>Фотостійка фіксація</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- SERVICES (visual cards with images from services[].img) -->
+<section id="services" class="py-8">
+  <div class="max-w-[1300px] mx-auto px-4">
+    <h2 class="font-serif text-2xl" data-aos="fade-up">Послуги</h2>
+
+    <div class="cards mt-6" role="list">
+      <!-- Alpine template populates services -->
+      <template x-for="(s, idx) in services" :key="idx">
+        <article class="card-img" data-aos="fade-up" :data-aos-delay="idx*80">
+          <!-- Підставляємо шлях до фото -->
+          <img :src="s.img" :alt="s.title" loading="lazy" onerror="this.src='img/placeholder.jpg'" />
+          <div class="card-overlay">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="card-category" x-text="s.category"></div>
+              <div class="badge" x-text="s.tags"></div>
+            </div>
+            <h3 class="card-title" x-text="s.title"></h3>
+            <div class="card-desc" x-text="s.short"></div>
+            <div class="card-meta" style="margin-top:6px;">
+              <span x-text="s.duration"></span> • <span x-text="s.price"></span>
+            </div>
+
+            <div class="card-ctas">
+              <button class="btn-outline" @click="openServiceModal(s)">Детальніше</button>
+              <button class="btn" @click="openBooking(s)">Записатися</button>
+            </div>
+          </div>
+        </article>
+      </template>
+    </div>
+  </div>
+</section>
+
+
+      <!-- Fillers to avoid empty spaces (additional content) -->
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="package p-6">
+          <div class="font-bold text-lg">Підбір аксесуарів</div>
+          <div style="color:var(--muted); margin-top:8px;">Ми підбираємо аксесуари згідно з вашим стилем і формою обличчя, включаючи спеціальну фіксацію для весільних елементів.</div>
+        </div>
+        <div class="package p-6">
+          <div class="font-bold text-lg">Фотопідтримка</div>
+          <div style="color:var(--muted); margin-top:8px;">Поради для фото та рекомедації щодо світла, щоб образ виглядав найвигідніше у кадрі.</div>
+        </div>
+        <div class="package p-6">
+          <div class="font-bold text-lg">Після-сервіс</div>
+          <div style="color:var(--muted); margin-top:8px;">Письмові інструкції по догляду та рекомендації продуктів для збереження образу.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" class="py-6">
+    <div class="max-w-[1300px] mx-auto px-4">
+      <h2 class="font-serif text-2xl" data-aos="fade-up">Пакети / Прайс-таблиця</h2>
+      <div class="packages mt-6">
+        <template x-for="(p, i) in packages" :key="i">
+          <div class="package" data-aos="fade-up" :data-aos-delay="i*60">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="text-lg font-bold" x-text="p.title"></div>
+                <div style="color:var(--muted)" x-text="p.lead"></div>
+              </div>
+              <div>
+                <span class="badge-pop" x-show="p.popular">Популярно</span>
+              </div>
+            </div>
+
+            <ul class="mt-3 ml-4" style="color:var(--muted);" x-html="p.itemsHtml"></ul>
+
+            <div class="mt-3 flex items-center justify-between">
+              <div>
+                <div class="font-semibold" x-text="'Час: ' + p.time"></div>
+                <div class="text-xl font-extrabold mt-1" x-text="p.price"></div>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <button class="btn" @click="openBookingByPackage(p.title)">Записатися в пакет</button>
+                <button class="btn-outline" @click="openPackageModal(p.title)">Детальніше</button>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+
+
+<!-- СТИЛІ: вставте в <head> або перед секцією -->
+<style>
+  :root { --accent: #b57445; }
+
+  .masters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .card-img {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: transparent; /* без сірого фону */
+    width: 100%;
+    /* висота задається динамічно через aspect-ratio встановлений JS */
+  }
+
+  /* Фігура/контейнер для фото, займає всю картку */
+  .card-figure {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: relative;
+  }
+
+  /* Зображення: займає весь контейнер, зберігає пропорції (не обрізається) */
+  .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;     /* ключ: фото не обрізається, зберігає пропорції */
+    object-position: center;
+    display: block;
+    background: transparent;
+  }
+
+  /* Оверлей з текстом — прозорий, без блюру/градієнта */
+  .card-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px;
+    pointer-events: auto;
+    background: transparent; /* без затемнення */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Текст читається завдяки тіням, але фото не затемнюю */
+  .card-overlay .card-title,
+  .card-overlay .card-desc,
+  .card-overlay .card-top,
+  .card-overlay .card-ctas {
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  }
+
+  .card-ctas { display:flex; gap:8px; margin-top:6px; align-items:center; }
+
+  /* Глобальний стиль кнопок — використовує колір #b57445 */
+  .btn {
+    padding:6px 10px;
+    border-radius:8px;
+    cursor:pointer;
+    border:1px solid var(--accent);
+    background: var(--accent);
+    color:#fff;
+    font-weight:500;
+  }
+  .btn:focus { outline: 3px solid rgba(181,116,69,0.18); outline-offset: 2px; }
+
+  .btn-outline {
+    padding:6px 10px;
+    border-radius:8px;
+    cursor:pointer;
+    border:1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-weight:500;
+  }
+  .btn-outline:focus { outline: 3px solid rgba(181,116,69,0.12); outline-offset: 2px; }
+</style>
+
+<!-- BEGIN: Masters section + modals (вставити в потрібне місце сторінки) -->
+<section id="masters" class="py-8">
+  <div class="max-w-[1300px] mx-auto px-4">
+    <h2 class="font-serif text-2xl" data-aos="fade-up">Майстри</h2>
+    <p style="color:var(--muted)" data-aos="fade-up" data-aos-delay="80">
+      Оберіть майстра: фото (placeholder), ім'я, спеціалізація, досвід. Кнопки «Детальніше» та «Записатися» відкривають модалки з детальною інформацією і портфоліо.
+    </p>
+
+    <!-- Контейнер для карток (заповнюється JS) -->
+    <div class="cards mt-6 masters-grid" id="mastersGrid"></div>
+  </div>
+</section>
+
+<!-- Модалки (колір/розмір кнопок той самий, використовують .btn і .btn-outline) -->
+<div id="masterModalBackdrop" style="display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; background:rgba(0,0,0,0.65);">
+  <div id="masterModal" role="dialog" aria-modal="true" aria-labelledby="masterModalTitle"
+       style="background:#000; color:#fff; border-radius:10px; width:min(760px,95%); max-height:90vh; overflow:auto; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,0.7);">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 id="masterModalTitle">Деталі майстра</h3>
+      <button id="closeMasterModal" style="background:transparent; border:0; color:var(--muted); font-size:1.2rem; cursor:pointer;">✕</button>
+    </div>
+
+    <div id="masterModalContent" style="margin-top:12px;">
+      <!-- заповнюється JS; текст білий -->
+    </div>
+
+    <div style="margin-top:14px; display:flex; gap:8px; justify-content:flex-end;">
+      <button id="masterModalCloseBtn" class="btn-outline" type="button">Закрити</button>
+      <button id="masterModalBookingBtn" class="btn" type="button">Записатися</button>
+    </div>
+  </div>
+</div>
+
+<div id="bookingModalBackdrop" style="display:none; position:fixed; inset:0; z-index:10000; align-items:center; justify-content:center; background:rgba(0,0,0,0.65);">
+  <div id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle"
+       style="background:#000; color:#fff; border-radius:10px; width:min(520px,95%); max-height:90vh; overflow:auto; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,0.7);">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 id="bookingModalTitle">Записатися</h3>
+      <button id="closeBookingModal" style="background:transparent; border:0; color:var(--muted); font-size:1.2rem; cursor:pointer;">✕</button>
+    </div>
+
+    <div id="bookingModalContent" style="margin-top:12px;">
+      <div id="bookingInfo" style="margin-bottom:12px; color:#fff;"></div>
+
+      <form id="bookingForm" onsubmit="return false;">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <input name="clientName" placeholder="Ваше ім'я" required style="padding:8px; border-radius:6px; border:1px solid #333; background:transparent; color:#fff;">
+          <input name="phone" placeholder="Телефон" required style="padding:8px; border-radius:6px; border:1px solid #333; background:transparent; color:#fff;">
+          <input type="date" name="date" required style="padding:8px; border-radius:6px; border:1px solid #333; background:transparent; color:#fff;">
+          <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
+            <button type="button" id="bookingCancelBtn" class="btn-outline">Скасувати</button>
+            <button type="submit" id="bookingSubmitBtn" class="btn">Підтвердити</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Сценарій: наповнення карток та логіка модалок -->
+<script>
+(function () {
+  // ФОТО поменяні місцями: Оксана має те, що було у Івана, і навпаки
+  const masters = [
+    { name: 'Оксана П.', title: 'Візажист', exp: 6, short: 'Макіяж для будь-якої події, денний/вечірній.', img: './img/qw3.jpg' },
+    { name: 'Іван К.',  title: 'Перукар-стиліст', exp: 10, short: 'Стрижки, фарбування, жіночі та чоловічі образи.', img: './img/qw2.webp' },
+    { name: 'Марія С.', title: 'Нейл-майстриня', exp: 4, short: 'Манікюр, нарощення, арт-дизайн.', img: './img/qw4.webp' }
+  ];
+
+  const grid = document.getElementById('mastersGrid');
+
+  const masterModalBackdrop = document.getElementById('masterModalBackdrop');
+  const masterModalContent = document.getElementById('masterModalContent');
+  const masterModalCloseBtn = document.getElementById('masterModalCloseBtn');
+  const closeMasterModal = document.getElementById('closeMasterModal');
+  const masterModalBookingBtn = document.getElementById('masterModalBookingBtn');
+
+  const bookingModalBackdrop = document.getElementById('bookingModalBackdrop');
+  const bookingInfo = document.getElementById('bookingInfo');
+  const bookingCancelBtn = document.getElementById('bookingCancelBtn');
+  const closeBookingModal = document.getElementById('closeBookingModal');
+  const bookingForm = document.getElementById('bookingForm');
+
+  let activeMaster = null;
+
+  function createMasterCard(m) {
+    const article = document.createElement('article');
+    article.className = 'card-img';
+
+    // Фігура (контейнер) — будемо ставити inline aspect-ratio тут
+    const figure = document.createElement('div');
+    figure.className = 'card-figure';
+
+    const img = document.createElement('img');
+    img.className = 'card-image';
+    img.src = m.img;
+    img.alt = m.name;
+    img.loading = 'lazy';
+
+    // Коли зображення завантажилось — встановлюємо aspect-ratio контейнера
+    img.addEventListener('load', function () {
+      if (img.naturalWidth && img.naturalHeight) {
+        figure.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+        if (!figure.style.minHeight) figure.style.minHeight = '180px';
+      }
+    });
+
+    // У разі помилки завантаження — ставимо фіксований ratio
+    img.addEventListener('error', function () {
+      figure.style.aspectRatio = '16 / 9';
+      figure.style.minHeight = '180px';
+    });
+
+    figure.appendChild(img);
+
+    // Оверлей (текст/кнопки) поверх фото
+    const overlay = document.createElement('div');
+    overlay.className = 'card-overlay';
+
+    const topRow = document.createElement('div');
+    topRow.style.display = 'flex';
+    topRow.style.justifyContent = 'space-between';
+    topRow.style.alignItems = 'center';
+
+    const title = document.createElement('div');
+    title.style.fontWeight = 700;
+    title.textContent = m.title;
+
+    const exp = document.createElement('div');
+    exp.textContent = m.exp + ' років';
+
+    topRow.appendChild(title);
+    topRow.appendChild(exp);
+
+    const h3 = document.createElement('h3');
+    h3.className = 'card-title';
+    h3.style.margin = '6px 0 2px';
+    h3.style.fontSize = '1.05rem';
+    h3.textContent = m.name;
+
+    const desc = document.createElement('div');
+    desc.className = 'card-desc';
+    desc.style.fontSize = '0.9rem';
+    desc.textContent = m.short;
+
+    const ctas = document.createElement('div');
+    ctas.className = 'card-ctas';
+
+    const detailBtn = document.createElement('button');
+    detailBtn.className = 'btn-outline';
+    detailBtn.type = 'button';
+    detailBtn.textContent = 'Детальніше';
+    detailBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openMasterModal(m);
+    });
+
+    const bookBtn = document.createElement('button');
+    bookBtn.className = 'btn';
+    bookBtn.type = 'button';
+    bookBtn.textContent = 'Записатися';
+    bookBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openBooking(m);
+    });
+
+    ctas.appendChild(detailBtn);
+    ctas.appendChild(bookBtn);
+
+    overlay.appendChild(topRow);
+    overlay.appendChild(h3);
+    overlay.appendChild(desc);
+    overlay.appendChild(ctas);
+
+    article.appendChild(figure);
+    article.appendChild(overlay);
+
+    return article;
+  }
+
+  function renderMasters() {
+    grid.innerHTML = '';
+    masters.forEach(m => grid.appendChild(createMasterCard(m)));
+  }
+
+  function openMasterModal(m) {
+    activeMaster = m;
+    masterModalContent.innerHTML = '';
+
+    const wrapper = document.createElement('div');
+    wrapper.style.display = 'flex';
+    wrapper.style.gap = '12px';
+    wrapper.style.alignItems = 'flex-start';
+    wrapper.style.color = '#fff';
+    wrapper.style.flexWrap = 'wrap';
+
+    const img = document.createElement('img');
+    img.src = m.img;
+    img.alt = m.name;
+    img.style.maxWidth = '240px';
+    img.style.width = '100%';
+    img.style.height = 'auto';
+    img.style.objectFit = 'contain';
+    img.style.borderRadius = '8px';
+
+    const info = document.createElement('div');
+    info.style.flex = '1';
+    info.style.minWidth = '220px';
+
+    const title = document.createElement('h4');
+    title.textContent = m.name;
+    title.style.margin = '0 0 6px 0';
+
+    const role = document.createElement('div');
+    role.textContent = m.title + ' · ' + m.exp + ' років';
+    role.style.color = 'var(--muted)';
+    role.style.marginBottom = '8px';
+
+    const longDesc = document.createElement('p');
+    longDesc.style.margin = 0;
+    longDesc.style.color = '#fff';
+    longDesc.textContent = m.short + ' — докладніше про послуги та портфоліо.';
+
+    info.appendChild(title);
+    info.appendChild(role);
+    info.appendChild(longDesc);
+
+    wrapper.appendChild(img);
+    wrapper.appendChild(info);
+
+    masterModalContent.appendChild(wrapper);
+
+    masterModalBackdrop.style.display = 'flex';
+    setTimeout(() => masterModalBookingBtn.focus && masterModalBookingBtn.focus(), 50);
+  }
+
+  function closeMasterModalFn() {
+    masterModalBackdrop.style.display = 'none';
+    activeMaster = null;
+  }
+
+  function openBooking(m) {
+    if (m) activeMaster = m;
+    bookingInfo.textContent = activeMaster ? 'Запис до: ' + activeMaster.name + ' — ' + activeMaster.title : 'Запис';
+    bookingModalBackdrop.style.display = 'flex';
+    if (masterModalBackdrop.style.display === 'flex') masterModalBackdrop.style.display = 'none';
+    setTimeout(() => {
+      const firstInput = bookingForm.querySelector('input[name="clientName"]');
+      firstInput && firstInput.focus();
+    }, 20);
+  }
+
+  function closeBookingModalFn() {
+    bookingModalBackdrop.style.display = 'none';
+  }
+
+  masterModalCloseBtn.addEventListener('click', closeMasterModalFn);
+  closeMasterModal.addEventListener('click', closeMasterModalFn);
+  masterModalBookingBtn.addEventListener('click', function () { openBooking(activeMaster); });
+
+  masterModalBackdrop.addEventListener('click', function (e) { if (e.target === masterModalBackdrop) closeMasterModalFn(); });
+  bookingModalBackdrop.addEventListener('click', function (e) { if (e.target === bookingModalBackdrop) closeBookingModalFn(); });
+
+  bookingCancelBtn.addEventListener('click', closeBookingModalFn);
+  closeBookingModal.addEventListener('click', closeBookingModalFn);
+
+  bookingForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    closeBookingModalFn();
+    alert('Дякуємо! Заявка на запис відправлена.\nМайстер: ' + (activeMaster ? activeMaster.name : '—'));
+    bookingForm.reset();
+  });
+
+  renderMasters();
+})();
+</script>
+<!-- END: Masters section + modals -->
+
+
+  <!-- GALLERY (image placeholders with captions) -->
+  <section id="gallery" class="py-8">
+    <div class="max-w-[1300px] mx-auto px-4">
+      <h2 class="font-serif text-2xl" data-aos="fade-up">Галерея робіт</h2>
+      <p style="color:var(--muted)" data-aos="fade-up" data-aos-delay="80">Мініатюри для лайтбоксу — вставте свої фото вручну в атрибути <code>img src=""</code>. Кожна робота має короткий заголовок.</p>
+
+      <div class="gallery-grid mt-4">
+        <template x-for="(g,i) in gallery" :key="i">
+          <div class="gallery-item" data-aos="fade-up" :data-aos-delay="i*40">
+            <img :src="g.src" :alt="g.title" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div class="gallery-caption" x-text="g.title"></div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS (expanded) -->
+  <section id="reviews" class="py-8">
+    <div class="max-w-[1300px] mx-auto px-4">
+      <h2 class="font-serif text-2xl" data-aos="fade-up">Відгуки клієнтів</h2>
+      <p style="color:var(--muted)" data-aos="fade-up" data-aos-delay="80">Реальні відгуки, кейси і кілька тематичних історій.</p>
+
+      <div class="test-list mt-6">
+        <template x-for="(t, idx) in testimonials" :key="idx">
+          <div class="testimonial p-4" data-aos="fade-up" :data-aos-delay="idx*60">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div><strong x-text="t.name"></strong><div style="color:var(--muted)" x-text="t.service"></div></div>
+              <div style="color:var(--brand)"><span x-text="t.stars"></span></div>
+            </div>
+            <p style="color:var(--muted); margin-top:8px;" x-text="t.text"></p>
+          </div>
+        </template>
+      </div>
+
+   
+    </div>
+  </section>
+
+  <!-- FAQ (expanded) -->
+  <section id="faq" class="py-8">
+    <div class="faq-wrap">
+      <h2 class="font-serif text-2xl" data-aos="fade-up">FAQ — Часті питання</h2>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="60">
+        <details>
+          <summary class="font-bold cursor-pointer">Скільки тримається укладка?</summary>
+          <div style="color:var(--muted); margin-top:8px;">
+            Зазвичай від 6 до 24 годин залежно від типу волосся та умов. Для весільних технік у нас є посилена фіксація, яка витримує фотосесії та танці. Ми також даємо поради з продовження стійкості.
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="120">
+        <details>
+          <summary class="font-bold cursor-pointer">Чи можна використовувати свої прикраси?</summary>
+          <div style="color:var(--muted); margin-top:8px;">
+            Так. Рекомендовано принести прикраси на тест-укладку, щоб ми могли підібрати оптимальну фіксацію і розташування.
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="180">
+        <details>
+          <summary class="font-bold cursor-pointer">Що робити, якщо дата змінилась?</summary>
+          <div style="color:var(--muted); margin-top:8px;">
+            Зміни приймаються не пізніше ніж за 24 години до броні без штрафу; після цього може бути компенсація майстру. Для весільних бронь — зв'яжіться з менеджером за телефоном.
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="240">
+        <details>
+          <summary class="font-bold cursor-pointer">Чи потрібна тест-укладка?</summary>
+          <div style="color:var(--muted); margin-top:8px;">
+            Рекомендується для весіль та складних конструкцій — особливо якщо планується робота з аксесуарами або складною фіксацією.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS & FORM (no map) -->
+  <section id="contacts" class="py-8">
+    <div class="max-w-[1300px] mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <h2 class="font-serif text-2xl">Контакти</h2>
+        <p style="color:var(--muted)">Телефон: <a href="tel:+380501112233" style="color:var(--brand); text-decoration:none;">+38 (050) 111-22-33</a></p>
+        <p style="color:var(--muted)">Email: <a href="mailto:info@salondreamers.example" style="color:var(--brand); text-decoration:none;">info@salondreamers.example</a></p>
+        <p style="color:var(--muted)">Адреса: вул. Прикладу, 12</p>
+
+        <div class="mt-6">
+          <h3 class="text-lg">Швидка форма</h3>
+          <form class="quick-form mt-3" @submit.prevent="openBookingShort">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" placeholder="Ім'я" x-model="quick.name" required />
+              <input type="tel" placeholder="Телефон" x-model="quick.phone" required />
+            </div>
+            <div class="mt-3 flex gap-3">
+              <button class="btn" type="submit">Записатися</button>
+              <button type="button" class="btn-outline" @click="scrollTo('#services')">Переглянути послуги</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside>
+        <h3 class="text-lg">Зв'язок та запит</h3>
+        <form class="mt-3" @submit.prevent="submitContact">
+          <div class="grid grid-cols-1 gap-3">
+            <input type="text" placeholder="Ваше ім'я" x-model="contactForm.name" required />
+            <input type="email" placeholder="Email" x-model="contactForm.email" />
+            <input type="tel" placeholder="Телефон" x-model="contactForm.phone" />
+            <select class="dark" x-model="contactForm.topic">
+              <option value="">-- Тема запиту --</option>
+              <option>Запис на послугу</option>
+              <option>Питання по пакету</option>
+              <option>Колаборація / PR</option>
+            </select>
+            <textarea rows="3" placeholder="Повідомлення" x-model="contactForm.message"></textarea>
+
+            <div class="flex justify-end gap-3">
+              <button class="btn" type="submit">Відправити запит</button>
+              <button type="button" class="btn-outline" @click="resetContact">Очистити</button>
+            </div>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="max-w-[1300px] mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <div style="font-weight:800; font-family:'Playfair Display', serif; font-size:20px;">Salon Dreamers</div>
+        <div style="color:var(--muted); margin-top:8px;">Індивідуальний підхід, сертифіковані майстри, професійні продукти.</div>
+      </div>
+
+      <div>
+        <div style="font-weight:700;">Посилання</div>
+        <nav style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+          <a @click.prevent="scrollTo('#services')">Послуги</a>
+          <a @click.prevent="scrollTo('#masters')">Майстри</a>
+          <a @click.prevent="scrollTo('#contacts')">Контакти</a>
+        </nav>
+      </div>
+
+      <div>
+        <div style="font-weight:700;">Підписка</div>
+        <div style="color:var(--muted); margin-top:8px;">Отримуйте новини про акції та знижки.</div>
+        <form class="mt-3" @submit.prevent="subscribe">
+          <div style="display:flex; gap:8px;">
+            <input type="email" placeholder="Ваш email" x-model="subscribeEmail" style="flex:1;" />
+            <button class="btn" type="submit">Підписатися</button>
+          </div>
+          <div style="color:var(--muted); margin-top:10px;">© <span x-text="(new Date()).getFullYear()"></span> Salon Dreamers</div>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS: Service / Booking / Master / Package / Case / Contact Confirmation -->
+  <!-- Service Detail Modal -->
+  <template x-if="modals.service.open">
+    <div class="modal-backdrop" role="dialog" aria-modal="true" @click.self="closeServiceModal()" x-on:keydown.escape.window="closeServiceModal()">
+      <div class="modal" x-trap.noscroll="modals.service.open" aria-labelledby="service-modal-title" tabindex="-1">
+        <div class="flex items-start justify-between">
+          <h2 id="service-modal-title" class="text-2xl" x-text="modals.service.title"></h2>
+          <div class="flex gap-3">
+            <button class="btn" @click="openBooking(currentService)">Записатися</button>
+            <button class="btn btn-outline" @click="closeServiceModal()">Скасувати</button>
+            <button class="btn" aria-label="close" @click="closeServiceModal()"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <div>
+            <div style="height:420px; border-radius:8px; overflow:hidden; background:#070707;">
+              <img :src="modals.service.img || ''" alt="" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+          </div>
+
+          <div style="overflow:auto; max-height:420px;">
+            <p class="font-bold text-lg" x-text="currentService.title"></p>
+            <p style="color:var(--muted); margin-top:8px;" x-text="detailedLongText"></p>
+
+            <h4 class="mt-3">Покрокова технологія</h4>
+            <ol class="ml-4" style="color:var(--muted);">
+              <template x-for="(step,i) in serviceSteps" :key="i"><li x-text="step"></li></template>
+            </ol>
+
+            <h4 class="mt-3">Що входить у вартість</h4>
+            <ul class="ml-4" style="color:var(--muted);">
+              <template x-for="(it,i) in serviceIncludes" :key="i"><li x-text="it"></li></template>
+            </ul>
+
+            <h4 class="mt-3">Рекомендації після процедури</h4>
+            <ul class="ml-4" style="color:var(--muted);">
+              <li>Уникати води впродовж 2 годин.</li>
+              <li>Використовувати м'який фінішний спрей.</li>
+              <li>Не торкатись укладки руками перші 30 хв.</li>
+            </ul>
+
+            <h4 class="mt-3">Протипокази</h4>
+            <ul class="ml-4" style="color:var(--muted);">
+              <template x-for="(it,i) in serviceContra" :key="i"><li x-text="it"></li></template>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 mt-4">
+          <button class="btn" @click="openBooking(currentService)">Записатися</button>
+          <button class="btn btn-outline" @click="closeServiceModal()">Скасувати</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Booking Modal -->
+  <template x-if="modals.booking.open">
+    <div class="modal-backdrop" role="dialog" aria-modal="true" @click.self="closeBooking()" x-on:keydown.escape.window="closeBooking()">
+      <div class="modal" x-trap.noscroll="modals.booking.open" aria-labelledby="booking-modal-title" tabindex="-1">
+        <div class="flex items-start justify-between">
+          <h2 id="booking-modal-title" class="text-2xl">Записатися</h2>
+          <button class="btn" aria-label="close" @click="closeBooking()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form @submit.prevent="submitBooking" class="mt-3 space-y-3" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label for="b_name">Ім'я *</label>
+              <input id="b_name" type="text" x-model="bookingForm.name" required />
+              <div class="error" x-show="errors.name" x-text="errors.name"></div>
+            </div>
+
+            <div>
+              <label for="b_phone">Телефон *</label>
+              <input id="b_phone" type="tel" x-model="bookingForm.phone" placeholder="+380 (__) ___-__-__" required />
+              <div class="error" x-show="errors.phone" x-text="errors.phone"></div>
+            </div>
+
+            <div>
+              <label for="b_email">Email</label>
+              <input id="b_email" type="email" x-model="bookingForm.email" />
+              <div class="error" x-show="errors.email" x-text="errors.email"></div>
+            </div>
+
+            <div>
+              <label for="b_service">Послуга *</label>
+              <select id="b_service" x-model="bookingForm.service" required class="dark">
+                <option value="">-- Оберіть послугу --</option>
+                <template x-for="s in services"><option :value="s.title" x-text="s.title"></option></template>
+              </select>
+              <div class="error" x-show="errors.service" x-text="errors.service"></div>
+            </div>
+
+            <div>
+              <label for="b_master">Майстер</label>
+              <select id="b_master" x-model="bookingForm.master" class="dark">
+                <option value="">Автовизначення</option>
+                <template x-for="m in masters"><option :value="m.name" x-text="m.name"></option></template>
+              </select>
+            </div>
+
+            <div>
+              <label for="b_datetime">Бажана дата + час *</label>
+              <input id="b_datetime" type="datetime-local" x-model="bookingForm.datetime" :min="minDateTimeLocal" required />
+              <div class="error" x-show="errors.datetime" x-text="errors.datetime"></div>
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="b_comment">Коментар / бажані аксесуари</label>
+              <textarea id="b_comment" rows="3" x-model="bookingForm.comment"></textarea>
+            </div>
+
+            <div class="md:col-span-2 flex items-center gap-2">
+              <input id="b_pd" type="checkbox" x-model="bookingForm.pd" />
+              <label for="b_pd">Погоджуюсь на обробку персональних даних *</label>
+              <div class="error" x-show="errors.pd" x-text="errors.pd"></div>
+            </div>
+
+            <input type="hidden" name="utm_source" x-model="bookingForm.utm_source" />
+            <input type="hidden" name="utm_medium" x-model="bookingForm.utm_medium" />
+            <input type="hidden" name="campaign" x-model="bookingForm.campaign" />
+            <input type="hidden" name="referrer" x-model="bookingForm.referrer" />
+          </div>
+
+          <div class="flex justify-end gap-3">
+            <button class="btn" type="submit">Відправити заявку</button>
+            <button type="button" class="btn btn-outline" @click="closeBooking()">Скасувати</button>
+          </div>
+
+          <template x-if="modals.booking.confirmation">
+            <div class="mt-3 p-3 border-t border-[rgba(255,255,255,0.03)]">
+              <h3>Дякуємо! Ваша заявка зареєстрована.</h3>
+              <p style="color:var(--muted)">Ми зателефонуємо для підтвердження протягом 24 годин.</p>
+              <div class="flex justify-end gap-3 mt-3">
+                <button class="btn" @click="closeBooking()">Закрити</button>
+                <button class="btn btn-outline" @click="resetBooking()">Додати ще одну</button>
+              </div>
+            </div>
+          </template>
+        </form>
+      </div>
+    </div>
+  </template>
+
+  <!-- Master modal -->
+  <template x-if="modals.master.open">
+    <div class="modal-backdrop" role="dialog" aria-modal="true" @click.self="closeMasterModal()" x-on:keydown.escape.window="closeMasterModal()">
+      <div class="modal" x-trap.noscroll="modals.master.open" aria-labelledby="master-modal-title" tabindex="-1">
+        <div class="flex items-start justify-between">
+          <h2 id="master-modal-title" class="text-2xl" x-text="modals.master.name"></h2>
+          <button class="btn" aria-label="close" @click="closeMasterModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <div>
+            <div style="height:420px; border-radius:8px; overflow:hidden; background:#070707;">
+              <img :src="modals.master.img || ''" alt="" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+          </div>
+          <div style="color:var(--muted)">
+            <p><strong>Спеціалізація:</strong> <span x-text="modals.master.title"></span></p>
+            <p class="mt-2"><strong>Досвід:</strong> <span x-text="modals.master.exp + ' років'"></span></p>
+            <p class="mt-4">Опис досвіду, підходу, сертифікатів, навчань та найбільш відомих робіт. Тут також можна вставити портфоліо та відгуки від клієнтів.</p>
+
+            <h4 class="mt-4">Навички та напрямки</h4>
+            <ul class="ml-4" style="color:var(--muted);">
+              <li x-text="'Головні навички: ' + (modals.master.skills || 'укладки, колористика')"></li>
+              <li>Індивідуальні консультації та підбір образу</li>
+              <li>Тест-укладки та супровід в день заходу</li>
+            </ul>
+
+            <div class="mt-4 flex gap-3">
+              <button class="btn" @click="openBooking(null, modals.master)">Записатися</button>
+              <button class="btn btn-outline" @click="closeMasterModal()">Скасувати</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Package modal -->
+  <template x-if="modals.package.open">
+    <div class="modal-backdrop" role="dialog" aria-modal="true" @click.self="closePackageModal()" x-on:keydown.escape.window="closePackageModal()">
+      <div class="modal" x-trap.noscroll="modals.package.open" aria-labelledby="package-modal-title" tabindex="-1">
+        <div class="flex items-start justify-between">
+          <h2 id="package-modal-title" class="text-2xl" x-text="modals.package.title"></h2>
+          <button class="btn" aria-label="close" @click="closePackageModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="mt-4" style="color:var(--muted)">
+          <p x-text="modals.package.description"></p>
+          <ul class="ml-4 mt-3" x-html="modals.package.itemsHtml"></ul>
+          <div class="mt-3 flex gap-3">
+            <button class="btn" @click="openBookingByPackage(modals.package.title)">Записатися в пакет</button>
+            <button class="btn btn-outline" @click="closePackageModal()">Скасувати</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Case modal -->
+  <template x-if="modals.case.open">
+    <div class="modal-backdrop" role="dialog" aria-modal="true" @click.self="closeCaseModal()" x-on:keydown.escape.window="closeCaseModal()">
+      <div class="modal" x-trap.noscroll="modals.case.open" aria-labelledby="case-modal-title" tabindex="-1">
+        <div class="flex items-start justify-between">
+          <h2 id="case-modal-title" class="text-2xl" x-text="modals.case.title"></h2>
+          <button class="btn" aria-label="close" @click="closeCaseModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="mt-3" style="color:var(--muted)">
+          <p>Тут детальний опис кейсу: техніка, інструменти, час, застосовані засоби, фото-послідовність та рекомендації по збереженню образу.</p>
+          <div class="mt-3 flex gap-3">
+            <button class="btn" @click="openBooking()">Записатися</button>
+            <button class="btn btn-outline" @click="closeCaseModal()">Скасувати</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Contact confirmation modal -->
+  <template x-if="modals.contact.open">
+    <div class="modal-backdrop" role="dialog" aria-modal="true" @click.self="closeContactModal()" x-on:keydown.escape.window="closeContactModal()">
+      <div class="modal" x-trap.noscroll="modals.contact.open" aria-labelledby="contact-modal-title" tabindex="-1">
+        <div class="flex items-start justify-between">
+          <h2 id="contact-modal-title" class="text-2xl">Дякуємо за звернення</h2>
+          <button class="btn" aria-label="close" @click="closeContactModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="mt-3" style="color:var(--muted)">
+          <p>Ми отримали ваше повідомлення і зв'яжемося з вами протягом 24 годин.</p>
+          <div class="mt-3 flex gap-3">
+            <button class="btn" @click="closeContactModal()">Закрити</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/alpinejs@3.12.0/dist/cdn.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.12.1/simple-lightbox.min.js" defer></script>
+
+  <script>
+    /* ============================
+       KEEP THE 15 IMAGES FOR BACKGROUND SLIDES (DO NOT REMOVE)
+       ============================ */
+    const BG_SLIDES = [
+      'img/uk1.jpg','img/uk2.jpg','img/uk3.jpg','img/uk4.jpg','img/uk5.avif',
+      'img/uk6.jpg','img/uk7.avif','img/uk8.jpg','img/uk9.jpg','img/uk10.jpeg',
+      'img/uk11.webp','img/uk12.jpg','img/uk13.webp','img/uk14.webp','img/uk15.jpg'
+    ];
+
+    (function buildBgSlides(){
+      const container = document.getElementById('bgSlideshow');
+      BG_SLIDES.forEach((src, i)=>{
+        const el = document.createElement('div');
+        el.className = 'bg-slide';
+        el.style.backgroundImage = `url("${src}")`;
+        if(i===0) el.classList.add('show');
+        container.appendChild(el);
+      });
+      let idx = 0;
+      const slides = container.querySelectorAll('.bg-slide');
+      const total = slides.length;
+      setInterval(()=>{
+        slides[idx].classList.remove('show');
+        idx = (idx + 1) % total;
+        slides[idx].classList.add('show');
+      }, 5000);
+    })();
+
+    /* Initialize AOS after load */
+    document.addEventListener('DOMContentLoaded', ()=> AOS.init({ once:true, duration:700, easing:'cubic-bezier(.2,.9,.3,1)' }) );
+
+    /* before/after component factory (smooth, non-jittery) */
+    function beforeAfter(){
+      return {
+        pos:50,
+        dragging:false,
+        init(){
+          this.setPos(50);
+          this.resize();
+        },
+        resize(){
+          this.setPos(this.pos);
+        },
+        setPos(p){
+          this.pos = Math.max(2, Math.min(98, p));
+          if(this.$refs.before) this.$refs.before.style.clipPath = `inset(0 ${100 - this.pos}% 0 0)`;
+          if(this.$refs.handle) this.$refs.handle.style.left = this.pos + '%';
+          if(this.$el) {
+            const handle = this.$el.querySelector('.ba-handle');
+            if(handle) handle.setAttribute('aria-valuenow', Math.round(this.pos));
+          }
+        },
+        startDrag(e){
+          this.dragging = true;
+          const root = this.$el;
+          const onMove = (ev) => {
+            const rect = root.getBoundingClientRect();
+            const x = (ev.clientX - rect.left) / rect.width * 100;
+            this.setPos(x);
+          };
+          const up = () => {
+            this.dragging = false;
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', up);
+          };
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', up);
+        },
+        moveBy(delta){ this.setPos(this.pos + delta); }
+      }
+    }
+
+    /* Alpine app */
+    function app(){
+      return {
+        headerHidden:false,
+        headerScrolled:false,
+        lastScroll:0,
+        lastDirection:0,
+        accumulated:0,
+        ticking:false,
+
+        services: [
+        { title:'Вечірня класична укладка', category:'Укладка', short:'Елегантна укладка з довготривалою фіксацією, що витримує фото і емоції свят.', duration:'60–90 хв', price:'Від: 700 грн', tags:'Авторська', master:'Марина', img:'img/vv1.jpg' },
+  { title:'Фарбування повне', category:'Фарбування', short:'Колірні трансформації, блиск та стійкість.', duration:'120–240 хв', price:'Від: 1500 грн', tags:'Професійне', master:'Ірина', img:'img/vv2.jpg' },
+  { title:'Мелірування / Акценти', category:'Фарбування', short:'Техніки для природного переходу кольору.', duration:'150–300 хв', price:'Від: 2200 грн', tags:'Техніка', master:'Ірина', img:'img/vv3.webp' },
+  { title:'Асиметрична стрижка', category:'Стрижки', short:'Форма, яка підкреслює індивідуальність.', duration:'45–80 хв', price:'Від: 520 грн', tags:'Дизайн', master:'Олег', img:'img/vv4.jpg' },
+  { title:'Класична стрижка', category:'Стрижки', short:'Прецизійна робота з текстурою і формою.', duration:'40–70 хв', price:'Від: 450 грн', tags:'Класика', master:'Олег', img:'img/vv5.jpeg' },
+  { title:'Доглядова маска', category:'Догляд', short:'Відновлююча процедура для блиску та сили.', duration:'30–60 хв', price:'Від: 400 грн', tags:'Догляд', master:'Марина', img:'img/vv6.webp' },
+  { title:'Брови: ламінування', category:'Брови', short:'Модельний результат на декілька тижнів.', duration:'45–70 хв', price:'Від: 600 грн', tags:'Акцент', master:'Ірина', img:'img/vv7.jpg' },
+  { title:'Корекція образу в день', category:'Сервіс', short:'Швидка корекція перед заходом.', duration:'15–30 хв', price:'Від: 300 грн', tags:'Екстрено', master:'Марина', img:'img/vv8.jpg' },
+  { title:'Трендова коротка стрижка', category:'Стрижки', short:'Сучасна форма з текстурою.', duration:'35–60 хв', price:'Від: 480 грн', tags:'Тренд', master:'Олег', img:'img/vv9.jpg' },
+  { title:'Жіноча модельна стрижка', category:'Стрижки', short:'Моделювання форми під риси обличчя.', duration:'50–90 хв', price:'Від: 650 грн', tags:'Модель', master:'Марина', img:'img/vv10.jpeg' },
+
+  // +2 додаткові послуги (професійно придумано)
+  { title:'Тест-образ перед весіллям', category:'Пакет', short:'Повна тест-укладка, репетиція образу з фотозвітом і підбіром аксесуарів.', duration:'90–150 хв', price:'Від: 1 200 грн', tags:'Преміум', master:'Марина', img:'img/vv11.jpg' },
+  { title:'Експрес-стайлінг & Фініш', category:'Сервіс', short:'Швидка професійна фіксація та корекція образу на місці заходу.', duration:'15–45 хв', price:'Від: 350 грн', tags:'Експрес', master:'Олег', img:'img/vv12.png' }
+        ],
+
+        packages: [
+          { title:'Silver Package', lead:'Для регулярних образів', popular:false, itemsHtml:'<li>Консультація</li><li>Укладка</li><li>Фінішні засоби</li>', time:'60–90 хв', price:'1 499 грн' },
+          { title:'Gold Package', lead:'Преміум для свят', popular:true, itemsHtml:'<li>Глибока консультація</li><li>Тест-укладка</li><li>Преміум аксесуари</li>', time:'90–150 хв', price:'2 999 грн' },
+          { title:'Bridal Deluxe', lead:'Весільний супровід', popular:true, itemsHtml:'<li>Тест-образ</li><li>Виїзд/корекція</li><li>Повний супровід</li>', time:'150–240 хв', price:'від 6 500 грн' }
+        ],
+
+        masters:[
+          { name:'Марина', title:'Вечірні укладки, весільні образи', exp:9, bio:'Марина має 9 років досвіду...', img:'', skills:'складні каркаси, тест-укладки', short:'Експерт в вечірніх образах та весільних конструкціях.' },
+          { name:'Олег', title:'Чоловічі стрижки, креативні техніки', exp:7, bio:'Олег — майстер текстуризації...', img:'', skills:'текстуризація, асиметрія', short:'Майстер сучасної форми і текстури.' },
+          { name:'Ірина', title:'Фарбування, тонування', exp:8, bio:'Ірина — експерт у колірних трансформаціях', img:'', skills:'мелірування, блонд-революції', short:'Колорист з тонким оком на референси.' }
+        ],
+
+        gallery: [
+          { title:'Весільний образ — Анна', src:'' },
+          { title:'Вечірня укладка', src:'' },
+          { title:'Текстурована стрижка', src:'' },
+          { title:'Фарбування: плавні переходи', src:'' },
+          { title:'Натуральний блиск', src:'' },
+          { title:'Тест-укладка', src:'' },
+          { title:'Аксесуари та деталі', src:'' },
+          { title:'Корекція в день', src:'' }
+        ],
+
+        testimonials: [
+          { name:'Олена', service:'Вечірня укладка', text:'«Образ тримався всю ніч, майстер був уважний та акуратний. Рекомендую Salon Dreamers!»', stars:'★ ★ ★ ★ ★' },
+          { name:'Марина', service:'Фарбування', text:'«Результат перевищив очікування — натуральний колір і блиск, дуже задоволена!»', stars:'★ ★ ★ ★ ☆' },
+          { name:'Ігор', service:'Чоловіча стрижка', text:'«Професіоналізм і швидка робота. Результат — ідеальна форма!»', stars:'★ ★ ★ ★ ★' },
+          { name:'Катерина', service:'Весільний супровід', text:'«Команда працювала як швейцарський годинник. Все продумано!»', stars:'★ ★ ★ ★ ★' },
+          { name:'Світлана', service:'Доглядова процедура', text:'«Волосся стало як шовк — рекомендую!»', stars:'★ ★ ★ ★ ☆' }
+        ],
+
+        serviceSteps: [
+          'Консультація та аналіз волосся',
+          'Підбір засобів та інструментів',
+          'Підготовка (миття/маски)',
+          'Формування основи (локони/каркас)',
+          'Зональна фіксація та текстурування',
+          'Фінішна фіксація та рекомендації'
+        ],
+        serviceIncludes: ['Консультація', 'Професійні засоби', 'Фінішна фіксація'],
+        serviceContra: ['Алергія на компоненти', 'Свіжі радикальні хімічні процедури', 'Серйозні дерматологічні проблеми'],
+
+        modals: { service:{open:false,title:''}, booking:{open:false,confirmation:false}, master:{open:false}, package:{open:false}, case:{open:false}, contact:{open:false} },
+        currentService:null,
+
+        bookingForm: {
+          name:'', phone:'', email:'', service:'', master:'', datetime:'', comment:'', pd:false, utm_source:'', utm_medium:'', campaign:'', referrer: document.referrer || ''
+        },
+        errors:{},
+        quick:{ name:'', phone:'' },
+
+        contactForm: { name:'', email:'', phone:'', topic:'', message:'' },
+        subscribeEmail: '',
+
+        /* min datetime */
+        get minDateTimeLocal(){
+          const d = new Date(Date.now() + 24*60*60*1000);
+          const pad = n => n<10? '0'+n : n;
+          return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        },
+
+        /* detailed text for modal */
+        get detailedLongText(){
+          if(this.currentService && this.currentService.title){
+            return `${this.currentService.title} в Salon Dreamers — це майстрівський підхід до форми, об’єму та естетики. Ми узгоджуємо бажаний силует, підбираємо засоби та план дій. Техніка: миття, термозахист, брашинг/плойка, формування каркасу та зональна фіксація. Середній час: ${this.currentService.duration || '—'} • Орієнтовна ціна: ${this.currentService.price || '—'}.`;
+          }
+          return '';
+        },
+
+        /* INIT: header hide/show logic (smooth both directions) */
+        init(){
+          // header scroll behaviour
+          this.lastScroll = window.scrollY || window.pageYOffset;
+          this.headerHidden = false;
+          this.headerScrolled = this.lastScroll > 8;
+
+          const HIDE_SENSITIVITY = 12;
+          const SHOW_SENSITIVITY = 8;
+          const TOP_THRESHOLD = 80;
+
+          const onScroll = () => {
+            const sc = window.scrollY || window.pageYOffset;
+            const delta = sc - this.lastScroll;
+            const direction = delta > 0 ? 1 : (delta < 0 ? -1 : 0);
+
+            // scrolled class
+            this.headerScrolled = sc > 8;
+
+            if(direction === 1){ // scrolling down
+              this.accumulated += delta;
+              if(this.accumulated > HIDE_SENSITIVITY && sc > TOP_THRESHOLD){
+                this.headerHidden = true;
+                this.accumulated = 0;
+              }
+            } else if(direction === -1){ // scrolling up
+              this.accumulated += delta;
+              // delta negative, so check absolute
+              if(Math.abs(this.accumulated) > SHOW_SENSITIVITY){
+                this.headerHidden = false;
+                this.accumulated = 0;
+              }
+            }
+            // always show near top
+            if(sc <= TOP_THRESHOLD){
+              this.headerHidden = false;
+              this.accumulated = 0;
+            }
+
+            this.lastScroll = sc;
+          };
+
+          // use passive listener for smoothness
+          window.addEventListener('scroll', onScroll, {passive:true});
+
+          // ensure image placeholders exist (empty strings intentionally)
+          this.services.forEach(s => { if(!s.img) s.img=''; });
+          this.masters.forEach(m => { if(!m.img) m.img=''; });
+          this.gallery.forEach(g => { if(!g.src) g.src=''; });
+        },
+
+        /* scroll helper */
+        scrollTo(sel){
+          const el = document.querySelector(sel);
+          if(!el) return;
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        },
+
+        /* modals */
+        openServiceModal(svc){
+          this.currentService = svc;
+          this.modals.service.open = true;
+          this.modals.service.title = svc.title;
+        },
+        closeServiceModal(){ this.modals.service.open = false; this.currentService = null; },
+
+        openPackageModal(title){
+          const pkg = this.packages.find(p=>p.title===title) || { title };
+          this.modals.package.open = true;
+          this.modals.package.title = pkg.title;
+          this.modals.package.description = pkg.lead || '';
+          this.modals.package.itemsHtml = pkg.itemsHtml || '<li>Деталі пакету</li>';
+        },
+        closePackageModal(){ this.modals.package.open = false; },
+
+        openPromo(t){ this.modals.promo = { open:true, title:t }; },
+
+        openCaseModal(title){ this.modals.case.open = true; this.modals.case.title = title; },
+
+        closeCaseModal(){ this.modals.case.open = false; },
+
+        openMasterModal(m){
+          this.modals.master = Object.assign({}, m, { open:true });
+        },
+        closeMasterModal(){ this.modals.master.open = false; },
+
+        /* booking */
+        openBooking(svc=null, master=null){
+          if(svc) this.bookingForm.service = svc.title;
+          if(master) this.bookingForm.master = master.name;
+          this.modals.booking.open = true;
+          this.modals.booking.confirmation = false;
+          setTimeout(()=>{ document.getElementById('b_name')?.focus(); }, 80);
+        },
+        openBookingByPackage(name){ this.bookingForm.service = name; this.openBooking(); },
+        openBookingShort(){
+          if(!this.quick.name || !this.quick.phone){ alert('Вкажіть імʼя та телефон'); return; }
+          this.bookingForm.name = this.quick.name; this.bookingForm.phone = this.quick.phone;
+          this.openBooking();
+        },
+        closeBooking(){ this.modals.booking.open = false; this.modals.booking.confirmation = false; },
+        resetBooking(){ this.bookingForm = { name:'', phone:'', email:'', service:'', master:'', datetime:'', comment:'', pd:false, utm_source:'', utm_medium:'', campaign:'', referrer: document.referrer || '' }; this.errors={}; },
+
+        validateBooking(){
+          this.errors = {};
+          const name = (this.bookingForm.name||'').trim();
+          if(!name || name.length < 2) this.errors.name = 'Вкажіть імʼя (мін. 2 символи).';
+          const phoneClean = (this.bookingForm.phone||'').replace(/[^\d]/g,'');
+          if(!phoneClean || phoneClean.length < 9) this.errors.phone = 'Вкажіть коректний телефон (мінімум 9 цифр).';
+          if(this.bookingForm.email && !/^\S+@\S+\.\S+$/.test(this.bookingForm.email)) this.errors.email = 'Неправильний формат email.';
+          if(!this.bookingForm.service) this.errors.service = 'Оберіть послугу.';
+          if(!this.bookingForm.datetime) this.errors.datetime = 'Оберіть дату та час.';
+          else {
+            const chosen = new Date(this.bookingForm.datetime).getTime();
+            const min = Date.now() + 24*60*60*1000;
+            if(isNaN(chosen) || chosen < min) this.errors.datetime = 'Дата має бути не раніше ніж через 24 години.';
+          }
+          if(!this.bookingForm.pd) this.errors.pd = 'Потрібна згода на обробку ПД.';
+          return Object.keys(this.errors).length === 0;
+        },
+
+        submitBooking(){
+          if(!this.validateBooking()){
+            console.warn('booking_error', this.errors);
+            return;
+          }
+          // simulate server
+          setTimeout(()=>{
+            this.modals.booking.confirmation = true;
+          }, 700);
+        },
+
+        /* contact form */
+        submitContact(){
+          if(!this.contactForm.name || (!this.contactForm.email && !this.contactForm.phone)){
+            alert('Вкажіть імʼя та контакт (телефон або email).');
+            return;
+          }
+          this.modals.contact.open = true;
+          this.contactForm = { name:'', email:'', phone:'', topic:'', message:'' };
+        },
+        closeContactModal(){ this.modals.contact.open = false; },
+        resetContact(){ this.contactForm = { name:'', email:'', phone:'', topic:'', message:'' }; },
+
+        subscribe(){
+          if(!this.subscribeEmail || !/^\S+@\S+\.\S+$/.test(this.subscribeEmail)){
+            alert('Вкажіть коректний email для підписки.');
+            return;
+          }
+          alert('Дякуємо! Ви підписані.');
+          this.subscribeEmail = '';
+        }
+      }
+    }
+
+    /* Register Alpine components */
+    document.addEventListener('alpine:init', () => {
+      Alpine.data('app', app);
+      Alpine.data('beforeAfter', beforeAfter);
+    });
+  </script>
+</body>
+</html>

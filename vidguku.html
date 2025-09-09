@@ -1,0 +1,2404 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Dreamers Salon — Фоновий слайдер + Карточки послуг</title>
+
+<!-- FONTS / PRECONNECT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@400;600;700&family=Inter:wght@300;400;600;700&family=Poppins:wght@300;400;600&family=Merriweather:wght@300;400;700&family=Lora:wght@400;700&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Preload background images for faster paint -->
+<link rel="preload" as="image" href="img/vid1.webp">
+<link rel="preload" as="image" href="img/vid2.jpg">
+<link rel="preload" as="image" href="img/vid3.jpg">
+<link rel="preload" as="image" href="img/vid5.avif">
+<link rel="preload" as="image" href="img/vid6.avif">
+<link rel="preload" as="image" href="img/vid8.webp">
+<link rel="preload" as="image" href="img/vid9.jpg">
+<link rel="preload" as="image" href="img/vid11.jpg">
+<link rel="preload" as="image" href="img/vid12.webp">
+<link rel="preload" as="image" href="img/vid13.webp">
+<link rel="preload" as="image" href="img/vid14.jpeg">
+
+<!-- Normalize -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+
+<!-- Swiper (carousel inside modals/featured) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+
+<!-- AOS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+
+<!-- SimpleLightbox (gallery) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.12.1/simple-lightbox.min.css"/>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<!-- Tailwind (quick prototyping) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root{
+    --accent: #b57445;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.06);
+    --card-size: 320px;
+    --radius: 10px;
+  }
+  html,body{ height:100%; }
+  /* Smooth scroll for in-page anchors */
+  html { scroll-behavior: smooth; }
+  body{
+    margin:0; font-family:'Inter',system-ui,Arial; color:#eaeaea; background:#060607;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* ====== BACKGROUND SLIDES (SITE-WIDE) ====== */
+  .bg-wrap{ position:fixed; inset:0; z-index:-20; overflow:hidden; }
+  .bg-slide{
+    position:absolute; inset:0; background-size:cover; background-position:center center;
+    opacity:0; transform: scale(1.04); will-change:opacity, transform; transition:opacity 1.2s ease, transform 10s ease;
+    filter: saturate(0.92) contrast(0.92) brightness(0.85);
+    background-repeat:no-repeat;
+  }
+  .bg-slide.show{ opacity:1; transform: scale(1); }
+  .bg-gradient{
+    position:absolute; inset:0; background: linear-gradient(180deg, rgba(3,3,3,0.18) 0%, rgba(3,3,3,0.52) 100%);
+    pointer-events:none;
+  }
+  .bg-vignette{ position:absolute; inset:0; background: radial-gradient(60% 40% at 10% 10%, rgba(0,0,0,0.15), transparent 20%); pointer-events:none; }
+
+  /* Page layout */
+  header { position:relative; z-index:30; display:flex; align-items:center; justify-content:space-between; padding:20px 32px; }
+  .logo{ font-family:'Playfair Display', serif; font-weight:700; font-size:20px; color:#fff; letter-spacing:0.6px; }
+
+  /* Glass card */
+  .glass{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius);
+    backdrop-filter: blur(6px) saturate(120%);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 14px 40px rgba(2,6,23,0.6);
+  }
+
+  /* Card grid & sizing */
+  .cards-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(var(--card-size), 1fr)); gap:22px; }
+  .card{ width:100%; height:var(--card-size); display:flex; flex-direction:column; overflow:hidden; border-radius:var(--radius); }
+  .card .img-wrap{ height:58%; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; align-items:center; justify-content:center; border-bottom:1px solid rgba(255,255,255,0.02); }
+  .card img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .card .meta{ padding:14px; display:flex; flex-direction:column; gap:8px; flex:1; }
+
+  .title{ font-family:'Montserrat',sans-serif; font-weight:600; font-size:16px; color:#fff; }
+  .subtitle{ font-size:13px; color:rgba(255,255,255,0.74); }
+
+  /* Buttons */
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border-radius:8px; padding:10px 14px; font-weight:600; cursor:pointer; border:none;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+    min-width:120px;
+  }
+  .btn:active{ transform:scale(.997); }
+  .btn-accent{ background:var(--accent); color:#fff; box-shadow:0 8px 26px rgba(181,116,69,0.18); }
+  .btn-ghost{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.06); }
+
+  /* Modal */
+  .modal-backdrop{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:60; }
+  .modal-backdrop.show{ display:flex; }
+  .modal{
+    width:min(1100px, 96%); max-height:92vh; overflow:auto; padding:24px; border-radius:12px; border:1px solid rgba(255,255,255,0.06);
+    background: linear-gradient(180deg, rgba(10,10,12,0.96), rgba(6,6,8,0.94));
+    box-shadow:0 34px 120px rgba(3,6,23,0.8);
+  }
+  .modal h3{ font-family:'Playfair Display'; font-size:22px; margin:0 0 6px 0; color:#fff; }
+  .modal p.lead{ color:rgba(255,255,255,0.75); margin:0 0 12px 0; }
+
+  /* Make modal form fields dark with white text (applies to selects/options too) */
+  .modal input, .modal textarea, .modal select {
+    background: #0b0b0b;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  /* global select/option dark theme as user asked (may be limited by browser) */
+  select, select option {
+    background: #0b0b0b !important;
+    color: #fff !important;
+  }
+  /* hide native yellow focus on chrome autofill (minor tweak) */
+  input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #0b0b0b inset; -webkit-text-fill-color: #fff; }
+
+  /* Table for reviews */
+  .reviews-table{ width:100%; border-collapse:collapse; }
+  .reviews-table th, .reviews-table td{ padding:10px 12px; border-bottom:1px dashed rgba(255,255,255,0.03); text-align:left; vertical-align:top; font-size:13px; color:rgba(255,255,255,0.9); }
+  .badge{ padding:6px 8px; border-radius:8px; font-weight:700; font-size:12px; }
+
+  /* accessibility focus */
+  a:focus, button:focus, input:focus, select:focus { outline:3px solid rgba(181,116,69,0.18); outline-offset:3px; }
+
+  /* responsive */
+  @media (max-width:900px){ :root{ --card-size: 260px; } }
+  @media (max-width:520px){ :root{ --card-size: 220px; } .modal{ padding:16px; } header{ padding:12px; } }
+
+  /* small utilities */
+  .muted{ color: rgba(255,255,255,0.75); }
+  .flex-row{ display:flex; gap:12px; align-items:center; }
+
+  /* micro interactions */
+  .hover-lift:hover{ transform: translateY(-6px); transition: transform .25s cubic-bezier(.2,.9,.2,1); }
+
+  /* Noscript fallback: show first slide if JS disabled */
+  noscript .bg-slide{ opacity:0; }
+  noscript .bg-slide:first-child{ opacity:1; transform:scale(1); }
+</style>
+</head>
+<body>
+
+  <!-- BACKGROUND WRAPPER (ONLY THESE DIVS USE THE vid* IMAGES) -->
+  <div class="bg-wrap" aria-hidden="true">
+    <div class="bg-slide show" id="b1" style="background-image:url('img/vid1.webp');"></div>
+    <div class="bg-slide" id="b2" style="background-image:url('img/vid2.jpg');"></div>
+    <div class="bg-slide" id="b3" style="background-image:url('img/vid3.jpg');"></div>
+    <div class="bg-slide" id="b4" style="background-image:url('img/vid5.avif');"></div>
+    <div class="bg-slide" id="b5" style="background-image:url('img/vid6.avif');"></div>
+    <div class="bg-slide" id="b6" style="background-image:url('img/vid8.webp');"></div>
+    <div class="bg-slide" id="b7" style="background-image:url('img/vid9.jpg');"></div>
+    <div class="bg-slide" id="b8" style="background-image:url('img/vid11.jpg');"></div>
+    <div class="bg-slide" id="b9" style="background-image:url('img/vid12.webp');"></div>
+    <div class="bg-slide" id="b10" style="background-image:url('img/vid13.webp');"></div>
+    <div class="bg-slide" id="b11" style="background-image:url('img/vid14.jpeg');"></div>
+
+    <div class="bg-gradient"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Dreamers Salon</div>
+    <div class="flex-row">
+      <nav class="hidden md:flex gap-6 muted">
+        <a class="hover:text-white" href="#hero">Головна</a>
+        <a class="hover:text-white" href="#services">Послуги</a>
+        <a class="hover:text-white" href="#reviews">Відгуки</a>
+      </nav>
+      <button class="btn btn-accent" id="mainBookBtn">Записатись</button>
+    </div>
+  </header>
+
+  <main style="position:relative; z-index:30;">
+
+    <!-- HERO / TRUST -->
+    <section id="hero" class="px-6 md:px-12 lg:px-24 py-20">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <h1 style="font-family:'Playfair Display'; font-size:44px; margin:0 0 12px 0;">Довіра починається тут</h1>
+          <p class="muted" style="font-size:16px; line-height:1.6;">
+            Ми збираємо правду про наші послуги — реальні відгуки від живих людей, кожен відгук проходить перевірку: бронь у CRM, підтвердження клієнта або фото/відео-доказ.
+            На сторінці: документовані кейси «до/після», відео-історії, інструкції з догляду та чесні відповіді від салону — щоб ви могли довіритись і обрати.
+          </p>
+
+          <div class="mt-8 flex gap-4">
+            <button class="btn btn-accent hover-lift" id="openFeaturedBtn">Переглянути вибране</button>
+            <button class="btn btn-ghost hover-lift" id="openSubmitBtn">Залишити відгук</button>
+          </div>
+
+          <div class="mt-8 grid grid-cols-3 gap-4">
+            <div class="glass p-4 text-center">
+              <div class="text-2xl font-bold">4.9/5</div>
+              <div class="muted text-xs">Середній рейтинг</div>
+            </div>
+            <div class="glass p-4 text-center">
+              <div class="text-2xl font-bold">1 238+</div>
+              <div class="muted text-xs">Перевірених відгуків</div>
+            </div>
+            <div class="glass p-4 text-center">
+              <div class="text-2xl font-bold">82</div>
+              <div class="muted text-xs">Відео-історій</div>
+            </div>
+          </div>
+        </div>
+
+        <div data-aos="fade-left">
+          <div class="glass p-6" style="height:320px; display:flex; align-items:center; justify-content:center;">
+            <img src="img/salom22.jpg" alt="Hero placeholder — вставте своє фото" style="max-width:110%; opacity:0.92;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+
+<section id="services" class="px-6 md:px-12 lg:px-24 py-12">
+  <style>
+    /* --- Site-wide required button color (обов'язково) --- */
+    :root { --btn-color: #b57445; }
+
+    /*
+      Apply the brand color site-wide for common button selectors.
+      If your project already has button styles, these rules are conservative
+      but specific to typical class names used in the section (.btn, .btn-accent, .btn-ghost).
+    */
+    button,
+    .btn,
+    a.btn,
+    input[type="submit"],
+    .btn-primary,
+    .btn-accent,
+    .btn-ghost {
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+
+    /* Accent (primary) button */
+    .btn-accent {
+      background: var(--btn-color);
+      color: #fff;
+      border: 1px solid var(--btn-color);
+      padding: 8px 14px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform .14s ease, box-shadow .14s ease;
+      box-shadow: 0 6px 14px rgba(181,116,69,0.14);
+    }
+    .btn-accent:hover { transform: translateY(-2px); }
+
+    /* Ghost / outline button */
+    .btn-ghost {
+      background: transparent;
+      color: var(--btn-color);
+      border: 1px solid var(--btn-color);
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .12s ease, transform .12s ease;
+    }
+    .btn-ghost:hover { background: rgba(181,116,69,0.06); transform: translateY(-1px); }
+
+    /* Focus styles for accessibility */
+    .btn:focus,
+    button:focus,
+    .btn-accent:focus,
+    .btn-ghost:focus {
+      outline: 3px solid rgba(181,116,69,0.22);
+      outline-offset: 3px;
+    }
+
+    /* --- Grid & Card layout (ensure buttons visible, not clipped) --- */
+    #services .cards-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(1, 1fr);
+    }
+    @media (min-width: 640px) { /* md */
+      #services .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) { /* lg */
+      #services .cards-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Make card a column flexbox so buttons naturally sit at bottom */
+    #services .card {
+      display: flex;
+      flex-direction: column;
+      overflow: visible;            /* do not hide child content */
+      min-height: 440px;           /* enough space so buttons are not cut off */
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(12,12,12,0.06);
+    }
+
+    /* Image area should crop image only, not card content */
+    #services .img-wrap {
+      width: 100%;
+      max-height: 260px;
+      overflow: hidden;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      flex: 0 0 auto;
+    }
+    #services .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Meta content: column layout with mt-auto on buttons container */
+    #services .meta {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      padding: 18px;
+      flex: 1 1 auto;
+      box-sizing: border-box;
+      background: transparent;
+    }
+
+    /* Ensure there's extra bottom padding so buttons never touch/overflow card edge */
+    #services .meta { padding-bottom: 20px; }
+
+    /* Buttons container sits at bottom reliably */
+    #services .meta .mt-auto { margin-top: auto; display:flex; align-items:center; justify-content:space-between; gap: .5rem; }
+
+    /* Prevent button text wrapping (keeps visible) */
+    #services .btn { white-space: nowrap; }
+
+    /* Small-screen adjustments so cards remain balanced */
+    @media (max-width: 420px) {
+      #services .card { min-height: 380px; }
+      #services .img-wrap { max-height: 200px; }
+      #services .btn { font-size: .92rem; padding: 7px 10px; }
+    }
+
+    /* Typography helpers inside the section */
+    #services .muted { color: #6b6b6b; font-size: .92rem; }
+    #services .title { font-weight: 700; font-size: 1.02rem; margin-bottom: 2px; }
+    #services .subtitle { font-size: .92rem; color: #8a8a8a; }
+  </style>
+
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-2xl font-semibold" style="font-family:'Playfair Display';">Наші послуги</h2>
+
+    <div class="mt-6 cards-grid">
+      <!-- Card 1 -->
+      <div class="glass card hover-lift" data-aos="fade-up" data-aos-delay="60">
+        <div class="img-wrap"><img src="img/sa1.jpg" alt="заглушка — вставте фото послуги"></div>
+        <div class="meta">
+          <div class="flex justify-between items-start">
+            <div>
+              <div class="title">Класична стрижка</div>
+              <div class="subtitle">45–60 хв • від 500 грн</div>
+            </div>
+            <div class="muted" style="font-size:13px;">★★★★☆</div>
+          </div>
+          <p class="muted" style="font-size:13px; margin-top:6px;">
+            Індивідуальна консультація, точна техніка та фінішна укладка. Після процедури отримаєте інструкції догляду.
+          </p>
+          <div class="mt-auto">
+            <div class="flex gap-2">
+              <button class="btn btn-ghost" data-action="detail" data-detail-id="svc1">Детальніше</button>
+            </div>
+            <button class="btn btn-accent" data-action="book">Записатись</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="glass card hover-lift" data-aos="fade-up" data-aos-delay="120">
+        <div class="img-wrap"><img src="img/sa2.jpg" alt="заглушка — вставте фото послуги"></div>
+        <div class="meta">
+          <div class="flex justify-between items-start">
+            <div>
+              <div class="title">Фарбування & Тонування</div>
+              <div class="subtitle">120–180 хв • від 1800 грн</div>
+            </div>
+            <div class="muted" style="font-size:13px;">★★★★★</div>
+          </div>
+          <p class="muted" style="font-size:13px; margin-top:6px;">
+            Сучасні техніки, підбір відтінку під тон шкіри й поради для домашнього догляду.
+          </p>
+          <div class="mt-auto">
+            <div class="flex gap-2">
+              <button class="btn btn-ghost" data-action="detail" data-detail-id="svc2">Детальніше</button>
+            </div>
+            <button class="btn btn-accent" data-action="book">Записатись</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="glass card hover-lift" data-aos="fade-up" data-aos-delay="180">
+        <div class="img-wrap"><img src="img/sa3.jpeg" alt="заглушка — вставте фото послуги"></div>
+        <div class="meta">
+          <div class="flex justify-between items-start">
+            <div>
+              <div class="title">Корекція бороди</div>
+              <div class="subtitle">30–45 хв • від 300 грн</div>
+            </div>
+            <div class="muted" style="font-size:13px;">★★★★☆</div>
+          </div>
+          <p class="muted" style="font-size:13px; margin-top:6px;">
+            Точна форма, лікувальний догляд для шкіри та поради щодо домашнього підтримання.
+          </p>
+          <div class="mt-auto">
+            <div class="flex gap-2">
+              <button class="btn btn-ghost" data-action="detail" data-detail-id="svc3">Детальніше</button>
+            </div>
+            <button class="btn btn-accent" data-action="book">Записатись</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="glass card hover-lift" data-aos="fade-up" data-aos-delay="240">
+        <div class="img-wrap"><img src="img/sa4.webp" alt="заглушка — вставте фото послуги"></div>
+        <div class="meta">
+          <div class="flex justify-between items-start">
+            <div>
+              <div class="title">Відновлення волосся</div>
+              <div class="subtitle">90–150 хв • за домовленістю</div>
+            </div>
+            <div class="muted" style="font-size:13px;">★★★★★</div>
+          </div>
+          <p class="muted" style="font-size:13px; margin-top:6px;">
+            Програми 30/60/90 днів, ампульні курси і персональні рекомендації.
+          </p>
+          <div class="mt-auto">
+            <div class="flex gap-2">
+              <button class="btn btn-ghost" data-action="detail" data-detail-id="svc4">Детальніше</button>
+            </div>
+            <button class="btn btn-accent" data-action="book">Записатись</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="glass card hover-lift" data-aos="fade-up" data-aos-delay="300">
+        <div class="img-wrap"><img src="img/xs1.jpg" alt="заглушка — вставте фото послуги"></div>
+        <div class="meta">
+          <div class="flex justify-between items-start">
+            <div>
+              <div class="title">Весільний пакет</div>
+              <div class="subtitle">тест + день • індивідуально</div>
+            </div>
+            <div class="muted" style="font-size:13px;">★★★★★</div>
+          </div>
+          <p class="muted" style="font-size:13px; margin-top:6px;">
+            Повний супровід підготовки образу: тестування, корекція і final styling у день події.
+          </p>
+          <div class="mt-auto">
+            <div class="flex gap-2">
+              <button class="btn btn-ghost" data-action="detail" data-detail-id="svc5">Детальніше</button>
+            </div>
+            <button class="btn btn-accent" data-action="book">Записатись</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="glass card hover-lift" data-aos="fade-up" data-aos-delay="360">
+        <div class="img-wrap"><img src="img/xs3.jfif" alt="заглушка — вставте фото послуги"></div>
+        <div class="meta">
+          <div class="flex justify-between items-start">
+            <div>
+              <div class="title">Експрес-стайлінг</div>
+              <div class="subtitle">20–30 хв • від 200 грн</div>
+            </div>
+            <div class="muted" style="font-size:13px;">★★★☆☆</div>
+          </div>
+          <p class="muted" style="font-size:13px; margin-top:6px;">
+            Швидка допомога перед заходом: стайлінг та фінішні штрихи.
+          </p>
+          <div class="mt-auto">
+            <div class="flex gap-2">
+              <button class="btn btn-ghost" data-action="detail" data-detail-id="svc6">Детальніше</button>
+            </div>
+            <button class="btn btn-accent" data-action="book">Записатись</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+    
+
+  <!-- =========================
+       MODALS (modal-svc1 .. modal-svc6)
+       кожна модалка містить детальний текст + FAQ (details)
+       ========================= -->
+
+  <!-- modal svc1 -->
+  <div id="modal-svc1" class="svc-backdrop" aria-hidden="true">
+    <div class="svc-modal" role="dialog" aria-labelledby="modal-svc1-title">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="modal-svc1-title">Класична стрижка — детальний кейс</h3>
+          <p class="muted">Розгорнутий опис процедури, продукти, поради після візиту.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost svc-close" data-close="modal-svc1">Скасувати</button>
+          <button class="btn btn-accent svc-close" data-close="modal-svc1">×</button>
+        </div>
+      </div>
+
+      <div class="svc-layout mt-6">
+        <main class="svc-main">
+          <div class="svc-hero" style="background-image:url('');"></div>
+
+          <h4>Повний опис процедури</h4>
+          <p>
+            Ми починаємо з діагностики: історія клієнта, аналіз структури волосся, фото «до». Далі — підбір техніки стрижки, контроль пропорцій,
+            обробка кінчиків та текстурування. Завершуємо термозахистом та легким фінішем. Кожен етап документуємо фото/відео.
+          </p>
+
+          <h5>Покроково</h5>
+          <ol>
+            <li>Консультація + фото-аналіз.</li>
+            <li>Очищення структурним шампунем.</li>
+            <li>Лікувальна маска (за потреби).</li>
+            <li>Стрижка — контроль симетрії.</li>
+            <li>Укладка та рекомендації по догляду.</li>
+          </ol>
+
+          <h4 style="margin-top:14px;">FAQ</h4>
+          <details><summary>Скільки тримається форма?</summary><div>Форма 4–8 тижнів залежно від типу росту волосся.</div></details>
+          <details><summary>Чи потрібно мити голову перед візитом?</summary><div>Не обов'язково — майстер може виконати очищення в салоні.</div></details>
+          <details><summary>Які продукти використовувати вдома?</summary><div>Рекомендуємо м'який шампунь, маску 1–2× на тиждень та термозахист при укладці.</div></details>
+
+          <h5 style="margin-top:12px;">Нотатки від майстра</h5>
+          <p class="muted">Контрольний візит через 30 днів для корекції форми та оцінки адаптації стрижки.</p>
+        </main>
+
+        <aside class="svc-side">
+          <div class="svc-side-box">
+            <h4>Деталі</h4>
+            <p class="muted">Майстер: Олег · Час: 45–60 хв · Ціна від 500 грн</p>
+          </div>
+
+          <div class="svc-side-box mt-4">
+            <h5>Запис</h5>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn btn-ghost svc-close" data-close="modal-svc1">Скасувати</button>
+              <button class="btn btn-accent svc-book" data-book-service="Класична стрижка">Записатись</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal svc2 -->
+  <div id="modal-svc2" class="svc-backdrop" aria-hidden="true">
+    <div class="svc-modal" role="dialog" aria-labelledby="modal-svc2-title">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="modal-svc2-title">Фарбування & Тонування — повний гайд</h3>
+          <p class="muted">Безпечні техніки, підбір палітри, післяпроцедурний догляд.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost svc-close" data-close="modal-svc2">Скасувати</button>
+          <button class="btn btn-accent svc-close" data-close="modal-svc2">×</button>
+        </div>
+      </div>
+
+      <div class="svc-layout mt-6">
+        <main class="svc-main">
+          <div class="svc-hero" style="background-image:url('');"></div>
+
+          <h4>План процедури</h4>
+          <p>Діагностика, тест на чутливість, підбір фарби/тонування, контроль часу та відновлення структури після фарбування.</p>
+
+          <h4 style="margin-top:14px;">FAQ</h4>
+          <details><summary>Чи шкодить фарбування волосся?</summary><div>При правильному підборі технології та відновної терапії — мінімальний ризик; ми робимо фотодокументацію й підбираємо відновні засоби.</div></details>
+          <details><summary>Як довго тримається тон?</summary><div>Стійкість залежить від типу барвника та домашнього догляду — звичайно 4–12 тижнів.</div></details>
+        </main>
+
+        <aside class="svc-side">
+          <div class="svc-side-box">
+            <h4>Деталі</h4>
+            <p class="muted">Майстер: Марія · Час: 120–180 хв · Ціна від 1800 грн</p>
+          </div>
+
+          <div class="svc-side-box mt-4">
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn btn-ghost svc-close" data-close="modal-svc2">Скасувати</button>
+              <button class="btn btn-accent svc-book" data-book-service="Фарбування & Тонування">Записатись</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal svc3 -->
+  <div id="modal-svc3" class="svc-backdrop" aria-hidden="true">
+    <div class="svc-modal" role="dialog" aria-labelledby="modal-svc3-title">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="modal-svc3-title">Корекція бороди — протокол</h3>
+          <p class="muted">Точне моделювання, догляд за шкірою, поради для росту волосся.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost svc-close" data-close="modal-svc3">Скасувати</button>
+          <button class="btn btn-accent svc-close" data-close="modal-svc3">×</button>
+        </div>
+      </div>
+
+      <div class="svc-layout mt-6">
+        <main class="svc-main">
+          <div class="svc-hero" style="background-image:url('');"></div>
+
+          <h4>Етапи</h4>
+          <p>Оцінка напрямків росту, корекція ліній, застосування лікувальних олій і рекомендації по домашньому догляду.</p>
+
+          <h4 style="margin-top:14px;">FAQ</h4>
+          <details><summary>Чи підходить для чутливої шкіри?</summary><div>Так — підбираємо м’які продукти й тестуємо реакцію.</div></details>
+          <details><summary>Як часто потрібен догляд?</summary><div>Рекомендовано підтримку кожні 3–4 тижні для збереження форми.</div></details>
+        </main>
+
+        <aside class="svc-side">
+          <div class="svc-side-box">
+            <h4>Деталі</h4>
+            <p class="muted">Майстер: Олег · Час: 30–45 хв · Ціна від 300 грн</p>
+          </div>
+
+          <div class="svc-side-box mt-4">
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn btn-ghost svc-close" data-close="modal-svc3">Скасувати</button>
+              <button class="btn btn-accent svc-book" data-book-service="Корекція бороди">Записатись</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal svc4 -->
+  <div id="modal-svc4" class="svc-backdrop" aria-hidden="true">
+    <div class="svc-modal" role="dialog" aria-labelledby="modal-svc4-title">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="modal-svc4-title">Відновлення волосся — програми</h3>
+          <p class="muted">Курси 30/60/90 днів, ампули, маски та підтримка майстра.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost svc-close" data-close="modal-svc4">Скасувати</button>
+          <button class="btn btn-accent svc-close" data-close="modal-svc4">×</button>
+        </div>
+      </div>
+
+      <div class="svc-layout mt-6">
+        <main class="svc-main">
+          <div class="svc-hero" style="background-image:url('');"></div>
+
+          <h4>Що входить</h4>
+          <p>Індивідуальна терапія, ампулотерапія, контроль та адаптація плану по мірі прогресу.</p>
+
+          <h4 style="margin-top:14px;">FAQ</h4>
+          <details><summary>Як швидко помітний результат?</summary><div>Перші зміни через 2–4 тижні, помітна трансформація після повного курсу.</div></details>
+        </main>
+
+        <aside class="svc-side">
+          <div class="svc-side-box">
+            <h4>Деталі</h4>
+            <p class="muted">Майстер: Ірина · Час: 90–150 хв · Ціна за домовленістю</p>
+          </div>
+
+          <div class="svc-side-box mt-4">
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn btn-ghost svc-close" data-close="modal-svc4">Скасувати</button>
+              <button class="btn btn-accent svc-book" data-book-service="Відновлення волосся">Записатись</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal svc5 -->
+  <div id="modal-svc5" class="svc-backdrop" aria-hidden="true">
+    <div class="svc-modal" role="dialog" aria-labelledby="modal-svc5-title">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="modal-svc5-title">Весільний пакет — тест та день</h3>
+          <p class="muted">Таймінг, тест-стайлінг, координація в день події.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost svc-close" data-close="modal-svc5">Скасувати</button>
+          <button class="btn btn-accent svc-close" data-close="modal-svc5">×</button>
+        </div>
+      </div>
+
+      <div class="svc-layout mt-6">
+        <main class="svc-main">
+          <div class="svc-hero" style="background-image:url('');"></div>
+
+          <h4>План</h4>
+          <p>Тестування образів, резервні варіанти, таймінг на день події та координація з командою.</p>
+
+          <h4 style="margin-top:14px;">FAQ</h4>
+          <details><summary>Чи можливий виїзд на локацію?</summary><div>Так, за домовленістю та з урахуванням логістики.</div></details>
+        </main>
+
+        <aside class="svc-side">
+          <div class="svc-side-box">
+            <h4>Команда</h4>
+            <p class="muted">Анна, Марія — координація з фотографом за потреби.</p>
+          </div>
+
+          <div class="svc-side-box mt-4">
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn btn-ghost svc-close" data-close="modal-svc5">Скасувати</button>
+              <button class="btn btn-accent svc-book" data-book-service="Весільний пакет">Записатись</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal svc6 -->
+  <div id="modal-svc6" class="svc-backdrop" aria-hidden="true">
+    <div class="svc-modal" role="dialog" aria-labelledby="modal-svc6-title">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="modal-svc6-title">Експрес-стайлінг — швидкий результат</h3>
+          <p class="muted">Швидке оформлення вигляду перед заходом.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost svc-close" data-close="modal-svc6">Скасувати</button>
+          <button class="btn btn-accent svc-close" data-close="modal-svc6">×</button>
+        </div>
+      </div>
+
+      <div class="svc-layout mt-6">
+        <main class="svc-main">
+          <div class="svc-hero" style="background-image:url('');"></div>
+
+          <h4>Процедура</h4>
+          <p>20–30 хв: очищення, текстурування, сушка і легка фінішна обробка.</p>
+
+          <h4 style="margin-top:14px;">FAQ</h4>
+          <details><summary>Чи підходить для всіх волосся?</summary><div>Так — майстер підбере оптимальну технологію для вашого типу волосся.</div></details>
+        </main>
+
+        <aside class="svc-side">
+          <div class="svc-side-box">
+            <h4>Деталі</h4>
+            <p class="muted">Майстер: Ірина · Час: 20–30 хв · Ціна від 200 грн</p>
+          </div>
+
+          <div class="svc-side-box mt-4">
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn btn-ghost svc-close" data-close="modal-svc6">Скасувати</button>
+              <button class="btn btn-accent svc-book" data-book-service="Експрес-стайлінг">Записатись</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== styles (для модалок) ===== -->
+  <style>
+    .svc-backdrop { position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:28px; background:rgba(3,3,3,0.6); z-index:1200; }
+    .svc-backdrop.show { display:flex; }
+    .svc-modal { width:min(1100px,96%); max-height:92vh; overflow:auto; border-radius:12px; padding:20px; background:linear-gradient(180deg,#08080a,#0b0b0b); color:#fff; box-shadow:0 30px 80px rgba(0,0,0,0.7); border:1px solid rgba(255,255,255,0.04); }
+    .svc-layout { display:grid; grid-template-columns: 1fr 320px; gap:18px; margin-top:16px; }
+    .svc-hero { height:220px; background:#0d0d0d; border-radius:8px; background-size:cover; background-position:center; }
+    .svc-side { min-width:260px; }
+    .svc-side-box { background:rgba(255,255,255,0.02); padding:12px; border-radius:8px; color:#eaeaea; }
+    .svc-main details { background:rgba(255,255,255,0.02); padding:12px; border-radius:8px; margin-top:10px; }
+    .svc-main summary { cursor:pointer; font-weight:700; color:#fff; }
+    @media (max-width:900px) { .svc-layout { grid-template-columns: 1fr; } .svc-side { min-width:auto; } }
+  </style>
+
+  <!-- ===== script (робота модалок) ===== -->
+  <script>
+    (function(){
+      // Open modal by id
+      function openModalById(id) {
+        const modal = document.getElementById(id);
+        if(!modal) return;
+        modal.classList.add('show');
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+
+        // close all <details> inside modal (collapsed)
+        modal.querySelectorAll('details').forEach(d => d.removeAttribute('open'));
+
+        // focus first focusable element for accessibility
+        setTimeout(() => {
+          const focusable = modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+          if(focusable) try { focusable.focus(); } catch(e){}
+        }, 40);
+      }
+
+      // Close single modal/backdrop element or by id
+      function closeModal(target) {
+        if(!target) return;
+        if(typeof target === 'string') {
+          const m = document.getElementById(target);
+          if(m) {
+            m.classList.remove('show');
+            m.style.display = 'none';
+            m.setAttribute('aria-hidden','true');
+          }
+        } else {
+          // element (backdrop) passed
+          const backdrop = target.closest('.svc-backdrop') || (target.classList && target.classList.contains('svc-backdrop') ? target : null);
+          if(backdrop) {
+            backdrop.classList.remove('show');
+            backdrop.style.display = 'none';
+            backdrop.setAttribute('aria-hidden','true');
+          }
+        }
+        // if no svc-backdrops visible — restore body scroll
+        const anyOpen = Array.from(document.querySelectorAll('.svc-backdrop')).some(b => b.style.display === 'flex' || b.classList.contains('show'));
+        if(!anyOpen) document.body.style.overflow = '';
+      }
+
+      // Close all svc-backdrops
+      function closeAllSvc() {
+        document.querySelectorAll('.svc-backdrop').forEach(b => {
+          b.classList.remove('show');
+          b.style.display = 'none';
+          b.setAttribute('aria-hidden','true');
+        });
+        document.body.style.overflow = '';
+      }
+
+      // Document click delegation
+      document.addEventListener('click', function(e){
+        // Open detail modal
+        const detailBtn = e.target.closest('button[data-action="detail"][data-detail-id]');
+        if(detailBtn) {
+          const svc = detailBtn.getAttribute('data-detail-id'); // e.g. svc1
+          if(svc) openModalById('modal-' + svc);
+          return;
+        }
+
+        // Close buttons (data-close="modal-id")
+        const closeBtn = e.target.closest('[data-close]');
+        if(closeBtn) {
+          const id = closeBtn.getAttribute('data-close');
+          if(id) closeModal(id);
+          else closeModal(closeBtn);
+          return;
+        }
+
+        // svc-close class fallback
+        const svcClose = e.target.closest('.svc-close');
+        if(svcClose && !svcClose.hasAttribute('data-close')) {
+          closeModal(svcClose);
+          return;
+        }
+
+        // Booking from modal: buttons with data-book-service
+        const bookBtn = e.target.closest('[data-book-service]');
+        if(bookBtn) {
+          const svcName = bookBtn.getAttribute('data-book-service') || '';
+          // close svc modals
+          closeAllSvc();
+          // open global booking modal if exists (#modalBook)
+          const globalBooking = document.getElementById('modalBook') || document.querySelector('.modal-backdrop#modalBook') || document.getElementById('modal-book');
+          if(globalBooking) {
+            // show booking modal (using same pattern as earlier in page)
+            globalBooking.classList.add('show');
+            globalBooking.style.display = 'flex';
+            globalBooking.setAttribute('aria-hidden','false');
+            document.body.style.overflow = 'hidden';
+            // try to set service input value
+            const svcInput = globalBooking.querySelector('input[name="service"], textarea[name="service"], select[name="service"]');
+            if(svcInput) svcInput.value = svcName;
+          } else {
+            // fallback: click main booking button if present
+            const mainBtn = document.getElementById('mainBookBtn');
+            if(mainBtn) mainBtn.click();
+            else alert('Форма запису не знайдена. Послуга: ' + svcName);
+          }
+          return;
+        }
+
+        // Backdrop click: close if clicked on backdrop itself
+        const bp = e.target.closest('.svc-backdrop');
+        if(bp && e.target === bp) {
+          closeModal(bp);
+          return;
+        }
+      });
+
+      // Keyboard ESC to close any open svc-backdrops immediately
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape') {
+          closeAllSvc();
+        }
+      });
+
+      // Ensure all svc-backdrops are hidden on load
+      document.addEventListener('DOMContentLoaded', function(){
+        document.querySelectorAll('.svc-backdrop').forEach(b => { b.style.display = 'none'; b.setAttribute('aria-hidden','true'); b.classList.remove('show'); });
+      });
+    })();
+  </script>
+</section>
+
+<script>
+(function(){
+  // Guard: щоб не ініціалізувати двічі
+  if(window.__modalSystemInitialized) return;
+  window.__modalSystemInitialized = true;
+
+  const BACKDROP_SELECTOR = '.modal-backdrop';
+  const BODY = document.body;
+
+  // Стек відкритих модалів (останній — topmost)
+  const openStack = [];
+
+  // Зберігаємо останній фокусований елемент перед відкриттям модалки
+  const lastFocusMap = new WeakMap();
+
+  // Пошук backdrop за id або елементом
+  function resolveBackdrop(ref){
+    if(!ref) return null;
+    if(typeof ref === 'string') return document.getElementById(ref) || document.querySelector('#' + CSS.escape(ref));
+    if(ref instanceof Element){
+      if(ref.matches && ref.matches(BACKDROP_SELECTOR)) return ref;
+      return ref.closest(BACKDROP_SELECTOR);
+    }
+    return null;
+  }
+
+  // Повертає перший фокусований елемент всередині backdrop
+  function findFocusable(modal) {
+    if(!modal) return null;
+    return modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  }
+
+  function updateBodyScroll() {
+    // якщо є відкриті модалки — блокуємо скрол, інакше — дозволяємо
+    if(openStack.length > 0) BODY.style.overflow = 'hidden';
+    else BODY.style.overflow = '';
+  }
+
+  // Bring modal to top: встановлюємо великий z-index за порядком, або просто class
+  let baseZ = 900; // базовий z-index для модалів
+  function bringToTop(modal) {
+    try {
+      baseZ += 2;
+      modal.style.zIndex = baseZ;
+    } catch(e){}
+  }
+
+  // Відкрити модалку
+  function openModal(ref) {
+    try {
+      const modal = resolveBackdrop(ref);
+      if(!modal) return;
+      // якщо вже в стеку — перемістити на верх
+      const existsIndex = openStack.indexOf(modal);
+      if(existsIndex !== -1) {
+        // прибрати стару позицію
+        openStack.splice(existsIndex, 1);
+      } else {
+        // зберігаємо на що фокусувалися перед відкриттям
+        lastFocusMap.set(modal, document.activeElement);
+      }
+
+      // показуємо
+      modal.classList.add('show');
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+      bringToTop(modal);
+      openStack.push(modal);
+      updateBodyScroll();
+
+      // focus на перший інтерактивний елемент в модалці
+      setTimeout(()=>{
+        const f = findFocusable(modal);
+        if(f && typeof f.focus === 'function') f.focus();
+      }, 20);
+    } catch(err) {
+      console.error('openModal error', err);
+    }
+  }
+
+  // Закрити модалку
+  function closeModal(ref) {
+    try {
+      const modal = resolveBackdrop(ref);
+      if(!modal) return;
+      // Видаляємо зі стеку всі входження цієї модалки
+      for(let i = openStack.length -1; i >= 0; i--){
+        if(openStack[i] === modal) openStack.splice(i,1);
+      }
+
+      modal.classList.remove('show');
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden','true');
+
+      // restore focus на попередній елемент, якщо зберігся
+      try {
+        const prev = lastFocusMap.get(modal);
+        if(prev && typeof prev.focus === 'function') prev.focus();
+      } catch(e){ /* silent */ }
+
+      updateBodyScroll();
+    } catch(err) {
+      console.error('closeModal error', err);
+    }
+  }
+
+  // Закрити верхню модалку (topmost)
+  function closeTopModal() {
+    try {
+      const top = openStack.pop();
+      if(!top) return;
+      top.classList.remove('show');
+      top.style.display = 'none';
+      top.setAttribute('aria-hidden','true');
+      try {
+        const prev = lastFocusMap.get(top);
+        if(prev && typeof prev.focus === 'function') prev.focus();
+      } catch(e){}
+      updateBodyScroll();
+    } catch(err) { console.error('closeTopModal', err); }
+  }
+
+  function closeAllModals() {
+    try {
+      // копіюємо, оскільки closeModal змінює стек
+      const copy = openStack.slice();
+      copy.forEach(m => {
+        try {
+          m.classList.remove('show');
+          m.style.display = 'none';
+          m.setAttribute('aria-hidden','true');
+          const prev = lastFocusMap.get(m);
+          if(prev && typeof prev.focus === 'function') prev.focus();
+        } catch(e){}
+      });
+      openStack.length = 0;
+      updateBodyScroll();
+    } catch(err) { console.error('closeAllModals', err); }
+  }
+
+  // Делегований обробник кліків (все в одному місці)
+  document.addEventListener('click', function(e){
+    try {
+      // 1) кнопки "Детальніше" — різні варіації: data-action="detail" або class detailBtn або data-detail-id
+      const detailBtn = e.target.closest('button[data-action="detail"], button.detailBtn');
+      if(detailBtn) {
+        e.preventDefault();
+        // якщо кнопка має data-detail-id — відкриваємо modal-svcX (структура: modal-svc1)
+        const id = detailBtn.getAttribute('data-detail-id');
+        if(id) {
+          // очікується, що у вас є елемент з id="modal-svc1" або "modal-svc1" як modal-backdrop
+          const modalId = 'modal-' + id;
+          openModal(modalId);
+        } else {
+          // загальний детайл
+          openModal('modalDetail');
+        }
+        return;
+      }
+
+      // 2) кнопки з data-action="book", або кнопки з class bookBtn
+      const bookBtn = e.target.closest('button[data-action="book"], button.bookBtn');
+      if(bookBtn) {
+        e.preventDefault();
+        openModal('modalBook');
+        return;
+      }
+
+      // 3) reply / complaint
+      const replyBtn = e.target.closest('button[data-action="reply"]');
+      if(replyBtn) { e.preventDefault(); openModal('modalReply'); return; }
+      const compBtn = e.target.closest('button[data-action="complaint"]');
+      if(compBtn) { e.preventDefault(); openModal('modalComplaint'); return; }
+
+      // 4) кнопки які мають data-close атрибут (значення може бути id модалки)
+      const closeBtn = e.target.closest('[data-close]');
+      if(closeBtn) {
+        e.preventDefault();
+        const targetId = closeBtn.getAttribute('data-close');
+        if(targetId) closeModal(targetId);
+        else {
+          // якщо атрибут є, але пустий — закриваємо найближчий backdrop
+          const bp = closeBtn.closest(BACKDROP_SELECTOR);
+          if(bp) closeModal(bp);
+        }
+        return;
+      }
+
+      // 5) клік по бекдропу сам по собі закриває цю бекдроп-модалку (тільки якщо клік точно по backdrop)
+      const backdrop = e.target.closest(BACKDROP_SELECTOR);
+      if(backdrop && e.target === backdrop) {
+        // закриваємо цю модалку
+        closeModal(backdrop);
+        return;
+      }
+
+    } catch(err) {
+      console.error('modal click handler', err);
+    }
+  });
+
+  // Закриття при натисканні Esc — закриваємо верхню модалку
+  document.addEventListener('keydown', function(e){
+    try {
+      if(e.key === 'Escape' || e.key === 'Esc') {
+        if(openStack.length > 0) {
+          closeTopModal();
+        } else {
+          // нічого не відкрито — нічого не робимо
+        }
+      }
+    } catch(err){ console.error('keydown handler', err); }
+  });
+
+  // Додаємо делегований обробник для кнопок open/close якщо хтось напряму викликає focus/enter
+  // (допомагає робити багаторазове натискання без помилок)
+  // Переконаємось, що при зміні DOM backdrop-елементи приховані спочатку
+  document.addEventListener('DOMContentLoaded', function(){
+    try {
+      document.querySelectorAll(BACKDROP_SELECTOR).forEach(b => {
+        b.classList.remove('show');
+        b.style.display = 'none';
+        b.setAttribute('aria-hidden','true');
+        // ensure pointer-events are enabled for clicks on backdrop
+        b.style.pointerEvents = '';
+      });
+    } catch(e){ console.error('init backdrop hide', e); }
+  });
+
+  // Простий focus-trap (утримує табуляцію в межах top modal)
+  document.addEventListener('keydown', function(e){
+    try {
+      if(e.key !== 'Tab') return;
+      if(openStack.length === 0) return;
+      const modal = openStack[openStack.length - 1];
+      const focusables = Array.from(modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+                              .filter(el => !el.hasAttribute('disabled') && el.offsetParent !== null);
+      if(focusables.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if(e.shiftKey) {
+        if(active === first || active === modal) {
+          last.focus();
+          e.preventDefault();
+        }
+      } else {
+        if(active === last) {
+          first.focus();
+          e.preventDefault();
+        }
+      }
+    } catch(err){ console.error('focus-trap', err); }
+  });
+
+  // Публічні хелпери (для дебагу)
+  window.modalSystem = {
+    open: openModal,
+    close: closeModal,
+    closeAll: closeAllModals,
+    isOpen: (idOrEl) => {
+      const m = resolveBackdrop(idOrEl);
+      return m && (openStack.indexOf(m) !== -1);
+    },
+    getOpenStack: () => openStack.slice()
+  };
+
+})();
+</script>
+<script>
+(function(){
+  if(window.__modalSystemInitialized) return;
+  window.__modalSystemInitialized = true;
+
+  const BACKDROP_SELECTOR = '.modal-backdrop';
+  const openStack = [];
+  const lastFocusMap = new WeakMap();
+
+  function resolveBackdrop(ref){
+    if(!ref) return null;
+    if(typeof ref === 'string') return document.getElementById(ref) || document.querySelector('#' + CSS.escape(ref));
+    if(ref instanceof Element) return ref.closest(BACKDROP_SELECTOR);
+    return null;
+  }
+
+  function findFocusable(modal) {
+    return modal?.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])') || null;
+  }
+
+  function bringToTop(modal) {
+    modal.style.zIndex = 1000 + openStack.length;
+  }
+
+  function openModal(ref) {
+    const modal = resolveBackdrop(ref);
+    if(!modal) return;
+    const idx = openStack.indexOf(modal);
+    if(idx !== -1) openStack.splice(idx,1);
+    else lastFocusMap.set(modal, document.activeElement);
+
+    modal.classList.add('show');
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+    bringToTop(modal);
+    openStack.push(modal);
+
+    setTimeout(()=>{
+      const f = findFocusable(modal);
+      f?.focus();
+    }, 20);
+  }
+
+  function closeModal(ref) {
+    const modal = resolveBackdrop(ref);
+    if(!modal) return;
+    const idx = openStack.indexOf(modal);
+    if(idx !== -1) openStack.splice(idx,1);
+
+    modal.classList.remove('show');
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden','true');
+
+    const prev = lastFocusMap.get(modal);
+    prev?.focus?.();
+  }
+
+  function closeTopModal() {
+    const top = openStack.pop();
+    if(!top) return;
+    top.classList.remove('show');
+    top.style.display = 'none';
+    top.setAttribute('aria-hidden','true');
+    const prev = lastFocusMap.get(top);
+    prev?.focus?.();
+  }
+
+  // Делегований click-обробник
+  document.addEventListener('click', function(e){
+    // detail
+    const detailBtn = e.target.closest('button[data-action="detail"], button.detailBtn');
+    if(detailBtn) {
+      const id = detailBtn.getAttribute('data-detail-id');
+      openModal(id ? 'modal-' + id : 'modalDetail');
+      return;
+    }
+    // book
+    const bookBtn = e.target.closest('button[data-action="book"], button.bookBtn');
+    if(bookBtn) { openModal('modalBook'); return; }
+    // reply / complaint
+    const replyBtn = e.target.closest('button[data-action="reply"]');
+    if(replyBtn) { openModal('modalReply'); return; }
+    const compBtn = e.target.closest('button[data-action="complaint"]');
+    if(compBtn) { openModal('modalComplaint'); return; }
+
+    // close
+    const closeBtn = e.target.closest('[data-close]');
+    if(closeBtn) {
+      const targetId = closeBtn.getAttribute('data-close');
+      closeModal(targetId || closeBtn.closest(BACKDROP_SELECTOR));
+      return;
+    }
+
+    // backdrop click
+    const backdrop = e.target.closest(BACKDROP_SELECTOR);
+    if(backdrop && e.target === backdrop) {
+      closeModal(backdrop);
+      return;
+    }
+  });
+
+  // Esc для закриття верхньої модалки
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' || e.key === 'Esc') closeTopModal();
+  });
+
+  // Ініціалізація (всі модалки спочатку сховані)
+  document.addEventListener('DOMContentLoaded', ()=>{
+    document.querySelectorAll(BACKDROP_SELECTOR).forEach(b=>{
+      b.classList.remove('show');
+      b.style.display = 'none';
+      b.setAttribute('aria-hidden','true');
+    });
+  });
+
+  // Експортуємо API
+  window.modalSystem = {
+    open: openModal,
+    close: closeModal,
+    closeAll: ()=> openStack.slice().forEach(m=>closeModal(m)),
+    isOpen: idOrEl => openStack.includes(resolveBackdrop(idOrEl))
+  };
+})();
+</script>
+<script>
+/**
+ * Fix scroll position after modal close
+ * - Пам’ятає місце прокрутки при відкритті модалки
+ * - Повертає на те саме місце після закриття
+ */
+
+(function(){
+  let lastScrollY = 0;
+
+  // Коли відкривається модалка → запам’ятовуємо скрол
+  document.addEventListener("click", function(e){
+    const btn = e.target.closest('[data-open],[data-action="book"],[data-detail-id]');
+    if(btn){
+      lastScrollY = window.scrollY;
+    }
+  });
+
+  // Коли закривається модалка → повертаємось на попередній скрол
+  document.addEventListener("click", function(e){
+    const btn = e.target.closest('[data-close]');
+    if(btn){
+      setTimeout(()=>{
+        window.scrollTo({ top: lastScrollY, left: 0, behavior: "instant" });
+      }, 0);
+    }
+  });
+
+  // Якщо закриваємо по Esc або кліку на фон
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape"){
+      setTimeout(()=>{
+        window.scrollTo({ top: lastScrollY, left: 0, behavior: "instant" });
+      }, 0);
+    }
+  });
+
+  document.addEventListener("click", function(e){
+    const backdrop = e.target.closest(".modal-backdrop");
+    if(backdrop && e.target===backdrop){
+      setTimeout(()=>{
+        window.scrollTo({ top: lastScrollY, left: 0, behavior: "instant" });
+      }, 0);
+    }
+  });
+})();
+</script>
+
+
+    <!-- REVIEWS / TABLE -->
+    <section id="reviews" class="px-6 md:px-12 lg:px-24 py-12">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl font-semibold" style="font-family:'Playfair Display';">Архів відгуків</h2>
+        <p class="muted mt-2">Фільтри та компактна таблиця для адміністрування відгуків.</p>
+
+        <div class="mt-6 glass p-4">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex gap-3 items-center">
+              <label class="muted text-sm">Послуга</label>
+              <select id="filterService" class="p-2 rounded bg-transparent border border-white/6 muted">
+                <option value="">Всі послуги</option>
+                <option value="Стрижка">Стрижка</option>
+                <option value="Фарбування">Фарбування</option>
+                <option value="Відновлення">Відновлення</option>
+                <option value="Весільний пакет">Весільний пакет</option>
+                <option value="Експрес-стайлінг">Експрес-стайлінг</option>
+              </select>
+
+              <label class="muted text-sm">Рейтинг</label>
+              <select id="filterRating" class="p-2 rounded bg-transparent border border-white/6 muted">
+                <option value="">Всі рейтинги</option>
+                <option value="5">5</option>
+                <option value="4">4</option>
+                <option value="3">3</option>
+              </select>
+
+              <button class="btn btn-ghost" id="clearFiltersBtn">Скинути фільтри</button>
+              <button class="btn btn-ghost" id="openSubmitBtn2">Залишити відгук</button>
+            </div>
+            <div class="muted" id="reviewsCount">Показано 1–10 з 1 238+</div>
+          </div>
+
+          <div style="overflow:auto;">
+            <table class="reviews-table" id="reviewsTable">
+              <thead>
+                <tr><th>ID</th><th>Клієнт</th><th>Дата</th><th>Послуга</th><th>Майстер</th><th>Рейтинг</th><th>Витяг</th><th>Статус</th><th>Дії</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#H12345</td>
+                  <td>І.І.</td>
+                  <td>2025-08-24</td>
+                  <td>Стрижка</td>
+                  <td>Олег</td>
+                  <td>★★★★★</td>
+                  <td>Чудово: швидко, професійно, без стресу.</td>
+                  <td><span class="badge" style="background:#16a34a;">VERIFIED</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-ghost" data-action="detail" data-detail-id="revH12345">Детальніше</button>
+                      <button class="btn btn-ghost" data-action="reply">Відповісти</button>
+                      <button class="btn btn-ghost" data-action="complaint">Поскаржитись</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>#H12344</td>
+                  <td>М.К.</td>
+                  <td>2025-08-22</td>
+                  <td>Фарбування</td>
+                  <td>Марія</td>
+                  <td>★★★★★</td>
+                  <td>Професіоналізм та увага до деталей. Рекомендую!</td>
+                  <td><span class="badge" style="background:#16a34a;">VERIFIED</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-ghost" data-action="detail" data-detail-id="revH12344">Детальніше</button>
+                      <button class="btn btn-ghost" data-action="reply">Відповісти</button>
+                      <button class="btn btn-ghost" data-action="complaint">Поскаржитись</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>#H12343</td>
+                  <td>О.П.</td>
+                  <td>2025-08-19</td>
+                  <td>Відновлення</td>
+                  <td>Ірина</td>
+                  <td>★★★★☆</td>
+                  <td>Видно прогрес за 30 днів — дуже задоволений.</td>
+                  <td><span class="badge" style="background:#f59e0b;">IN_REVIEW</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-ghost" data-action="detail" data-detail-id="revH12343">Детальніше</button>
+                      <button class="btn btn-ghost" data-action="reply">Відповісти</button>
+                      <button class="btn btn-ghost" data-action="complaint">Поскаржитись</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>#H12342</td>
+                  <td>Т.С.</td>
+                  <td>2025-08-15</td>
+                  <td>Стрижка</td>
+                  <td>Олег</td>
+                  <td>★★★★★</td>
+                  <td>Ідеально підготовили до події. Рекомендую салон.</td>
+                  <td><span class="badge" style="background:#16a34a;">VERIFIED</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-ghost" data-action="detail" data-detail-id="revH12342">Детальніше</button>
+                      <button class="btn btn-ghost" data-action="reply">Відповісти</button>
+                      <button class="btn btn-ghost" data-action="complaint">Поскаржитись</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>#H12341</td>
+                  <td>В.Р.</td>
+                  <td>2025-08-12</td>
+                  <td>Весільний пакет</td>
+                  <td>Анна</td>
+                  <td>★★★★★</td>
+                  <td>Робота без стресу, все вчасно і красиво.</td>
+                  <td><span class="badge" style="background:#16a34a;">VERIFIED</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-ghost" data-action="detail" data-detail-id="revH12341">Детальніше</button>
+                      <button class="btn btn-ghost" data-action="reply">Відповісти</button>
+                      <button class="btn btn-ghost" data-action="complaint">Поскаржитись</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>#H12340</td>
+                  <td>А.Б.</td>
+                  <td>2025-08-08</td>
+                  <td>Фарбування</td>
+                  <td>Марія</td>
+                  <td>★★★★☆</td>
+                  <td>Великий професіоналізм, дякую!</td>
+                  <td><span class="badge" style="background:#f59e0b;">IN_REVIEW</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-ghost" data-action="detail" data-detail-id="revH12340">Детальніше</button>
+                      <button class="btn btn-ghost" data-action="reply">Відповісти</button>
+                      <button class="btn btn-ghost" data-action="complaint">Поскаржитись</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>#H12339</td>
+                  <td>Ю.К.</td>
+                  <td>2025-07-30</td>
+                  <td>Корекція бороди</td>
+                  <td>Олег</td>
+                  <td>★★★★★</td>
+                  <td>Одна з найкращих корекцій, які я мав.</td>
+                  <td><span class="badge" style="background:#16a34a;">VERIFIED</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-ghost" data-action="detail" data-detail-id="revH12339">Детальніше</button>
+                      <button class="btn btn-ghost" data-action="reply">Відповісти</button>
+                      <button class="btn btn-ghost" data-action="complaint">Поскаржитись</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>#H12338</td>
+                  <td>С.М.</td>
+                  <td>2025-07-20</td>
+                  <td>Експрес-стайлінг</td>
+                  <td>Ірина</td>
+                  <td>★★★★☆</td>
+                  <td>Допомогли швидко підготуватись до події, дуже зручно.</td>
+                  <td><span class="badge" style="background:#16a34a;">VERIFIED</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-ghost" data-action="detail" data-detail-id="revH12338">Детальніше</button>
+                      <button class="btn btn-ghost" data-action="reply">Відповісти</button>
+                      <button class="btn btn-ghost" data-action="complaint">Поскаржитись</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>#H12337</td>
+                  <td>П.Н.</td>
+                  <td>2025-07-05</td>
+                  <td>Відновлення</td>
+                  <td>Марія</td>
+                  <td>★★★★★</td>
+                  <td>Помітний результат після другого візиту — спасибі!</td>
+                  <td><span class="badge" style="background:#16a34a;">VERIFIED</span></td>
+                  <td>
+                    <div class="flex gap-2">
+                      <button class="btn btn-ghost" data-action="detail" data-detail-id="revH12337">Детальніше</button>
+                      <button class="btn btn-ghost" data-action="reply">Відповісти</button>
+                      <button class="btn btn-ghost" data-action="complaint">Поскаржитись</button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+            <div id="noResults" style="display:none; padding:14px; color:#fff;">Результатів не знайдено за поточними фільтрами.</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="px-6 md:px-12 lg:px-24 py-16 text-center">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-semibold" style="font-family:'Playfair Display';">Побачили результат — хочете свій?</h2>
+        <p class="muted mt-3">Запишіться і ми підберемо майстра, продукти і час. Після візиту отримаєте лінк для відгуку.</p>
+        <div class="mt-6">
+          <button class="btn btn-accent btn-lg" id="finalCTA">Записатись</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="px-6 md:px-12 lg:px-24 py-8 muted text-sm" style="position:relative; z-index:30;">
+    <div class="max-w-6xl mx-auto text-center">© 2025 — Dreamers Salon • Політика конфіденційності • Contact</div>
+  </footer>
+
+  <!-- ===== MODALS ===== -->
+  <!-- Featured modal with Swiper -->
+  <div id="modalFeatured" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal glass" role="document" aria-labelledby="featuredTitle">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="featuredTitle">Вибране — глибинні кейси</h3>
+          <p class="lead">Короткий фільтр: фото/відео, рейтинг, дата. Оберіть кейс для повного перегляду.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost" data-close="modalFeatured">Скасувати</button>
+          <button class="btn btn-accent" data-close="modalFeatured">×</button>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <!-- Swiper -->
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide glass p-4">
+              <div class="flex gap-4">
+                <div style="width:140px;height:100px;background:#0b0b0b;border-radius:8px;"></div>
+                <div>
+                  <div class="title">Трансформація: текстура</div>
+                  <div class="muted">Стрижка • 12.07.2025 • ★★★★★</div>
+                  <p class="muted mt-2">Короткий витяг: повний опис процесу і результатів, рекомендовані продукти.</p>
+                  <div class="mt-3 flex gap-2">
+                    <button class="btn btn-ghost detailBtn" data-detail-id="feat1">Детальніше</button>
+                    <button class="btn btn-accent bookBtn">Записатись</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide glass p-4">
+              <div class="flex gap-4">
+                <div style="width:140px;height:100px;background:#0b0b0b;border-radius:8px;"></div>
+                <div>
+                  <div class="title">Весільний кейс</div>
+                  <div class="muted">Весільний пакет • 01.06.2025 • ★★★★★</div>
+                  <p class="muted mt-2">План заходів: тест-стрижка, підготування образу, фінальне укладання.</p>
+                  <div class="mt-3 flex gap-2">
+                    <button class="btn btn-ghost detailBtn" data-detail-id="feat2">Детальніше</button>
+                    <button class="btn btn-accent bookBtn">Записатись</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide glass p-4">
+              <div class="flex gap-4">
+                <div style="width:140px;height:100px;background:#0b0b0b;border-radius:8px;"></div>
+                <div>
+                  <div class="title">Реконструкція після хімії</div>
+                  <div class="muted">Відновлення • 15.05.2025 • ★★★★★</div>
+                  <p class="muted mt-2">Деталі програми по відновленню, ампули та домашній план на 90 днів.</p>
+                  <div class="mt-3 flex gap-2">
+                    <button class="btn btn-ghost detailBtn" data-detail-id="feat3">Детальніше</button>
+                    <button class="btn btn-accent bookBtn">Записатись</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- navigation -->
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail modal (used for Detальніше for services and reviews) -->
+  <div id="modalDetail" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal glass" role="document" aria-labelledby="detailTitle">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="detailTitle">[Ім'я / Ініціали] — Послуга — ★★★★★ — Дата</h3>
+          <p class="lead" id="detailLead">Повний кейс: від початкового стану до докладного плану догляду.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost" data-close="modalDetail">Скасувати</button>
+          <button class="btn btn-accent" data-close="modalDetail">×</button>
+        </div>
+      </div>
+
+      <div class="mt-6" id="detailContent">
+        <!-- dynamic content will be injected here -->
+        <div style="height:260px; background:#0d0d0d; border-radius:8px;"></div>
+        <h4 class="mt-4" style="font-family:'Montserrat';">Повний опис клієнта</h4>
+        <p class="muted" style="text-align:justify;">
+          Тут з'явиться докладний опис — текст генерується динамічно відповідно до кнопки «Детальніше». У модалці може бути кілька абзаців, технічний блок майстра, рекомендації по догляду та таблиця з планом на 30/60/90 днів.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking modal (form) -->
+  <div id="modalBook" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal glass" role="document" aria-labelledby="bookTitle">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="bookTitle">Форма запису</h3>
+          <p class="lead">Заповніть дані, ми зателефонуємо для підтвердження та надамо ID броні.</p>
+        </div>
+        <div>
+          <button class="btn btn-ghost" data-close="modalBook">Скасувати</button>
+          <button class="btn btn-accent" data-close="modalBook">×</button>
+        </div>
+      </div>
+
+      <form id="bookingForm" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3" novalidate>
+        <div>
+          <label class="muted text-sm">Ім'я</label>
+          <input name="name" required class="w-full p-3 rounded bg-transparent border border-white/6" placeholder="Ім'я або ініціали">
+        </div>
+        <div>
+          <label class="muted text-sm">Телефон</label>
+          <input name="phone" required class="w-full p-3 rounded bg-transparent border border-white/6" placeholder="+380 63 000 0000">
+        </div>
+        <div>
+          <label class="muted text-sm">Email</label>
+          <input name="email" type="email" class="w-full p-3 rounded bg-transparent border border-white/6" placeholder="email@example.com">
+        </div>
+        <div>
+          <label class="muted text-sm">Послуга / Референс кейсу</label>
+          <input name="service" class="w-full p-3 rounded bg-transparent border border-white/6" placeholder="Наприклад: Стрижка + борода">
+        </div>
+        <div>
+          <label class="muted text-sm">Бажана дата</label>
+          <input name="date" type="date" class="w-full p-3 rounded bg-transparent border border-white/6">
+        </div>
+        <div>
+          <label class="muted text-sm">Вибір майстра (опц.)</label>
+          <select name="master" class="w-full p-3 rounded bg-transparent border border-white/6">
+            <option value="">Будь-хто</option><option>Олег</option><option>Марія</option><option>Ірина</option><option>Анна</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="muted text-sm">Коментар / Побажання</label>
+          <textarea name="note" rows="4" class="w-full p-3 rounded bg-transparent border border-white/6" placeholder="Опишіть, що хочете отримати"></textarea>
+        </div>
+
+        <div class="md:col-span-2 flex justify-end gap-3">
+          <button type="button" class="btn btn-ghost" data-close="modalBook">Скасувати</button>
+          <button type="submit" class="btn btn-accent">Підтвердити запис</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Submit review modal -->
+  <div id="modalSubmit" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal glass" role="document" aria-labelledby="submitTitle">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 id="submitTitle">Залишити відгук</h3>
+          <p class="lead">Щоб отримати бейдж VERIFIED — оберіть метод верифікації.</p>
+        </div>
+        <div>
+          <button class="btn btn-ghost" data-close="modalSubmit">Скасувати</button>
+          <button class="btn btn-accent" data-close="modalSubmit">×</button>
+        </div>
+      </div>
+
+      <form id="reviewForm" class="mt-4 space-y-3" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div><label class="muted text-sm">Ім'я</label><input name="rname" class="w-full p-3 rounded bg-transparent border border-white/6"></div>
+          <div><label class="muted text-sm">Контакт</label><input name="rcontact" required class="w-full p-3 rounded bg-transparent border border-white/6"></div>
+        </div>
+        <div><label class="muted text-sm">Заголовок</label><input name="rtitle" maxlength="100" class="w-full p-3 rounded bg-transparent border border-white/6"></div>
+        <div><label class="muted text-sm">Повний відгук (мін. 200 символів)</label><textarea name="rbody" required minlength="200" rows="6" class="w-full p-3 rounded bg-transparent border border-white/6"></textarea></div>
+
+        <div class="flex gap-3">
+          <button type="button" class="btn btn-ghost" data-close="modalSubmit">Скасувати</button>
+          <button type="submit" class="btn btn-accent">Відправити і підтвердити</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reply modal -->
+  <div id="modalReply" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal glass" role="document">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3>Відповісти на відгук</h3>
+          <p class="lead muted">Шаблони відповіді та написання вручну.</p>
+        </div>
+        <div>
+          <button class="btn btn-ghost" data-close="modalReply">Скасувати</button>
+          <button class="btn btn-accent" data-close="modalReply">×</button>
+        </div>
+      </div>
+      <div class="mt-4">
+        <textarea id="replyText" rows="6" class="w-full p-3 rounded bg-transparent border border-white/6" placeholder="Напишіть відповідь..."></textarea>
+        <div class="mt-3 flex justify-end gap-3">
+          <button class="btn btn-ghost" data-close="modalReply">Скасувати</button>
+          <button class="btn btn-accent" id="sendReplyBtn">Відправити відповідь</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complaint modal -->
+  <div id="modalComplaint" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal glass" role="document">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3>Поскаржитись</h3>
+          <p class="lead muted">Опишіть проблему, додайте докази — ми створимо тикет.</p>
+        </div>
+        <div>
+          <button class="btn btn-ghost" data-close="modalComplaint">Скасувати</button>
+          <button class="btn btn-accent" data-close="modalComplaint">×</button>
+        </div>
+      </div>
+
+      <form id="complaintForm" class="mt-4 space-y-3">
+        <div>
+          <label class="muted text-sm">Причина</label>
+          <select name="reason" class="w-full p-3 rounded bg-transparent border border-white/6">
+            <option>Незадовільний результат</option>
+            <option>Проблема з комунікацією</option>
+            <option>Інше</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted text-sm">Опис</label>
+          <textarea name="cbody" rows="5" class="w-full p-3 rounded bg-transparent border border-white/6"></textarea>
+        </div>
+        <div class="flex justify-end gap-3">
+          <button class="btn btn-ghost" data-close="modalComplaint">Скасувати</button>
+          <button class="btn btn-accent" type="submit">Надіслати скаргу</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPTS (CDN) -->
+  <script src="https://unpkg.com/alpinejs@3.12.0/dist/cdn.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.12.1/simple-lightbox.min.js"></script>
+
+  <script>
+    // Init AOS
+    document.addEventListener('DOMContentLoaded', () => { AOS.init({ once:true, duration:700 }); });
+
+    // ===== BACKGROUND: GSAP CROSSFADE + KEN-BURNS =====
+    (function bgAnimations(){
+      const slides = Array.from(document.querySelectorAll('.bg-slide'));
+      if(!slides.length) return;
+      let current = 0;
+      slides.forEach((s,i)=> gsap.set(s, {autoAlpha:0, scale:1.04}));
+      gsap.set(slides[0], {autoAlpha:1, scale:1});
+
+      function showNext(){
+        const prev = slides[current];
+        current = (current + 1) % slides.length;
+        const next = slides[current];
+
+        const tl = gsap.timeline();
+        tl.to(prev, {duration:1.2, autoAlpha:0, scale:1.02, ease:"power2.out"});
+        tl.to(next, {duration:1.2, autoAlpha:1, scale:1, ease:"power2.out"}, "<");
+        tl.to(next, {duration:8, scale:1.06, ease:"none", repeat:0});
+      }
+
+      const interval = 7000;
+      let timer = setInterval(showNext, interval);
+      document.addEventListener('visibilitychange', () => {
+        if(document.hidden) clearInterval(timer);
+        else timer = setInterval(showNext, interval);
+      });
+    })();
+
+    // ===== SWIPER for featured modal =====
+    let featuredSwiper;
+    function initFeaturedSwiper(){
+      if(featuredSwiper) return;
+      featuredSwiper = new Swiper('.mySwiper', {
+        slidesPerView:1,
+        spaceBetween:16,
+        navigation:{ nextEl:'.swiper-button-next', prevEl:'.swiper-button-prev' },
+        pagination:{ el:'.swiper-pagination', clickable:true },
+        breakpoints:{ 700:{ slidesPerView:2 } }
+      });
+    }
+
+    // ===== Modal utility: open/close =====
+    const body = document.body;
+    const openers = {
+      open: function(id){
+        const modal = document.getElementById(id);
+        if(!modal) return;
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden','false');
+        body.style.overflow = 'hidden';
+        if(id === 'modalFeatured') initFeaturedSwiper();
+      },
+      close: function(id){
+        const modal = document.getElementById(id);
+        if(!modal) return;
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden','true');
+        body.style.overflow = '';
+      }
+    };
+
+    // wire header buttons (open modals)
+    document.getElementById('openFeaturedBtn').addEventListener('click', ()=> openers.open('modalFeatured'));
+    document.getElementById('openSubmitBtn').addEventListener('click', ()=> openers.open('modalSubmit'));
+    document.getElementById('openSubmitBtn2')?.addEventListener('click', ()=> openers.open('modalSubmit'));
+    document.getElementById('mainBookBtn').addEventListener('click', ()=> openers.open('modalBook'));
+    document.getElementById('finalCTA')?.addEventListener('click', ()=> openers.open('modalBook'));
+
+    // close buttons via data-close attr
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', (e)=> {
+        const id = btn.getAttribute('data-close');
+        openers.close(id);
+      });
+    });
+
+    // ----- DETAIL CONTENT MAPPINGS -----
+    // (same mapping objects as before; omitted here for brevity in comment — they are included below in full)
+    const serviceDetails = {
+      svc1: {
+        header: "І.О. — Класична стрижка — ★★★★☆ — 2025-08-01",
+        lead: "Опис процедури, рекомендації і покроковий план для збереження форми.",
+        html: `
+          <div style="height:220px;background:#0d0d0d;border-radius:8px;"></div>
+          <h4 class="mt-4" style="font-family:'Montserrat';">Коротко про клієнта</h4>
+          <p class="muted" style="text-align:justify;">
+            Клієнт звернувся з бажанням освіжити щоденний образ; волосся було в хорошому стані, але потребувало акуратного коригування довжини.
+            Майстер провів детальну консультацію, підкреслив пропорції обличчя та запропонував класичну техніку з текстуруванням кінчиків.
+          </p>
+          <h4 class="mt-3">Процес</h4>
+          <p class="muted" style="text-align:justify;">
+            1) Оцінка структури волосся і бажаного результату; 2) Стрижка по контуру з контрольними зрізами; 3) Легке текстурування для руху.
+            Загальний час: 50 хв. Рекомендовані продукти: легкий фінішний спрей та крем для текстури.
+          </p>
+          <h5 class="mt-4">Поради</h5>
+          <ul class="muted">
+            <li>Регулярні візити кожні 6–8 тижнів для підтримки форми.</li>
+            <li>Застосовувати термозахист перед укладкою праскою.</li>
+            <li>Домашній догляд: маска 1× на тиждень.</li>
+          </ul>
+        `
+      },
+      svc2: {
+        header: "М.К. — Фарбування & Тонування — ★★★★★ — 2025-07-11",
+        lead: "Підбір відтінку, процедура тонування та план для підтримки кольору.",
+        html: `
+          <div style="height:220px;background:#0d0d0d;border-radius:8px;"></div>
+          <h4 class="mt-4">Передопераційна діагностика</h4>
+          <p class="muted" style="text-align:justify;">
+            Детальна оцінка натурального пігменту, попередніх фарбувань і бажаного відтінку. Процедура включала попереднє освітлення до бази 7 і тонування холодним відтінком.
+          </p>
+          <h4 class="mt-3">Технічний опис</h4>
+          <ol class="muted">
+            <li>Освітлення 15–25 хв у декілька етапів.</li>
+            <li>Тонування для вирівнювання відтінку.</li>
+            <li>Лікувальна сесія після фарбування для закриття кутикули.</li>
+          </ol>
+          <p class="muted">Рекомендації: професійний шампунь для забарвленого волосся, використання анти-жовтого маски 1× на тиждень.</p>
+        `
+      },
+      svc3: {
+        header: "Д.Т. — Корекція бороди — ★★★★☆ — 2025-06-26",
+        lead: "Форма, лікувальний догляд для шкіри і поради щодо підтримки вдома.",
+        html: `
+          <div style="height:220px;background:#0d0d0d;border-radius:8px;"></div>
+          <h4 class="mt-4">Опис випадку</h4>
+          <p class="muted" style="text-align:justify;">
+            Клієнт хотів більш чіткої лінії щік та більш густого вигляду в області підборіддя.
+            Ми провели комбіновану корекцію: триммінг, підрівнювання контурів та легкий пілінг шкіри під бородою.
+          </p>
+          <h4 class="mt-3">Поради після процедури</h4>
+          <p class="muted">Олія для бороди щодня, скраб 1× на тиждень, підрівнювання кожні 2–3 тижні для підтримки форми.</p>
+        `
+      },
+      svc4: {
+        header: "О.П. — Відновлення волосся — ★★★★★ — 2025-05-30",
+        lead: "Комплекс відновлення після використання агресивних фарбувань та термічних процедур.",
+        html: `
+          <div style="height:220px;background:#0d0d0d;border-radius:8px;"></div>
+          <h4 class="mt-4">Програма 90 днів</h4>
+          <p class="muted" style="text-align:justify;">
+            Програма включає ампульні сесії, глибоке кондиціювання і домашній протокол. На першому прийомі — інтенсивна відновлююча сесія, потім — план на 30/60/90 днів.
+          </p>
+          <h4 class="mt-3">Технічний блок</h4>
+          <ul class="muted">
+            <li>Ампульний концентрат: курс 6 процедур.</li>
+            <li>М'яке відновлення кутикули, використання безсульфатних шампунів.</li>
+            <li>Оцінка результату на 30-й та 60-й день.</li>
+          </ul>
+        `
+      },
+      svc5: {
+        header: "В.С. — Весільний пакет — ★★★★★ — 2025-09-12",
+        lead: "Повний супровід образу: від тесту до фінального укладання у день події.",
+        html: `
+          <div style="height:220px;background:#0d0d0d;border-radius:8px;"></div>
+          <h4 class="mt-4">План підготовки</h4>
+          <p class="muted" style="text-align:justify;">
+            1) Тест-стрижка / укладка за 2–4 тижні до події; 2) Корекції та підбір аксесуарів; 3) Фінальне укладання у день заходу з присутністю майстра.
+          </p>
+          <p class="muted">Клієнт отримує рекомендації зі збереження укладки та доступ до експрес-послуг у разі потреби.</p>
+        `
+      },
+      svc6: {
+        header: "А.Н. — Експрес-стайлінг — ★★★☆☆ — 2025-08-18",
+        lead: "Швидкі рішення перед заходом: від 20 хв. до 30 хв.",
+        html: `
+          <div style="height:220px;background:#0d0d0d;border-radius:8px;"></div>
+          <h4 class="mt-4">Що входить</h4>
+          <p class="muted" style="text-align:justify;">
+            Експрес-стайлінг включає миття волосся (якщо потрібно), сушка і фінішна укладка. Ідеально підходить коли потрібно терміново освіжити образ.
+          </p>
+          <p class="muted">Рекомендації: використовувати легкі формуючі засоби, щоб не перевантажувати волосся.</p>
+        `
+      }
+    };
+
+    const reviewDetails = {
+      revH12345: {
+        header: "#H12345 — І.І. — Стрижка — ★★★★★ — 2025-08-24",
+        lead: "Довгий підтверджений кейс з детальним описом процесу та відчуттями клієнта.",
+        html: `
+          <h4 class="mt-2">Повний текст відгуку</h4>
+          <p class="muted" style="text-align:justify;">
+            Я прийшов(ла) з точними очікуваннями і отримав(ла) більше: робота була професійною й уважною.
+            Майстер витратив час на консультацію, пояснив варіанти та підібрав техніку. Результат тримається, волосся виглядає здоровішим.
+            Окремо вдячний(а) за рекомендації по догляду та тестування продуктів на місці.
+          </p>
+          <h4 class="mt-3">Деталі візиту</h4>
+          <p class="muted">Тривалість: 55 хв. Продукти: шампунь відновлюючий, термозахист, фінішний спрей. Рекомендації: повторний візит через 6–8 тижнів.</p>
+          <h4 class="mt-3">Коментар салону</h4>
+          <p class="muted">Дякуємо за довіру. Ми зберегли фотографії «до/після» в кейсі клієнта для подальшого моніторингу.</p>
+        `
+      },
+      revH12344: {
+        header: "#H12344 — М.К. — Фарбування — ★★★★★ — 2025-08-22",
+        lead: "Клієнт описує дуже задовільний результат колористики та поведінку майстра.",
+        html: `
+          <h4 class="mt-2">Повний текст відгуку</h4>
+          <p class="muted" style="text-align:justify;">
+            Чудовий сервіс: майстер уважно поставився до побажань і пояснив ризики при зміні тону.
+            Результат — насичений, рівний колір та блиск. Обов'язково рекомендую салон знайомим.
+          </p>
+          <h4 class="mt-3">Технічні деталі</h4>
+          <p class="muted">Освітлення до рівня 7, тонування холодним відтінком, захисна ампульна процедура після фарбування.</p>
+        `
+      },
+      revH12343: {
+        header: "#H12343 — О.П. — Відновлення — ★★★★☆ — 2025-08-19",
+        lead: "Відгук з прогресом після курсу відновлення (30 днів).",
+        html: `
+          <h4 class="mt-2">Повний текст</h4>
+          <p class="muted" style="text-align:justify;">
+            Початково волосся було ламким. Після першого місяця програми помітне відновлення: текстура стала щільнішою, розподіл вологи поліпшився.
+            Дякую майстру за системний підхід і домашні інструкції.
+          </p>
+          <h4 class="mt-3">Рекомендації продовження</h4>
+          <p class="muted">Продовжити ампульний курс, утримати температуру інструментів до 180°C, 1 раз на тиждень — маска.</p>
+        `
+      },
+      revH12342: {
+        header: "#H12342 — Т.С. — Стрижка — ★★★★★ — 2025-08-15",
+        lead: "Кейсовий опис підготовки до події — деталі стайлінгу.",
+        html: `
+          <h4 class="mt-2">Повний текст</h4>
+          <p class="muted" style="text-align:justify;">
+            Майстер відмінно підготував волосся до урочистого заходу. Стрижка тримала форму цілий день, укладка була зручною.
+            Спасибо за ретельність і професіоналізм.
+          </p>
+        `
+      },
+      revH12341: {
+        header: "#H12341 — В.Р. — Весільний пакет — ★★★★★ — 2025-08-12",
+        lead: "Довгий опис супроводу весільного образу, етапи і логістика.",
+        html: `
+          <h4 class="mt-2">Повний текст</h4>
+          <p class="muted" style="text-align:justify;">
+            Організація була ідеальною: тест, корекції і фінальна робота у день події. Майстер приїхав вчасно, привіз потрібні засоби, допоміг із посадкою образу.
+            Дуже вдячні команді за спокій і професіоналізм.
+          </p>
+        `
+      },
+      revH12340: {
+        header: "#H12340 — А.Б. — Фарбування — ★★★★☆ — 2025-08-08",
+        lead: "Короткий, але позитивний відгук про технічну майстерність.",
+        html: `
+          <h4 class="mt-2">Повний текст</h4>
+          <p class="muted" style="text-align:justify;">
+            Гарна робота: підібрано відтінок, збережено структуру волосся. Є незначна рекомендація щодо тривалості ефекту — майстру запропонували план підтримки.
+          </p>
+        `
+      },
+      revH12339: {
+        header: "#H12339 — Ю.К. — Корекція бороди — ★★★★★ — 2025-07-30",
+        lead: "Відгук від клієнта, який отримав одну з найкращих корекцій.",
+        html: `
+          <h4 class="mt-2">Повний текст</h4>
+          <p class="muted" style="text-align:justify;">
+            Чітка робота, уважність до деталей. Рекомендував майстра знайомим. Процедура тривала 35 хв і дала відмінний результат.
+          </p>
+        `
+      },
+      revH12338: {
+        header: "#H12338 — С.М. — Експрес-стайлінг — ★★★★☆ — 2025-07-20",
+        lead: "Швидкий і зручний сервіс перед заходом.",
+        html: `
+          <h4 class="mt-2">Повний текст</h4>
+          <p class="muted" style="text-align:justify;">
+            Дуже зручно для тих, хто має обмежений час. Майстер зробив фініш за 20 хв, що цілком влаштувало.
+          </p>
+        `
+      },
+      revH12337: {
+        header: "#H12337 — П.Н. — Відновлення — ★★★★★ — 2025-07-05",
+        lead: "Довготривалий ефект після корекції — опис прогресу.",
+        html: `
+          <h4 class="mt-2">Повний текст</h4>
+          <p class="muted" style="text-align:justify;">
+            Результат помітний після другого візиту: зменшилося посічення, загальний вигляд волосся помітно покращився.
+            Планую продовжити курс у салоні.
+          </p>
+        `
+      }
+    };
+
+    const featuredDetails = {
+      feat1: {
+        header: "Кейс — Трансформація: Текстура — ★★★★★ — 2025-07-12",
+        lead: "Глибокий кейс: змінено текстуру волосся та підкреслено форму.",
+        html: `
+          <div style="height:220px;background:#0d0d0d;border-radius:8px;"></div>
+          <p class="muted" style="text-align:justify;">
+            Поглиблений опис кейсу: діагностика, вибір процедур, підбір продуктів. Процедура дала стабільний результат на 6–8 тижнів.
+          </p>
+        `
+      },
+      feat2: {
+        header: "Кейс — Весільний кейс — ★★★★★ — 2025-06-01",
+        lead: "Повний супровід весілля: тест, корекції, логістика і фінал.",
+        html: `
+          <p class="muted">Опис: командна робота, планування часу, консультації з макіяжем та аксесуарами. Включає підготовку в 3 етапи.</p>
+        `
+      },
+      feat3: {
+        header: "Кейс — Реконструкція після хімії — ★★★★★ — 2025-05-15",
+        lead: "Інтенсивне відновлення після агресивного фарбування.",
+        html: `
+          <p class="muted">Опис: курс ампул, домашній протокол і контроль прогресу на 30/60/90 днів. Результат: відновлена структура та блиск.</p>
+        `
+      }
+    };
+
+    // Function: populate detail modal using key from mappings
+    function populateDetailModal(key) {
+      const titleEl = document.getElementById('detailTitle');
+      const leadEl = document.getElementById('detailLead');
+      const contentEl = document.getElementById('detailContent');
+
+      let item = serviceDetails[key] || reviewDetails[key] || featuredDetails[key];
+      if(!item){
+        titleEl.textContent = "[Ім'я / Ініціали] — Послуга — ★★★★★ — Дата";
+        leadEl.textContent = "Повний кейс: від початкового стану до докладного плану догляду.";
+        contentEl.innerHTML = `<p class="muted">Немає деталей для цього кейсу.</p>`;
+      } else {
+        titleEl.textContent = item.header || "";
+        leadEl.textContent = item.lead || "";
+        contentEl.innerHTML = item.html || "";
+      }
+    }
+
+    // Wire all buttons that have data-detail-id to open populated modal
+    document.addEventListener('click', function(e){
+      const btn = e.target.closest('[data-detail-id]');
+      if(!btn) return;
+      e.stopPropagation();
+      const key = btn.getAttribute('data-detail-id');
+      populateDetailModal(key);
+      openers.open('modalDetail');
+    });
+
+    // card buttons for booking
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const action = e.target.closest('button')?.getAttribute('data-action');
+        if(!action) return;
+        if(action === 'detail'){
+          // handled by global data-detail-id listener above
+          return;
+        }
+        if(action === 'book') openers.open('modalBook');
+      });
+    });
+
+    // featured slide action buttons (book)
+    document.querySelectorAll('.bookBtn').forEach(b => b.addEventListener('click', ()=> openers.open('modalBook')));
+
+    // modal detail nested book button
+    document.querySelectorAll('[data-action="bookFromDetail"]').forEach(btn => {
+      btn.addEventListener('click', ()=> {
+        openers.close('modalDetail');
+        setTimeout(()=> openers.open('modalBook'), 220);
+      });
+    });
+
+    // reply/complaint actions
+    document.querySelectorAll('[data-action="reply"]').forEach(b=> b.addEventListener('click', ()=> openers.open('modalReply')));
+    document.querySelectorAll('[data-action="complaint"]').forEach(b=> b.addEventListener('click', ()=> openers.open('modalComplaint')));
+
+    // backdrop click closes modal if click on backdrop itself
+    document.querySelectorAll('.modal-backdrop').forEach(back => {
+      back.addEventListener('click', (e) => {
+        if(e.target === back) {
+          back.classList.remove('show');
+          back.setAttribute('aria-hidden','true');
+          body.style.overflow = '';
+        }
+      });
+    });
+
+    // Forms: bookings, review, complaint (demo stub with confirmation and cancel)
+    document.getElementById('bookingForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const id = 'BK'+Math.floor(Math.random()*90000+10000);
+      alert('Бронь створено: ' + id + '\nМи зв\'яжемося для підтвердження.');
+      openers.close('modalBook');
+      this.reset();
+    });
+
+    document.getElementById('reviewForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const bodyText = this.querySelector('[name="rbody"]').value || '';
+      if(bodyText.length < 200){ alert('Будь ласка, введіть мінімум 200 символів у відгуку.'); return; }
+      const id = 'RV'+Math.floor(Math.random()*900000+100000);
+      alert('Дякуємо! Відгук зареєстровано. ID: ' + id + '\nОчікуйте верифікацію до 72 год.');
+      openers.close('modalSubmit');
+      this.reset();
+    });
+
+    document.getElementById('complaintForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const tid = 'TK'+Math.floor(Math.random()*90000+10000);
+      alert('Тикет створено: ' + tid + '\nОчікуйте розгляду до 7 робочих днів.');
+      openers.close('modalComplaint');
+      this.reset();
+    });
+
+    document.getElementById('sendReplyBtn').addEventListener('click', function(){
+      const txt = document.getElementById('replyText').value || '';
+      if(!txt.trim()){ alert('Порожня відповідь.'); return; }
+      alert('Відповідь відправлено:\n' + txt);
+      document.getElementById('replyText').value = '';
+      openers.close('modalReply');
+    });
+
+    // keyboard escape closes topmost modal
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape'){
+        document.querySelectorAll('.modal-backdrop.show').forEach(m => {
+          m.classList.remove('show');
+          m.setAttribute('aria-hidden','true');
+        });
+        body.style.overflow = '';
+      }
+    });
+
+    // focus return simple handler
+    document.querySelectorAll('[data-close]').forEach(c => c.addEventListener('click', ()=> document.getElementById('mainBookBtn').focus()));
+
+    // Micro-interaction: hover scale on buttons (GSAP)
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('mouseenter', () => gsap.to(btn, {duration:0.18, scale:1.03}));
+      btn.addEventListener('mouseleave', () => gsap.to(btn, {duration:0.18, scale:1}));
+    });
+
+    // ensure modals hidden by default
+    document.querySelectorAll('.modal-backdrop').forEach(m => m.setAttribute('aria-hidden','true'));
+
+    // ---------------------------
+    // Smooth scroll fallback for older browsers & to ensure offset control if needed
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e){
+        // allow default if JS disabled; but here prevent default and use scrollIntoView for consistent behavior
+        e.preventDefault();
+        const id = this.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if(target){
+          target.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+      });
+    });
+
+    // ---------------------------
+    // REVIEWS FILTER LOGIC
+    const filterServiceEl = document.getElementById('filterService');
+    const filterRatingEl  = document.getElementById('filterRating');
+    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+    const reviewsTable     = document.getElementById('reviewsTable');
+    const reviewsTbody     = reviewsTable.querySelector('tbody');
+    const reviewsCountEl   = document.getElementById('reviewsCount');
+    const noResultsEl      = document.getElementById('noResults');
+
+    function getStarCount(text){
+      return (text.match(/★/g) || []).length;
+    }
+
+    function updateReviewsCount(total, visible){
+      // Show visible count and total rows (total from all rows)
+      reviewsCountEl.textContent = `Показано ${visible} з ${total}`;
+    }
+
+    function applyFilters(){
+      const serviceVal = filterServiceEl.value.trim();
+      const ratingVal  = filterRatingEl.value.trim(); // '' or '5','4','3'
+      const rows = Array.from(reviewsTbody.querySelectorAll('tr'));
+      let visible = 0;
+      const total = rows.length;
+
+      rows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+        if(cells.length < 6) { row.style.display = ''; visible++; return; }
+
+        const serviceText = cells[3].textContent.trim();
+        const ratingText  = cells[5].textContent.trim();
+        const stars = getStarCount(ratingText);
+
+        let serviceMatch = true;
+        let ratingMatch  = true;
+
+        if(serviceVal){
+          serviceMatch = (serviceText === serviceVal);
+        }
+        if(ratingVal){
+          ratingMatch = (stars >= parseInt(ratingVal,10)); // show >= selected rating
+        }
+
+        if(serviceMatch && ratingMatch){
+          row.style.display = '';
+          visible++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      updateReviewsCount(total, visible);
+
+      // show/hide no-results message
+      noResultsEl.style.display = (visible === 0 ? 'block' : 'none');
+    }
+
+    // attach events
+    filterServiceEl.addEventListener('change', applyFilters);
+    filterRatingEl.addEventListener('change', applyFilters);
+    clearFiltersBtn.addEventListener('click', () => {
+      filterServiceEl.value = '';
+      filterRatingEl.value = '';
+      applyFilters();
+    });
+
+    // run on load to set initial count
+    applyFilters();
+
+    // ---------------------------
+    // Accessibility: return focus to mainBookBtn when closing modals
+    document.querySelectorAll('[data-close]').forEach(c => c.addEventListener('click', ()=> document.getElementById('mainBookBtn').focus()));
+
+  </script>
+
+</body>
+</html>

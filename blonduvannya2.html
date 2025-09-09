@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Фарбування &amp; Блондування — Salon Dreamers — Блондування і колір</title>
+  <meta name="description" content="Salon Dreamers — експертні bond-протоколи, персональний план відновлення, гарантія якості. Запис онлайн." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Normalize -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <!-- Tailwind CDN (utility fallback) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <style>
+    :root{
+      --accent: #b57445;
+      --bg-overlay: rgba(10,10,10,0.46);
+      --glass-bg: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.06);
+      --max-width: 1200px;
+      --btn-height: 46px;
+      --card-gap: 20px;
+      --card-min: 280px;
+    }
+
+    html,body,#app{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#fff;
+      background-color:#0f1113;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* Background slideshow */
+    .bg-slideshow{
+      position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+    }
+    .bg-slide{
+      position:absolute; inset:0; background-position:center; background-size:cover; background-repeat:no-repeat;
+      opacity:0; transition: opacity 900ms ease-in-out; will-change:opacity; transform:translateZ(0);
+    }
+    .bg-slide.active{ opacity:1; }
+
+    .bg-overlay{
+      position:fixed; inset:0; z-index:1; pointer-events:none;
+      background: linear-gradient(180deg, rgba(8,8,8,0.46) 0%, rgba(8,8,8,0.62) 100%);
+    }
+
+    /* Content layout */
+    .site-content{ position:relative; z-index:2; min-height:100%; padding-bottom:6rem; }
+
+    /* Header (centered and floating) */
+    header{
+      position:fixed; top:16px; left:50%; transform:translateX(-50%);
+      width:95%; max-width:var(--max-width); z-index:30; padding:14px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+      transition: transform 360ms cubic-bezier(.2,.9,.3,1), opacity 260ms;
+    }
+    header.hidden { transform: translateY(-120%); opacity:0; }
+
+    .brand { font-family: 'Playfair Display', serif; font-size:1.15rem; font-weight:700; color:#fff; letter-spacing:0.2px; }
+    .nav-link { color: rgba(255,255,255,0.92); font-weight:600; text-decoration:none; }
+
+    /* Glass card style */
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      border-radius: 14px;
+    }
+
+    /* Services grid - even cards */
+    .card-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
+      gap: var(--card-gap);
+      align-items:start;
+    }
+    .card-box{
+      display:flex; flex-direction:column; justify-content:space-between;
+      height:460px; padding:18px;
+    }
+
+    /* card top image area */
+    .card-media{
+      height:220px; width:100%; border-radius:10px; overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+      display:flex; align-items:center; justify-content:center;
+    }
+    .card-media img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* card content */
+    .card-head { font-family: 'Playfair Display', serif; font-size:1.25rem; margin-top:12px; font-weight:700; line-height:1.1; }
+    .card-desc { margin-top:8px; color: #cfcfcf; opacity:0.95; font-size:0.95rem; min-height:48px; }
+
+    .card-bottom {
+      display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px;
+    }
+    .card-meta { color:#cfcfcf; font-size:0.92rem; }
+
+    /* action buttons in card - aligned equal */
+    .card-actions { display:flex; gap:10px; align-items:center; }
+    .btn-eq {
+      display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+      height:var(--btn-height); padding:0 14px; border-radius:10px; font-weight:700; font-family:Inter, sans-serif;
+      min-width:140px; white-space:nowrap; border:0; cursor:pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .btn-eq:active{ transform: translateY(1px); }
+    .btn-accent { background:var(--accent); color:#fff; box-shadow: 0 6px 18px rgba(181,116,69,0.12); border:1px solid rgba(0,0,0,0.12); }
+    .btn-outline { background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.10); }
+
+    /* make all card buttons consistent width (visual grid) */
+    .card-actions .btn-eq { min-width:120px; }
+
+    /* Modal */
+    .modal-backdrop { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:40; background: rgba(0,0,0,0.6); padding:20px; }
+    .modal { width:min(1100px,98%); max-height:92vh; overflow:auto; border-radius:12px; padding:22px; background: linear-gradient(180deg, rgba(8,8,8,0.98), rgba(10,10,10,1)); box-shadow: 0 18px 50px rgba(0,0,0,0.6); outline:none; }
+    .modal h3{ font-family:'Playfair Display', serif; margin-bottom:6px; }
+
+    /* make select dark (for modal & booking) */
+    select.dark-select{
+      appearance:none; -webkit-appearance:none; -moz-appearance:none;
+      background: rgba(255,255,255,0.03);
+      color: #fff; border:1px solid rgba(255,255,255,0.08);
+      padding:10px 12px; border-radius:8px; width:100%;
+    }
+    /* small arrow */
+    .select-wrap{ position:relative; }
+    .select-wrap::after{
+      content: "\f107";
+      font-family: "Font Awesome 6 Free";
+      font-weight:900;
+      position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none; color:rgba(255,255,255,0.6);
+    }
+
+    /* small utilities */
+    .muted { color:#cfcfcf; opacity:0.95; }
+    .accent { color:var(--accent); }
+    code{ background: rgba(255,255,255,0.02); padding:2px 6px; border-radius:4px; }
+
+    /* responsive tweaks */
+    @media (max-width: 900px){
+      .card-box{ height:480px; }
+      .card-media{ height:240px; }
+    }
+    @media (max-width:768px){
+      header{ top:10px; padding:10px; }
+      .card-box{ height:auto; }
+      .card-media{ height:180px; }
+      .btn-eq{ height:40px; min-width:110px; }
+    }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .bg-slide{ transition:none !important; }
+      *{ transition:none !important; animation:none !important; }
+    }
+
+    /* small accordion inside modals */
+    .accordion-item{ border-top:1px solid rgba(255,255,255,0.03); padding:10px 0; }
+    .accordion-item button{ width:100%; text-align:left; background:none; border:0; color:#fff; padding:6px 0; font-weight:600; }
+    .accordion-content{ display:none; color:#cfcfcf; font-size:0.95rem; padding-top:8px; }
+
+    /* ensure long paragraphs don't overflow */
+    .modal p, .modal li { color:#cfcfcf; line-height:1.6; }
+
+    /* make footer small */
+    footer{ color:#cfcfcf; font-size:0.95rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Background slideshow (site-wide) -->
+  <div class="bg-slideshow" aria-hidden="true" id="bgSlideshow">
+    <!-- these reference local img/ filenames; replace with your assets -->
+    <div class="bg-slide" data-src="img/bl1.webp" style="background-image:url('img/bl1.webp')"></div>
+    <div class="bg-slide" data-src="img/bl2.jpg" style="background-image:url('img/bl2.jpg')"></div>
+    <div class="bg-slide" data-src="img/bl3.webp" style="background-image:url('img/bl3.webp')"></div>
+    <div class="bg-slide" data-src="img/bl5.webp" style="background-image:url('img/bl5.webp')"></div>
+    <div class="bg-slide" data-src="img/bl6.jpg" style="background-image:url('img/bl6.jpg')"></div>
+    <div class="bg-slide" data-src="img/bl7.jpg" style="background-image:url('img/bl7.jpg')"></div>
+    <div class="bg-slide" data-src="img/bl8.jpg" style="background-image:url('img/bl8.jpg')"></div>
+    <div class="bg-slide" data-src="img/bl9.webp" style="background-image:url('img/bl9.webp')"></div>
+    <div class="bg-slide" data-src="img/bl10.jpg" style="background-image:url('img/bl10.jpg')"></div>
+    <div class="bg-slide" data-src="img/bl12.jpg" style="background-image:url('img/bl12.jpg')"></div>
+    <div class="bg-slide" data-src="img/bl13.jpg" style="background-image:url('img/bl13.jpg')"></div>
+    <div class="bg-slide" data-src="img/bl14.avif" style="background-image:url('img/bl14.avif')"></div>
+  </div>
+
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div id="app" class="site-content">
+    <!-- Header -->
+    <header id="mainHeader" class="">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="brand">Salon Dreamers</div>
+          <div class="muted" style="font-size:0.94rem;">Фарбування &amp; Блондування</div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-6">
+          <a class="nav-link" href="#services">Послуги</a>
+          <a class="nav-link" href="#team">Команда</a>
+          <a class="nav-link" href="#packages">Пакети</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+          <button id="openBookingTop" class="btn-eq btn-accent" aria-haspopup="dialog">Записатись</button>
+        </nav>
+
+        <div class="md:hidden">
+          <button id="openBookingMobile" class="btn-eq btn-accent" aria-haspopup="dialog"><i class="fa fa-calendar"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mt-28">
+
+      <!-- HERO -->
+      <section id="hero" class="min-h-[72vh] flex items-center" aria-labelledby="heroHeading">
+        <div class="max-w-[var(--max-width)] mx-auto px-6 w-full">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h1 id="heroHeading" class="hero-title text-5xl md:text-6xl font-bold leading-tight" style="font-family:'Playfair Display', serif;">
+                Блондування і колір — мистецтво, підкріплене наукою.
+              </h1>
+              <p class="mt-4 italic muted" style="font-family: 'Montserrat', sans-serif;">«Кольори, що говорять про вас; професія, що зберігає волосся.»</p>
+
+              <ul class="mt-6 space-y-2">
+                <li class="flex items-start gap-3"><span style="width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block;margin-top:6px;"></span><strong>Bond-протоколи:</strong> Olaplex, Bond Repair і авторські підходи в кожному кроці.</li>
+                <li class="flex items-start gap-3"><span style="width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block;margin-top:6px;"></span><strong>Персональний план:</strong> від 1 до 4 візитів при складних трансформаціях.</li>
+                <li class="flex items-start gap-3"><span style="width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block;margin-top:6px;"></span><strong>Гарантія якості:</strong> контрольні ревізії, фото-протокол та закріплюючі процедури.</li>
+              </ul>
+
+              <div class="mt-6 flex gap-4">
+                <button class="btn-eq btn-accent" data-open-detail="service-1">Детальніше</button>
+                <button id="heroBookBtn" class="btn-eq btn-outline" aria-haspopup="dialog">Записатись</button>
+              </div>
+            </div>
+
+          <!-- ====== Replace your existing aside with this block ====== -->
+<style>
+/* Scoped styles for the hero aside card — paste into <head> або перед вставкою блока */
+.card-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px; /* match .glass radius */
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  padding: 0; /* content padded inside .card-hero-content */
+}
+
+/* full-bleed image placeholder */
+.card-hero .card-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  filter: saturate(.98) contrast(.98) brightness(.85);
+  transition: transform 600ms ease, opacity 500ms ease;
+  will-change: transform, opacity;
+}
+
+/* subtle dark overlay so text remains readable */
+.card-hero .card-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6,6,6,0.28) 0%, rgba(6,6,6,0.52) 55%, rgba(6,6,6,0.72) 100%);
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+/* content sits above img+overlay */
+.card-hero .card-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+/* header + paragraph styling */
+.card-hero .card-hero-content h3 {
+  color: #fff;
+  margin: 0 0 .35rem 0;
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+.card-hero .card-hero-content p {
+  color: rgba(255,255,255,0.92);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* quote styling */
+.card-hero .card-quote {
+  font-family: "Playfair Display", serif;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  color: rgba(255,255,255,0.96);
+  margin-top: .7rem;
+  border-left: 3px solid rgba(255,255,255,0.06);
+  padding-left: .9rem;
+  opacity: 0.98;
+}
+
+/* bottom actions row sticks to bottom (works with .card-box flex) */
+.card-hero .card-actions {
+  margin-top: auto;
+  display:flex;
+  gap:.6rem;
+  align-items:center;
+  justify-content:flex-start;
+  padding-top: .6rem;
+}
+
+/* ensure buttons remain visible and consistent on top of image */
+.card-hero .btn-eq { box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+
+/* make outline button slightly translucent for readability */
+.card-hero .btn-outline {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+/* small hover micro-zoom for the image */
+.card-hero:hover .card-hero-img { transform: scale(1.03); }
+
+/* responsive tweaks */
+@media (max-width:768px){
+  .card-hero { min-height: 300px; }
+  .card-hero .card-hero-content { padding: .9rem; }
+  .card-hero .card-quote { font-size: .92rem; }
+}
+</style>
+
+<aside class="glass card-box card-hero" data-aos="fade-left" aria-labelledby="heroQuickTitle">
+  <!-- EMPTY IMAGE PLACEHOLDER: вставте своє фото у src="" -->
+  <img class="card-hero-img" src="img/tab1.jpg" alt="Заглушка: Signature Blond — вставте фото сюди" />
+
+  <!-- overlay to keep text readable -->
+  <div class="card-hero-overlay" aria-hidden="true"></div>
+
+  <!-- content above image -->
+  <div class="card-hero-content">
+    <div>
+      <h3 id="heroQuickTitle" class="text-lg font-semibold">Швидкий огляд — Signature Blond</h3>
+      <p class="muted mt-2">
+        Діагностика → Поетапне висвітлення → Bond-захист → Тонування → Реконструкція та домашній план.
+        Для кожного клієнта — персональний маршрут з контрольними ревізіями та рекомендаціями на 30/60/90 днів.
+      </p>
+
+      <!-- professional quote -->
+      <div class="card-quote mt-3">
+        «Кольори, що розповідають вашу історію — зберігаємо здоров’я волосся на першому місці.»
+      </div>
+    </div>
+
+    <!-- actions pinned to bottom by .card-box flex -->
+    <div class="card-actions mt-4">
+      <button class="btn-eq btn-outline" data-open-detail="service-1">Детальніше про пакет</button>
+      <button class="btn-eq btn-accent" id="heroBookBtn2">Записатись</button>
+    </div>
+  </div>
+</aside>
+<!-- ====== End replace block ====== -->
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES (12 cards) -->
+      <section id="services" class="py-12" aria-labelledby="servicesHeading">
+        <div class="max-w-[var(--max-width)] mx-auto px-6">
+          <h2 id="servicesHeading" class="text-3xl font-semibold mb-4">Ключові послуги</h2>
+        
+
+          <div class="card-grid" role="list">
+
+            <!-- service-1 -->
+            <article class="glass card-box p-4" role="article" aria-labelledby="srv1">
+              <div>
+                <div class="card-media">
+                  <img src="img/tab2.jpg" alt="Заглушка: Фарбування &amp; Блондування" />
+                </div>
+                <h3 id="srv1" class="card-head">Фарбування &amp; Блондування — повний комплекс</h3>
+                <p class="card-desc">Детальна діагностика, bond-protocols, поетапне висвітлення та відновлення структури волосся. Персональний homecare-план та follow-up.</p>
+              </div>
+              <div class="card-bottom">
+                <div class="card-meta">120–240 хв • від 1500 грн</div>
+                <div class="card-actions">
+                  <button class="btn-eq btn-outline" data-open-detail="service-1">Детальніше</button>
+                  <button class="btn-eq btn-accent" data-open-book="service-1">Записатись</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- service-2 -->
+            <article class="glass card-box p-4" role="article" aria-labelledby="srv2">
+              <div>
+                <div class="card-media"><img src="img/tab3.avif" alt="Заглушка: Balayage" /></div>
+                <h3 id="srv2" class="card-head">Balayage &amp; Artistic Highlights</h3>
+                <p class="card-desc">Натуральні переходи кольору, мінімальні корекції, довга стійкість тону. Авторські техніки ручної роботи.</p>
+              </div>
+              <div class="card-bottom">
+                <div class="card-meta">90–210 хв • від 1200 грн</div>
+                <div class="card-actions">
+                  <button class="btn-eq btn-outline" data-open-detail="service-2">Детальніше</button>
+                  <button class="btn-eq btn-accent" data-open-book="service-2">Записатись</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- service-3 -->
+            <article class="glass card-box p-4" role="article" aria-labelledby="srv3">
+              <div>
+                <div class="card-media"><img src="img/tab4.jpg" alt="Заглушка: Full Platinum" /></div>
+                <h3 id="srv3" class="card-head">Full Platinum / High-lift</h3>
+                <p class="card-desc">Точний поетапний план для платинового блонду з обов'язковою реконструкцією і follow-up. Часто 2+ візити.</p>
+              </div>
+              <div class="card-bottom">
+                <div class="card-meta">2+ візити • від 2500 грн</div>
+                <div class="card-actions">
+                  <button class="btn-eq btn-outline" data-open-detail="service-3">Детальніше</button>
+                  <button class="btn-eq btn-accent" data-open-book="service-3">Записатись</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- service-4 -->
+            <article class="glass card-box p-4" role="article" aria-labelledby="srv4">
+              <div>
+                <div class="card-media"><img src="img/tab5.webp" alt="Заглушка: Root-blend" /></div>
+                <h3 id="srv4" class="card-head">Root-blend &amp; Soft Regrowth</h3>
+                <p class="card-desc">М'яке вирівнювання кореня, тонування, плавний перехід до довжини — для клієнтів, які цінують природність.</p>
+              </div>
+              <div class="card-bottom">
+                <div class="card-meta">60–120 хв • від 800 грн</div>
+                <div class="card-actions">
+                  <button class="btn-eq btn-outline" data-open-detail="service-4">Детальніше</button>
+                  <button class="btn-eq btn-accent" data-open-book="service-4">Записатись</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- service-5 -->
+            <article class="glass card-box p-4" role="article" aria-labelledby="srv5">
+              <div>
+                <div class="card-media"><img src="img/tab6.jpg" alt="Заглушка: Тонування" /></div>
+                <h3 id="srv5" class="card-head">Тонування &amp; Корекція жовтизни</h3>
+                <p class="card-desc">Нейтралізація небажаних відтінків і вирівнювання кольору. Швидка процедура з гарантованим ефектом.</p>
+              </div>
+              <div class="card-bottom">
+                <div class="card-meta">45–90 хв • від 450 грн</div>
+                <div class="card-actions">
+                  <button class="btn-eq btn-outline" data-open-detail="service-5">Детальніше</button>
+                  <button class="btn-eq btn-accent" data-open-book="service-5">Записатись</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- service-6 -->
+            <article class="glass card-box p-4" role="article" aria-labelledby="srv6">
+              <div>
+                <div class="card-media"><img src="img/tab7.jpg" alt="Заглушка: Колор-реабілітація" /></div>
+                <h3 id="srv6" class="card-head">Колор-реабілітація (rehab)</h3>
+                <p class="card-desc">Серія реконструкцій для підготовки волосся до фарбування або після агресивних процедур. Ампульні курси та салонні сесії.</p>
+              </div>
+              <div class="card-bottom">
+                <div class="card-meta">45–90 хв • курс</div>
+                <div class="card-actions">
+                  <button class="btn-eq btn-outline" data-open-detail="service-6">Детальніше</button>
+                  <button class="btn-eq btn-accent" data-open-book="service-6">Записатись</button>
+                </div>
+              </div>
+            </article>
+
+           
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+      <section id="team" class="py-12" aria-labelledby="teamHeading">
+        <div class="max-w-[var(--max-width)] mx-auto px-6">
+          <h2 id="teamHeading" class="text-3xl font-semibold mb-4">Наша команда (women-only)</h2>
+        
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Olena -->
+            <div class="glass p-4">
+              <div class="w-full h-44 rounded-md overflow-hidden bg-white/4 flex items-center justify-center">
+                <img src="img/ii3.jpg" alt="Заглушка: Олена Кравченко" class="w-full h-full object-cover"/>
+              </div>
+              <h3 class="mt-4 text-xl font-semibold">Олена Кравченко</h3>
+              <div class="muted">Senior Colorist &amp; Head of Color</div>
+              <p class="mt-2 muted">14 років досвіду. Сертифікати Wella Master, Olaplex Certified. Спеціалізація: тотальні трансформації.</p>
+              <div class="mt-3 flex gap-3">
+                <button class="btn-eq btn-outline" data-open-expert="olena">Детальніше</button>
+                <button class="btn-eq btn-accent" data-open-book="olena">Записатись</button>
+              </div>
+            </div>
+
+            <!-- Maria -->
+            <div class="glass p-4">
+              <div class="w-full h-44 rounded-md overflow-hidden bg-white/4 flex items-center justify-center">
+                <img src="img/ii2.jpg" alt="Заглушка: Марія Іванова" class="w-full h-full object-cover"/>
+              </div>
+              <h3 class="mt-4 text-xl font-semibold">Марія Іванова</h3>
+              <div class="muted">Master Colorist</div>
+              <p class="mt-2 muted">9 років. Спеціалізація: тонування і корекція жовтизни. Автор технік м'якого переходу.</p>
+              <div class="mt-3 flex gap-3">
+                <button class="btn-eq btn-outline" data-open-expert="maria">Детальніше</button>
+                <button class="btn-eq btn-accent" data-open-book="maria">Записатись</button>
+              </div>
+            </div>
+
+            <!-- Natalia -->
+            <div class="glass p-4">
+              <div class="w-full h-44 rounded-md overflow-hidden bg-white/4 flex items-center justify-center">
+                <img src="img/ii1.jpg" alt="Заглушка: Наталія Бєлова" class="w-full h-full object-cover"/>
+              </div>
+              <h3 class="mt-4 text-xl font-semibold">Наталія Бєлова</h3>
+              <div class="muted">Color Repair Specialist</div>
+              <p class="mt-2 muted">11 років. Olaplex &amp; Kerastase advocate. Розробляє курси реконструкції.</p>
+              <div class="mt-3 flex gap-3">
+                <button class="btn-eq btn-outline" data-open-expert="natalia">Детальніше</button>
+                <button class="btn-eq btn-accent" data-open-book="natalia">Записатись</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section id="process" class="py-12" aria-labelledby="processHeading">
+        <div class="max-w-[var(--max-width)] mx-auto px-6">
+          <h2 id="processHeading" class="text-3xl font-semibold mb-4">Процес / Протокол процедури</h2>
+          <div class="glass p-6">
+            <ol class="list-decimal pl-6 space-y-4">
+              <li><strong>Консультація:</strong> збір історії фарбувань, фото-референси, обговорення цілей.</li>
+              <li><strong>Діагностика структури волосся:</strong> porosity, еластичність, наявність хімії.</li>
+              <li><strong>Patch-test:</strong> при підозрі на реакцію — обов'язково.</li>
+              <li><strong>План трансформації:</strong> одноразово або поетапно (1–4 візити), в залежності від стану волосся.</li>
+              <li><strong>Процедура:</strong> контроль температури, часів, bond builders, тонування.</li>
+              <li><strong>Реконструкція:</strong> ампули, маски, салонні процедури та домашній план.</li>
+              <li><strong>Follow-up:</strong> контроль через 7–14 днів, рекомендації по догляду та корекції.</li>
+            </ol>
+            <div class="mt-6 flex gap-3">
+              <button class="btn-eq btn-outline" data-open-detail="process">Детальніше про протокол</button>
+              <button class="btn-eq btn-accent" data-open-book="process">Записатись</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PACKAGES -->
+      <section id="packages" class="py-12" aria-labelledby="packagesHeading">
+        <div class="max-w-[var(--max-width)] mx-auto px-6">
+          <h2 id="packagesHeading" class="text-3xl font-semibold mb-4">Пакети / Орієнтовні ціни</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass p-6">
+              <h3 class="text-xl font-semibold">Express Refresh</h3>
+              <p class="muted mt-2">45–90 хв — тонування, корекція жовтизни, салонна маска.</p>
+              <ul class="mt-3 muted ml-4 list-disc">
+                <li>Час: 45–90 хв</li>
+                <li>Включено: салонна маска, тонуючий продукт</li>
+                <li>Політика: скасування 24 год</li>
+              </ul>
+              <div class="mt-4"><button class="btn-eq btn-accent" data-open-book="package-express">Записатись</button></div>
+            </div>
+
+            <div class="glass p-6">
+              <h3 class="text-xl font-semibold">Signature Blond</h3>
+              <p class="muted mt-2">120–240 хв — діагностика, повне висвітлення, тонування, інтенсивна реконструкція.</p>
+              <ul class="mt-3 muted ml-4 list-disc">
+                <li>Час: 2–4 год</li>
+                <li>Включено: ампули, підбір продуктів</li>
+                <li>Політика: поетапні візити за потреби</li>
+              </ul>
+              <div class="mt-4"><button class="btn-eq btn-accent" data-open-book="package-signature">Записатись</button></div>
+            </div>
+
+            <div class="glass p-6">
+              <h3 class="text-xl font-semibold">Transformative Plan</h3>
+              <p class="muted mt-2">Поетапна програма 2–4 візити для дуже складних трансформацій та поступової реконструкції волосся.</p>
+              <ul class="mt-3 muted ml-4 list-disc">
+                <li>Час: по візиту 60–180 хв</li>
+                <li>Включено: поетапний plan, ампули, контроль</li>
+                <li>Підтримка: follow-up та інструкції</li>
+              </ul>
+              <div class="mt-4"><button class="btn-eq btn-accent" data-open-book="package-transform">Записатись</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAFETY -->
+      <section id="safety" class="py-12" aria-labelledby="safetyHeading">
+        <div class="max-w-[var(--max-width)] mx-auto px-6">
+          <h2 id="safetyHeading" class="text-3xl font-semibold mb-4">Безпека / Продукти / Сертифікація</h2>
+          <div class="glass p-6">
+            <h4 class="font-semibold">Bond-технології</h4>
+            <p class="muted mt-2">Olaplex, Bond Builder та інші проф. рішення — для мінімізації руйнувань при освітленні.</p>
+            <h4 class="mt-4 font-semibold">Санітарія</h4>
+            <p class="muted">Стерилізація інструментів, одноразові насадки, контроль робочих зон відповідно до стандартів.</p>
+            <h4 class="mt-4 font-semibold">Сертифікати</h4>
+            <p class="muted">Wella Master, Olaplex Certified, L'Oréal workshops — всі сертифікати зберігаються у профілі майстра.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="py-12" aria-labelledby="faqHeading">
+        <div class="max-w-[var(--max-width)] mx-auto px-6">
+          <h2 id="faqHeading" class="text-3xl font-semibold mb-4">FAQ — Найважливіші питання</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass p-6">
+              <h4 class="font-semibold">Чи пошкоджує блонд волосся?</h4>
+              <p class="muted mt-2">Блондування — хімічний процес. Сучасні bond-протоколи значно знижують шкоду. Перед процедурою проводимо діагностику та пропонуємо поетапні заходи.</p>
+            </div>
+            <div class="glass p-6">
+              <h4 class="font-semibold">Скільки часу займає трансформація?</h4>
+              <p class="muted mt-2">Від 45 хв для простих процедур до 4+ годин або кількох візитів для тотального платинового блонду.</p>
+            </div>
+            <div class="glass p-6">
+              <h4 class="font-semibold">Як доглядати після блонду?</h4>
+              <p class="muted mt-2">0–48 год: уникати миття; 30 днів: безсульфатні шампуні, маски 1–2×/тиждень; 30–90 днів: ампульні курси, ревізії.</p>
+            </div>
+            <div class="glass p-6">
+              <h4 class="font-semibold">Що робити при подразненні?</h4>
+              <p class="muted mt-2">При сильній реакції — негайно звернутися до салону. Ми проводимо patch-test і маємо протокол дій при реакціях.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY preview with empty img placeholders -->
+      <section id="gallery" class="py-12" aria-labelledby="galleryHeading">
+        <div class="max-w-[var(--max-width)] mx-auto px-6">
+          <h2 id="galleryHeading" class="text-3xl font-semibold mb-4">Галерея Before / After (preview)</h2>
+       
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="glass h-40 flex items-center justify-center overflow-hidden">
+              <img src="img/ba1.webp" alt="Preview 1 — заглушка" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <div class="glass h-40 flex items-center justify-center overflow-hidden">
+              <img src="img/ba2.jpg" alt="Preview 2 — заглушка" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <div class="glass h-40 flex items-center justify-center overflow-hidden">
+              <img src="img/ba3.jpg" alt="Preview 3 — заглушка" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <div class="glass h-40 flex items-center justify-center overflow-hidden">
+              <img src="img/ba4.jpg" alt="Preview 4 — заглушка" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="testimonials" class="py-12" aria-labelledby="testiHeading">
+        <div class="max-w-[var(--max-width)] mx-auto px-6">
+          <h2 id="testiHeading" class="text-3xl font-semibold mb-4">Відгуки клієнтів</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass p-6">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div class="w-12 h-12 rounded-full bg-white/6 flex items-center justify-center">A</div>
+                <div>
+                  <div class="font-semibold">Анна</div>
+                  <div class="muted text-sm">Послуга: Signature Blond</div>
+                </div>
+              </div>
+              <p class="mt-4 muted">«Детальна діагностика, поетапний підхід і відмінний результат. Волосся відчутно здоровіше після курсу реконструкції.»</p>
+            </div>
+
+            <div class="glass p-6">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div class="w-12 h-12 rounded-full bg-white/6 flex items-center justify-center">O</div>
+                <div>
+                  <div class="font-semibold">Олена</div>
+                  <div class="muted text-sm">Послуга: Balayage</div>
+                </div>
+              </div>
+              <p class="mt-4 muted">«Природний ефект, мінімально інтервенційне підфарбування, багато компліментів.»</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AFTERCARE -->
+      <section id="aftercare" class="py-12" aria-labelledby="afterHeading">
+        <div class="max-w-[var(--max-width)] mx-auto px-6">
+          <h2 id="afterHeading" class="text-3xl font-semibold mb-4">Aftercare / Домашній план догляду</h2>
+          <div class="glass p-6">
+            <h4 class="font-semibold">0–48 год</h4>
+            <p class="muted">Не мити голову 24–48 год; уникати сауни/інтенсивного ультрафіолету; використовувати м'який спрей-захист.</p>
+
+            <h4 class="font-semibold mt-4">Перші 30 днів</h4>
+            <p class="muted">Безсульфатні шампуні, тонуючі маски 1–2× на тиждень, ампули раз на 2–4 тижні.</p>
+
+            <h4 class="font-semibold mt-4">30–90 днів</h4>
+            <p class="muted">План ампул/масок, ревізія в салоні, підтримка за підпискою.</p>
+
+            <h4 class="font-semibold mt-4">Чек-лист</h4>
+            <ul class="ml-4 list-disc muted">
+              <li>Безсульфатний шампунь</li>
+              <li>Тонуюча маска</li>
+              <li>Термозахисний спрей</li>
+              <li>Ампули реконструкції</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 py-8">
+      <div class="max-w-[var(--max-width)] mx-auto px-6 text-sm muted">
+        <div style="display:grid; grid-template-columns:1fr; gap:12px;">
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div class="font-semibold">Salon Dreamers</div>
+            <div>Адреса: вул. Прикладна, 12, м. Київ</div>
+            <div>Телефон: +38 (0XX) XXX-XX-XX</div>
+          </div>
+
+          <div style="display:flex; gap:20px; align-items:center;">
+            <div>
+              <div class="font-semibold">Контакти</div>
+              <div>Email: info@salondreamers.ua</div>
+            </div>
+            <div>
+              <div class="font-semibold">Соцмережі</div>
+              <div style="display:flex; gap:10px; margin-top:6px;">
+                <a class="text-xl" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a class="text-xl" href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-6 muted">© <span id="year"></span> Salon Dreamers. Всі права захищені.</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MODALS -->
+  <!-- Detail modal -->
+  <div id="modalDetail" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalDetailTitle">
+    <div class="modal-backdrop" data-modal-backdrop>
+      <div class="modal glass" role="document" tabindex="-1">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <h2 id="modalDetailTitle" class="text-2xl font-semibold">Деталі послуги</h2>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-eq btn-outline" data-modal-close aria-label="Скасувати">Скасувати</button>
+            <button class="btn-eq btn-accent" data-open-book-from-detail>Записатись</button>
+          </div>
+        </div>
+
+        <div id="modalDetailContent" class="mt-4 space-y-4"></div>
+
+        <div class="mt-4 text-right">
+          <button class="btn-eq btn-outline" data-modal-close>× Закрити</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expert modal -->
+  <div id="modalExpert" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalExpertTitle">
+    <div class="modal-backdrop" data-modal-backdrop>
+      <div class="modal glass" role="document" tabindex="-1">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <h2 id="modalExpertTitle" class="text-2xl font-semibold">Профіль майстра</h2>
+          <button class="btn-eq btn-outline" data-modal-close aria-label="Скасувати">Скасувати</button>
+        </div>
+
+        <div id="modalExpertContent" class="mt-4 space-y-4"></div>
+
+        <div class="mt-4 text-right">
+          <button class="btn-eq btn-accent" data-open-book-from-expert>Записатись</button>
+          <button class="btn-eq btn-outline" data-modal-close>× Закрити</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking modal -->
+  <div id="modalBook" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+    <div class="modal-backdrop" data-modal-backdrop>
+      <div class="modal glass" role="document" tabindex="-1">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <h2 id="modalBookTitle" class="text-2xl font-semibold">Форма запису — швидко та зручно</h2>
+          <button class="btn-eq btn-outline" data-modal-close aria-label="Скасувати">Скасувати</button>
+        </div>
+
+        <form id="bookingForm" class="mt-4 space-y-3" novalidate>
+          <div>
+            <label class="block text-sm">Ім'я <span style="color:#ff8a80">*</span></label>
+            <input name="name" required type="text" class="w-full p-3 rounded-md bg-transparent border border-white/10" placeholder="Ваше ім'я" />
+            <div class="text-xs muted hidden" data-err-for="name">Введіть ім'я</div>
+          </div>
+
+          <div>
+            <label class="block text-sm">Телефон <span style="color:#ff8a80">*</span></label>
+            <input name="phone" required type="tel" class="w-full p-3 rounded-md bg-transparent border border-white/10" placeholder="+38 (0XX) XXX-XX-XX" />
+            <div class="text-xs muted hidden" data-err-for="phone">Введіть коректний телефон</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm">Email (опціонально)</label>
+              <input name="email" type="email" class="w-full p-3 rounded-md bg-transparent border border-white/10" placeholder="email@example.com" />
+            </div>
+
+            <div>
+              <label class="block text-sm">Послуга</label>
+              <div class="select-wrap">
+                <select name="service" class="dark-select">
+                  <option value="" selected>Оберіть послугу</option>
+                  <option value="Фарбування & Блондування">Фарбування & Блондування</option>
+                  <option value="Balayage">Balayage & Artistic Highlights</option>
+                  <option value="Full Platinum">Full Platinum / High-lift</option>
+                  <option value="Root-blend">Root-blend & Soft Regrowth</option>
+                  <option value="Тонування">Тонування & Корекція жовтизни</option>
+                  <option value="Колор-реабілітація">Колор-реабілітація</option>
+                  <option value="Shape Refresh">Shape Refresh</option>
+                  <option value="Precision Cut">Precision Cut</option>
+                  <option value="Event Style">Event Style</option>
+                  <option value="Consultation">Consultation</option>
+                  <option value="Maintenance Plan">Maintenance Plan</option>
+                  <option value="Gloss & Shine">Gloss &amp; Shine</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm">Бажана дата / час</label>
+            <input name="date" type="datetime-local" class="w-full p-3 rounded-md bg-transparent border border-white/10" />
+          </div>
+
+          <div>
+            <label class="block text-sm">Переваги / Коментар / Посилання на референс</label>
+            <textarea name="notes" rows="4" class="w-full p-3 rounded-md bg-transparent border border-white/10"></textarea>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input id="agree" name="agree" type="checkbox" required />
+            <label for="agree" class="muted text-sm">Погоджуюсь з політикою обробки ПД (обов'язково).</label>
+          </div>
+          <div class="text-xs muted hidden" data-err-for="agree">Потрібно погодитись з політикою</div>
+
+          <div class="flex items-center gap-3">
+            <button type="submit" class="btn-eq btn-accent">Надіслати заявку</button>
+            <button type="button" class="btn-eq btn-outline" data-modal-close>Скасувати</button>
+          </div>
+        </form>
+
+        <div id="bookingThanks" class="hidden mt-4">
+          <div class="text-green-400 font-semibold">Дякуємо! Ваша заявка отримана. Ми зв'яжемося протягом 24 годин.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    // helpers
+    const $ = (s, ctx=document) => ctx.querySelector(s);
+    const $$ = (s, ctx=document) => Array.from((ctx || document).querySelectorAll(s));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /*****************************************************************
+     * Background slideshow controller
+     *****************************************************************/
+    (function(){
+      const container = document.getElementById('bgSlideshow');
+      const slides = Array.from(container.querySelectorAll('.bg-slide'));
+      let current = 0;
+      let timer = null;
+      const INTERVAL = 5000;
+      const FADE = 900;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      slides.forEach((s,i)=>{ s.style.transition = `opacity ${FADE}ms ease-in-out`; if(i===0) s.classList.add('active'); });
+
+      function preload(src){ if(!src) return; const img=new Image(); img.src=src; }
+
+      function show(idx){
+        if(idx===current) return;
+        slides[current]?.classList.remove('active');
+        slides[idx]?.classList.add('active');
+        current = idx;
+        const next = (current + 1) % slides.length;
+        if(slides[next]?.dataset.src) preload(slides[next].dataset.src);
+      }
+
+      function next(){ show((current+1) % slides.length); }
+
+      function start(){ if(reduced) return; stop(); timer=setInterval(next, INTERVAL); }
+      function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+
+      if(slides[0]?.dataset.src) preload(slides[0].dataset.src);
+      if(slides[1]?.dataset.src) preload(slides[1].dataset.src);
+      if(!reduced) start();
+
+      window.bgSlideshow = { start, stop, show };
+    })();
+
+    /*****************************************************************
+     * Modal system with focus-trap & scroll lock (accessible)
+     *****************************************************************/
+    (function(){
+      const body = document.body;
+      let lastFocused = null;
+      let savedY = 0;
+
+      const focusableSel = 'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+      function trapFocus(container){
+        const focusable = Array.from(container.querySelectorAll(focusableSel));
+        if(!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length-1];
+        first.focus();
+        container._keydown = function(e){
+          if(e.key === 'Tab'){
+            if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+            else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+          }
+          if(e.key === 'Escape'){ e.preventDefault(); closeModal(container.closest('[role="dialog"], #modalBook, #modalDetail, #modalExpert')); }
+        };
+        container.addEventListener('keydown', container._keydown);
+      }
+
+      function releaseFocus(container){
+        if(!container || !container._keydown) return;
+        container.removeEventListener('keydown', container._keydown);
+        container._keydown = null;
+      }
+
+      function openModal(modal){
+        if(!modal) return;
+        const backdrop = modal.querySelector('[data-modal-backdrop]');
+        const dialog = modal.querySelector('.modal');
+        lastFocused = document.activeElement;
+        savedY = window.scrollY || window.pageYOffset;
+
+        // lock scroll without jump
+        body.style.position = 'fixed';
+        body.style.top = `-${savedY}px`;
+        body.style.left = '0';
+        body.style.right = '0';
+        body.style.width = '100%';
+
+        modal.classList.remove('hidden');
+        dialog.setAttribute('tabindex','-1');
+        dialog.focus();
+        trapFocus(dialog);
+        // backdrop click
+        backdrop.addEventListener('click', backdropHandler);
+      }
+
+      function closeModal(modal){
+        if(!modal) return;
+        const backdrop = modal.querySelector('[data-modal-backdrop]');
+        const dialog = modal.querySelector('.modal');
+        if(dialog) releaseFocus(dialog);
+        backdrop.removeEventListener('click', backdropHandler);
+        modal.classList.add('hidden');
+
+        // restore scroll
+        body.style.position = '';
+        body.style.top = '';
+        body.style.left = '';
+        body.style.right = '';
+        body.style.width = '';
+
+        window.scrollTo(0, savedY || 0);
+        if(lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      function backdropHandler(e){ if(e.target === e.currentTarget){ const c = e.currentTarget.closest('#modalBook,#modalDetail,#modalExpert'); if(c) closeModal(c); } }
+
+      // event delegation for open/close
+      document.addEventListener('click', function(e){
+        const od = e.target.closest('[data-open-detail]');
+        if(od){ const id = od.dataset.openDetail || od.getAttribute('data-open-detail'); if(id) populateAndOpenDetail(id); return; }
+
+        const ob = e.target.closest('[data-open-book]');
+        if(ob){ const id = ob.dataset.openBook || ob.getAttribute('data-open-book'); populateBookForm(id); openModal($('#modalBook')); return; }
+
+        const oe = e.target.closest('[data-open-expert]');
+        if(oe){ const id = oe.dataset.openExpert || oe.getAttribute('data-open-expert'); populateAndOpenExpert(id); return; }
+
+        if(e.target.closest('[data-open-book-from-detail]')){ populateBookForm(); closeModal($('#modalDetail')); openModal($('#modalBook')); }
+        if(e.target.closest('[data-open-book-from-expert]')){ populateBookForm(); closeModal($('#modalExpert')); openModal($('#modalBook')); }
+
+        const openBookingTop = e.target.closest('#openBookingTop') || e.target.closest('#openBookingMobile') || e.target.closest('#heroBookBtn') || e.target.closest('#heroBookBtn2');
+        if(openBookingTop){ populateBookForm(); openModal($('#modalBook')); }
+
+        if(e.target.closest('[data-modal-close]')){ const modal = e.target.closest('#modalDetail,#modalBook,#modalExpert'); if(modal) closeModal(modal); }
+      });
+
+      // ESC global close
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){
+          ['#modalDetail','#modalBook','#modalExpert'].forEach(sel=>{
+            const el = document.querySelector(sel);
+            if(el && !el.classList.contains('hidden')) closeModal(el);
+          });
+        }
+      });
+
+      window.openModal = openModal;
+      window.closeModal = closeModal;
+
+      /* ---------- Populators + content (detailed) ---------- */
+
+      function populateAndOpenDetail(id){
+        const detail = document.getElementById('modalDetail');
+        const content = document.getElementById('modalDetailContent');
+        content.innerHTML = generateDetailContent(id);
+        // init accordion toggles in detail content after injecting
+        initAccordions(content);
+        openModal(detail);
+      }
+
+      function populateAndOpenExpert(id){
+        const modal = document.getElementById('modalExpert');
+        const content = document.getElementById('modalExpertContent');
+        content.innerHTML = generateExpertContent(id);
+        initAccordions(content);
+        openModal(modal);
+      }
+
+      function populateBookForm(pre){
+        const modal = document.getElementById('modalBook');
+        const form = document.getElementById('bookingForm');
+        form.style.display = ''; document.getElementById('bookingThanks').classList.add('hidden');
+        if(pre){
+          const map = {
+            'service-1':'Фарбування & Блондування','service-2':'Balayage',
+            'service-3':'Full Platinum','service-4':'Root-blend','service-5':'Тонування',
+            'service-6':'Колор-реабілітація','service-7':'Shape Refresh','service-8':'Precision Cut',
+            'service-9':'Event Style','service-10':'Consultation','service-11':'Maintenance Plan',
+            'service-12':'Gloss & Shine','olena':'Фарбування (Олена)','maria':'Balayage (Марія)','natalia':'Color Repair (Наталія)','process':'Процес'
+          };
+          const v = map[pre] || '';
+          if(v) form.querySelector('[name="service"]').value = v;
+        }
+      }
+
+      // large detail content (rich)
+      function generateDetailContent(id){
+        const contentMap = {
+          'service-1': {
+            title:'Фарбування & Блондування — повний комплекс',
+            text: `<p>Повний комплекс — індивідуальний підхід до створення світлого, стійкого та здорового блонду. Наш процес мінімізує шкоду та гарантує тривалий результат.</p>
+                   <h4 class="font-semibold mt-3">Детальний план</h4>
+                   <ul class="ml-4 list-disc muted">
+                     <li>Технічна діагностика: porosity, стан кутикули, історія хімічних впливів.</li>
+                     <li>Підбір bond-продуктів (Olaplex / Bond Builder) та відновлюючих ампул.</li>
+                     <li>Поетапне висвітлення з фото-протоколом кожного етапу.</li>
+                     <li>Тонування та фінішна обробка для бажаного відтінку.</li>
+                     <li>Домашній план (ампули, маски, безсульфатні продукти) та контрольний візит.</li>
+                   </ul>
+                   <h4 class="font-semibold mt-3">Aftercare та рекомендації</h4>
+                   <p class="muted">Рекомендуємо ампульний курс 3–6 сесій, тонуючі маски 1–2× на тиждень і термозахист при укладці. Надається чек-лист продуктів для домашнього догляду.</p>`
+          },
+
+          'service-2': {
+            title:'Balayage & Artistic Highlights',
+            text: `<p>Balayage — ручна техніка, що дозволяє створювати м'які, природні переходи. Ідеально для клієнтів, які хочуть мінімальних корекцій та природного вигляду.</p>
+                   <h4 class="font-semibold mt-3">Коли підходить</h4>
+                   <p class="muted">Підходить для клієнтів, які бажають світлі відблиски без контрастного кореня.</p>`
+          },
+
+          'service-3': { title:'Full Platinum / High-lift', text:'<p>Тотальний платиновий блонд — складна техніка, що потребує поетапного підходу та інтенсивної реконструкції. Часто 2+ візити.</p>' },
+          'service-4': { title:'Root-blend & Soft Regrowth', text:'<p>М\'яке вирівнювання кореня та тонування переходів — оптимально для підтримки кольору з мінімальним обслуговуванням.</p>' },
+          'service-5': { title:'Тонування & Корекція жовтизни', text:'<p>Нейтралізація небажаних тонів. Швидко, ефективно і безпосередньо в салоні.</p>' },
+          'service-6': { title:'Колор-реабілітація (rehab)', text:'<p>Інтенсивний курс реконструкції: ампули, маски, салонні процедури для повернення пружності волосся.</p>' },
+          'service-7': { title:'Shape Refresh', text:'<p>Форма після фарбування — важливий фінальний акцент, щоб колір "лягав" і виглядав завершено.</p>' },
+          'service-8': { title:'Precision Cut', text:'<p>Структурні технічні стрижки, що працюють у парі з кольором для оптимального профілю.</p>' },
+          'service-9': { title:'Event Style', text:'<p>Святкові укладки та колірні акценти — робимо репетиції та готуємо образ під будь-яку подію.</p>' },
+          'service-10': { title:'Consultation & Diagnostics', text:'<p>Глибока консультація з фото-аналізом та складанням поетапного плану трансформації.</p>' },
+          'service-11': { title:'Maintenance Plan', text:'<p>Підписка на догляд: ампули, маски, регулярні ревізії та приорітетні вікна для запису.</p>' },
+          'service-12': { title:'Gloss & Shine — фінішне тонування', text:'<p>Фінішне глянцеве тонування для блиску та вирівнювання тону. Легка процедура із миттєвим візуальним ефектом.</p>' },
+
+          'process': {
+            title: 'Процес / Протокол — Детально',
+            text: `<p>Нижче — розгорнутий протокол: від діагностики до follow-up. Під кожен випадок — індивідуальний план.</p>
+                   <h4 class="font-semibold mt-3">Типові етапи</h4>
+                   <ul class="ml-4 list-disc muted">
+                     <li>1. Збір анамнезу та фотографій.</li>
+                     <li>2. Технічна діагностика (porosity, еластичність, попередня хімія).</li>
+                     <li>3. Рекомендації: поетапний або одноразовий план.</li>
+                     <li>4. Patch-test (якщо потрібно).</li>
+                     <li>5. Процедура висвітлення з bond-захистами.</li>
+                     <li>6. Тонування, фінішна реконструкція, домашній план.</li>
+                     <li>7. Follow-up через 7–14 днів для контролю та корекції.</li>
+                   </ul>
+
+                   <h4 class="font-semibold mt-3">Виберіть тип протоколу (демо)</h4>
+                   <div class="select-wrap" style="max-width:420px;">
+                     <select class="dark-select" id="processProtocolSelect">
+                       <option value="standard">Стандартний (1 візит)</option>
+                       <option value="staged">Поетапний (2–3 візити)</option>
+                       <option value="rehab-first">Rehab-first — підготовча реабілітація</option>
+                     </select>
+                   </div>
+                   <div class="mt-3 muted">Після вибору протоколу майстер адаптує конкретні продукти та час.</div>`
+          }
+        };
+
+        const entry = contentMap[id] || { title:'Деталі послуги', text:'<p>Розгорнутий опис послуги, чек-листи, час та орієнтовні ціни.</p>' };
+
+        return `<h3 class="text-xl font-semibold">${entry.title}</h3>${entry.text}
+                <h4 class="font-semibold mt-3">Що входить</h4>
+                <ul class="ml-4 list-disc muted">
+                  <li>Діагностика</li><li>Bond-процедура</li><li>Тонування</li><li>Реконструкція</li>
+                </ul>
+                <div class="accordion-item mt-3">
+                  <button type="button" class="accordion-toggle">FAQ — Поширені питання по цій послузі</button>
+                  <div class="accordion-content">
+                    <p><strong>Чи потрібно 1 чи 2 візити?</strong> Залежить від бази — для складних випадків радимо поетапний підхід.</p>
+                    <p><strong>Які продукти використовуєте?</strong> Olaplex, Wella, Kerastase, L'Oréal Professionnel — залежно від задачі.</p>
+                  </div>
+                </div>`;
+      }
+
+      // expert content (very detailed)
+      function generateExpertContent(id){
+        const map = {
+          'olena': `<h3 class="text-xl font-semibold">Олена Кравченко — Senior Colorist</h3>
+                    <p class="muted">14 років досвіду у проф. індустрії. Закінчила курси Wella Master, Olaplex Certified Practitioner, регулярні стажування у Європі.</p>
+                    <h4 class="font-semibold mt-3">Освіта &amp; сертифікати</h4>
+                    <ul class="ml-4 list-disc muted">
+                      <li>Wella Professionals — Advanced Color Masterclass (2017)</li>
+                      <li>Olaplex — Certified Specialist (2018)</li>
+                      <li>L'Oréal — Color Correction Intensive (2020)</li>
+                    </ul>
+                    <h4 class="font-semibold mt-3">Спеціалізація</h4>
+                    <p class="muted">Тотальні трансформації, холодні платинові тони, поетапні плани реконструкції волосся.</p>
+                    <div class="accordion-item mt-3">
+                      <button class="accordion-toggle">FAQ про Олену</button>
+                      <div class="accordion-content">
+                        <p><strong>Які матеріали віддає перевагу?</strong> Olaplex + Wella + Kerastase для фінішу.</p>
+                        <p><strong>Скільки часу займає консультація?</strong> 20–40 хв залежно від завдання та історії волосся.</p>
+                      </div>
+                    </div>`
+          ,
+          'maria': `<h3 class="text-xl font-semibold">Марія Іванова — Master Colorist</h3>
+                    <p class="muted">9 років досвіду. Спеціаліст з тонування, нейтралізації жовтизни та balayage. Закінчила школи L'Oréal та локальні master-класи.</p>
+                    <h4 class="font-semibold mt-3">Сертифікати</h4>
+                    <ul class="ml-4 list-disc muted"><li>L'Oréal — Color Specialist</li><li>Balayage Workshops (Paris)</li></ul>
+                    <div class="accordion-item mt-3">
+                      <button class="accordion-toggle">FAQ про Марію</button>
+                      <div class="accordion-content">
+                        <p><strong>Який її підхід?</strong> Мінімальна агресія — максимум природного результату.</p>
+                      </div>
+                    </div>`
+          ,
+          'natalia': `<h3 class="text-xl font-semibold">Наталія Бєлова — Color Repair Specialist</h3>
+                      <p class="muted">11 років досвіду. Olaplex &amp; Kerastase advocate. Спеціалізується на відновленні після агресивних процедур.</p>
+                      <h4 class="font-semibold mt-3">Навчання</h4>
+                      <ul class="ml-4 list-disc muted"><li>Olaplex Intensive Training</li><li>Kerastase Rebuild Protocols</li></ul>
+                      <div class="accordion-item mt-3">
+                        <button class="accordion-toggle">FAQ про Наталію</button>
+                        <div class="accordion-content">
+                          <p><strong>Вона робить реабілітацію перед фарбуванням?</strong> Так — часто радимо rehab-first підхід.</p>
+                        </div>
+                      </div>`
+        };
+        return map[id] || `<h3 class="text-xl font-semibold">Профіль майстра</h3><p class="muted">Деталі майстра...</p>`;
+      }
+
+      // small helper to initialize accordion toggles inside injected content
+      function initAccordions(ctx){
+        const root = ctx || document;
+        const toggles = Array.from(root.querySelectorAll('.accordion-toggle'));
+        toggles.forEach(btn=>{
+          btn.addEventListener('click', ()=>{
+            const parent = btn.closest('.accordion-item');
+            const content = parent.querySelector('.accordion-content');
+            if(!content) return;
+            const isOpen = content.style.display === 'block';
+            if(isOpen){ content.style.display = 'none'; }
+            else { content.style.display = 'block'; }
+          });
+        });
+      }
+
+      // expose functions
+      window.populateAndOpenDetail = populateAndOpenDetail;
+      window.populateAndOpenExpert = populateAndOpenExpert;
+      window.populateBookForm = populateBookForm;
+
+    })();
+
+    /*****************************************************************
+     * Booking form validation & demo submission
+     *****************************************************************/
+    (function(){
+      const form = document.getElementById('bookingForm');
+      const thanks = document.getElementById('bookingThanks');
+      function showError(name, show=true, text=''){
+        const el = document.querySelector(`[data-err-for="${name}"]`);
+        if(!el) return;
+        el.textContent = text || el.textContent;
+        el.classList.toggle('hidden', !show);
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = form.querySelector('[name="name"]').value.trim();
+        const phone = form.querySelector('[name="phone"]').value.trim();
+        const agree = form.querySelector('[name="agree"]').checked;
+        let ok = true;
+
+        if(!name){ showError('name', true, 'Введіть ім\'я'); ok=false; } else showError('name', false);
+        const phonePattern = /^\+?\d[\d\s\-\(\)]{6,}$/;
+        if(!phone || !phonePattern.test(phone)){ showError('phone', true, 'Введіть коректний телефон'); ok=false; } else showError('phone', false);
+        if(!agree){ showError('agree', true, 'Потрібно погодитись з політикою'); ok=false; } else showError('agree', false);
+
+        if(!ok) return;
+
+        // Demo: show thanks and hide form
+        form.style.display = 'none';
+        thanks.classList.remove('hidden');
+
+        // TODO: replace with real fetch() to backend/CRM
+      });
+    })();
+
+    /*****************************************************************
+     * Header hide/show on scroll — smooth and reliable
+     *****************************************************************/
+    (function(){
+      const header = document.getElementById('mainHeader');
+      let lastY = window.scrollY;
+      let ticking = false;
+      const delta = 8;
+
+      function onScroll(){
+        const current = window.scrollY;
+        if(Math.abs(current - lastY) <= delta){ ticking = false; return; }
+        if(current > lastY && current > 120){
+          header.classList.add('hidden');
+        } else {
+          header.classList.remove('hidden');
+        }
+        lastY = current;
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function(){
+        if(!ticking){
+          window.requestAnimationFrame(onScroll);
+          ticking = true;
+        }
+      }, { passive:true });
+    })();
+
+    /*****************************************************************
+     * AOS + GSAP subtle micro-animations (paused if reduced-motion)
+     *****************************************************************/
+    (function(){
+      AOS.init({ once:true, duration:600 });
+      try{
+        const glassEls = gsap.utils.toArray('.glass');
+        glassEls.forEach((el,i)=>{
+          gsap.to(el, { y: (i%2?6:-6), duration: 6 + (i*0.05), repeat:-1, yoyo:true, ease:'sine.inOut', delay:i*0.03 });
+        });
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.globalTimeline.pause();
+      }catch(e){}
+    })();
+
+    // init any injected accordions on full document load
+    document.addEventListener('DOMContentLoaded', function(){ /* nothing extra here */ });
+
+  </script>
+
+  <script> AOS.init(); </script>
+
+<!-- === PASTE THIS CSS into your <head> AFTER your main styles === -->
+<style>
+/* Ensure card content stacks and bottom row sticks to bottom */
+.card-box { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
+
+/* Target the bottom row inside each card (keeps existing markup untouched) */
+.card-box > div:last-child {
+  margin-top: auto;                /* push buttons to the bottom */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;                /* consistent bottom row height */
+  box-sizing: border-box;
+  padding-top: 0.25rem;
+}
+
+/* Left meta (time / price) keep fixed space so buttons align */
+.card-box > div:last-child > .text-sm {
+  flex: 0 0 170px;                 /* fixed column for time/price */
+  max-width: 40%;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Action container (buttons) — align and keep gap */
+.card-box > div:last-child > .flex {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+}
+
+/* baseline for equal buttons; JS will calculate exact px widths */
+.card-box .btn-eq { box-sizing: border-box; min-width: 110px; }
+
+/* Small screen adjustments: allow wrap & smaller min sizes */
+@media (max-width:700px){
+  .card-box > div:last-child { min-height:56px; gap:8px; }
+  .card-box > div:last-child > .text-sm { flex: 0 0 120px; max-width: 45%; }
+  .card-box .btn-eq { min-width: 88px; font-size: 0.95rem; padding: 0 .6rem; height:40px; }
+}
+</style>
+
+<!-- === PASTE THIS SCRIPT before </body> (or at end of your JS section) === -->
+<script>
+(function(){
+  // Throttle helper
+  const throttle = (fn, wait = 120) => {
+    let t = null;
+    return (...args) => {
+      if (t) return;
+      t = setTimeout(() => { fn(...args); t = null; }, wait);
+    };
+  };
+
+  // Main function: equalize widths & heights of buttons inside .card-grid .card-box
+  function equalizeServiceButtons(){
+    const container = document.querySelector('.card-grid');
+    if(!container) return;
+
+    // On very small screens revert to natural size
+    if(window.innerWidth <= 640){
+      Array.from(container.querySelectorAll('.card-box .btn-eq')).forEach(b => {
+        b.style.width = '';
+        b.style.minWidth = '';
+        b.style.height = '';
+      });
+      return;
+    }
+
+    // Collect buttons per type inside service cards
+    const outlineBtns = Array.from(container.querySelectorAll('.card-box .btn-outline'));
+    const accentBtns  = Array.from(container.querySelectorAll('.card-box .btn-accent'));
+
+    // Reset inline sizes (allow measurement)
+    outlineBtns.concat(accentBtns).forEach(b => {
+      b.style.width = '';
+      b.style.minWidth = '';
+      b.style.height = '';
+    });
+
+    // Measure natural widths
+    const maxOutline = outlineBtns.reduce((mx, b) => {
+      const r = b.getBoundingClientRect(); return Math.max(mx, Math.ceil(r.width));
+    }, 0) || 0;
+
+    const maxAccent = accentBtns.reduce((mx, b) => {
+      const r = b.getBoundingClientRect(); return Math.max(mx, Math.ceil(r.width));
+    }, 0) || 0;
+
+    // Reasonable minimums to keep them clickable
+    const MIN = 110;
+    const finalOutline = Math.max(maxOutline, MIN);
+    const finalAccent  = Math.max(maxAccent, MIN);
+
+    // Apply widths exactly (pixel-perfect)
+    outlineBtns.forEach(b => {
+      b.style.width = finalOutline + 'px';
+      b.style.minWidth = finalOutline + 'px';
+    });
+    accentBtns.forEach(b => {
+      b.style.width = finalAccent + 'px';
+      b.style.minWidth = finalAccent + 'px';
+    });
+
+    // Ensure uniform heights across both types (so baseline aligns)
+    const all = outlineBtns.concat(accentBtns);
+    const maxH = all.reduce((mh, b) => Math.max(mh, Math.ceil(b.getBoundingClientRect().height)), 0);
+    if(maxH){
+      all.forEach(b => { b.style.height = maxH + 'px'; });
+    }
+  }
+
+  // Run on DOM ready and on load (fonts) and on resize (throttled)
+  document.addEventListener('DOMContentLoaded', equalizeServiceButtons);
+  window.addEventListener('load', equalizeServiceButtons);
+  window.addEventListener('resize', throttle(equalizeServiceButtons, 140));
+
+  // Also observe DOM mutations inside the card-grid (in case content injected dynamically)
+  const grid = document.querySelector('.card-grid');
+  if(grid && 'MutationObserver' in window){
+    const mo = new MutationObserver(throttle(equalizeServiceButtons, 180));
+    mo.observe(grid, { childList: true, subtree: true, attributes: true });
+  }
+})();
+</script>
+<!-- Dark / black select styling: вставте в <head> -->
+<style>
+  /* Універсальний темний select */
+  .select-dark,
+  .glass select,
+  select.select-dark {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    display: inline-block;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 1.1rem;
+    padding-right: 3.2rem; /* місце для стрілки */
+    border-radius: .6rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    background-color: #070707; /* чорний фон випадаючого */
+    color: #ffffff; /* білий текст */
+    font-size: 0.95rem;
+    line-height: 1.2;
+    box-sizing: border-box;
+    background-image:
+      /* легка внутрішня тінь для "скляного" вигляду */
+      linear-gradient(rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+      /* SVG стрілка (білий) */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath fill='white' d='M7 8L0 0h14z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat;
+    background-position: right 12px center, right 12px center;
+    background-size: auto, 14px 8px;
+    transition: box-shadow .18s ease, border-color .12s ease;
+  }
+
+  /* При фокусі — контур та трохи тіні */
+  .select-dark:focus,
+  .glass select:focus {
+    outline: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    border-color: rgba(181,116,69,0.65);
+  }
+
+  /* Сховати нативну стрілку в IE */
+  .select-dark::-ms-expand,
+  .glass select::-ms-expand {
+    display: none;
+  }
+
+  /* Опції — темний фон і білий текст (працює в багатьох браузерах) */
+  .select-dark option,
+  .glass select option {
+    background: #070707;
+    color: #fff;
+  }
+
+  /* Якщо select знаходиться в темнішому glass (щоб вигляд був однорідний) */
+  .glass .select-dark,
+  .glass select {
+    background-color: rgba(9,9,9,0.90);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* Медіа: трохи компактніше для мобайлу */
+  @media (max-width: 640px) {
+    .select-dark,
+    .glass select {
+      padding: 0.55rem 0.9rem;
+      padding-right: 3rem;
+      font-size: 0.92rem;
+    }
+  }
+</style>
+<!-- Stop auto-scrolling / jumping on load -->
+<script>
+(function () {
+  // 1) Вимкнути автоматичне відновлення позиції прокрутки браузером
+  try {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  } catch (e) {}
+
+  // 2) Вимкнути плавну прокрутку, щоб нічого "не тягнуло" сторінку
+  try {
+    var style = document.createElement('style');
+    style.textContent = 'html{scroll-behavior:auto !important;}';
+    document.head.appendChild(style);
+  } catch (e) {}
+
+  // 3) Прибрати стрибок до anchor (#hash) під час початкового завантаження
+  var initialHash = location.hash;
+  if (initialHash) {
+    var urlNoHash = location.pathname + location.search;
+    try { history.replaceState(null, '', urlNoHash); } catch (e) { location.hash = ''; }
+    // Повернемо hash у URL без прокрутки після load (для SEO/аналітики)
+    window.addEventListener('load', function () {
+      try { history.replaceState(null, '', urlNoHash + initialHash); } catch (e) {}
+    });
+  }
+
+  // 4) Заборонити автопрокрутки від focus() (форми/віджети часто тригерять це)
+  var origFocus = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (opts) {
+    try {
+      if (opts && typeof opts === 'object') {
+        opts.preventScroll = true;
+        return origFocus.call(this, opts);
+      }
+      return origFocus.call(this, { preventScroll: true });
+    } catch (e) {
+      // Фолбек: якщо щось піде не так — просто викликаємо оригінал
+      return origFocus.apply(this, arguments);
+    }
+  };
+
+  // 5) Заблокувати будь-які "раптові" скролли до першої взаємодії користувача
+  var userInteracted = false;
+  var unlock = function () { userInteracted = true; };
+  ['wheel','touchstart','keydown','mousedown','pointerdown'].forEach(function (ev) {
+    window.addEventListener(ev, unlock, { once: true, passive: true });
+  });
+
+  // Функція повернення у верх сторінки, якщо щось намагається прокрутити
+  function holdTop() {
+    if (!userInteracted) window.scrollTo(0, 0);
+  }
+
+  // Зафіксувати позицію на старті (до взаємодії)
+  window.addEventListener('load', holdTop, { passive: true });
+
+  // 6) Під час асинхронних вставок/перемальовувань теж тримаємо позицію
+  try {
+    var mo = new MutationObserver(function () { holdTop(); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    // Вимкнути спостерігача після першої взаємодії, щоб не заважати нормальній роботі
+    window.addEventListener('click', function () { if (userInteracted) mo.disconnect(); }, { once: true });
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

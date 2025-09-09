@@ -1,0 +1,1820 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Salon Dreamers — Барбершоп | Стрижки, Борода, Стиль</title>
+
+  <!-- Normalize -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Tailwind CDN (for utility classes) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Swiper CSS (optional, for carousels if needed) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+  <!-- AOS for scroll animations -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <style>
+    :root{
+      --accent: #b57445;
+      --card-radius: 12px;
+    }
+    html,body{height:100%}
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:#080808;
+      color:#e6e6e6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* Header */
+    header.site-header{
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 1200px;
+      z-index: 60;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(10,10,10,0.55), rgba(10,10,10,0.35));
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 8px 30px rgba(2,2,2,0.6);
+    }
+
+    /* Background slider (full-page) */
+    #bg-slider{
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #bg-slider .slide{
+      position:absolute;
+      inset:0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity:0;
+      transition: opacity 1.2s ease-in-out;
+      will-change: opacity;
+      filter: brightness(.62) contrast(.98) saturate(.95);
+    }
+    #bg-slider .slide.active{ opacity:1; }
+
+    #bg-overlay{
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(5,5,5,0.35), rgba(5,5,5,0.65));
+    }
+
+    /* Content */
+    .site-main{ position: relative; z-index: 10; }
+
+    /* Hero text styles */
+    .hero-title{
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #fff;
+    }
+
+    .btn-accent{
+      background: var(--accent);
+      color: #111;
+      border-radius: 10px;
+      padding: .7rem 1.1rem;
+      font-weight:600;
+      box-shadow: 0 6px 20px rgba(181,116,69,0.14);
+      border: none;
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      border-radius: 10px;
+      padding: .65rem 1rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .glass{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--card-radius);
+      border: 1px solid rgba(255,255,255,0.04);
+      padding: 1rem;
+    }
+
+    /* Black selects/inputs */
+    select.black, input.black, textarea.black{
+      background: #000;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: .55rem .75rem;
+    }
+    select.black option{ background:#000; color:#fff; }
+
+    /* Service card image placeholder */
+    .service-img{
+      height: 220px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      background: linear-gradient(180deg,#0e0e0e,#080808);
+    }
+
+    /* Equal card sizing for service grid */
+    .service-card{ display:flex; flex-direction:column; justify-content:space-between; height:100%; }
+
+    /* Modal backdrop */
+    .modal-backdrop{
+      position: fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,0.72);
+      z-index: 80;
+      padding: 20px;
+    }
+    .modal-window{
+      width: min(1100px, 98%);
+      max-height: 92vh;
+      overflow:auto;
+      background: #0b0b0b;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.03);
+      padding: 1.5rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+    }
+
+    /* Accessible focus outlines */
+    :focus{ outline: 3px solid rgba(181,116,69,0.18); outline-offset: 3px; }
+
+    .sr-only{ position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+
+    /* Responsive headings */
+    @media (min-width:1024px){
+      .hero-title{ font-size: clamp(44px, 6vw, 84px); line-height:0.92; }
+    }
+    @media (max-width:1023px){
+      .hero-title{ font-size: clamp(34px, 8vw, 44px); }
+    }
+
+    footer small { color: #bdbdbd; }
+
+    /* ensure equal card sizes by min-height */
+    .service-card { min-height: 420px; }
+
+    /* Buttons on images overlay */
+    .card-actions { position:absolute; right:12px; bottom:12px; display:flex; gap:8px; }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND SLIDER: THESE IMAGES ARE USED ONLY HERE (DO NOT REUSE elsewhere) -->
+  <div id="bg-slider" aria-hidden="true">
+    <div class="slide active" style="background-image:url('img/cl1.jpeg');" role="img" aria-label="Фон: інтер'єр барбершопу 1"></div>
+    <div class="slide" style="background-image:url('img/cl2.jpg');" role="img" aria-label="Фон: інтер'єр барбершопу 2"></div>
+    <div class="slide" style="background-image:url('img/cl3.webp');" role="img" aria-label="Фон: інтер'єр барбершопу 3"></div>
+    <div class="slide" style="background-image:url('img/cl4.webp');" role="img" aria-label="Фон: інтер'єр барбершопу 4"></div>
+    <div class="slide" style="background-image:url('img/cl5.webp');" role="img" aria-label="Фон: інтер'єр барбершопу 5"></div>
+    <div class="slide" style="background-image:url('img/cl6.jpg');" role="img" aria-label="Фон: інтер'єр барбершопу 6"></div>
+    <div class="slide" style="background-image:url('img/cl7.webp');" role="img" aria-label="Фон: інтер'єр барбершопу 7"></div>
+    <div class="slide" style="background-image:url('img/cl8.jpg');" role="img" aria-label="Фон: інтер'єр барбершопу 8"></div>
+    <div class="slide" style="background-image:url('img/cl9.webp');" role="img" aria-label="Фон: інтер'єр барбершопу 9"></div>
+    <div class="slide" style="background-image:url('img/cl10.webp');" role="img" aria-label="Фон: інтер'єр барбершопу 10"></div>
+    <div class="slide" style="background-image:url('img/cl11.jpg');" role="img" aria-label="Фон: інтер'єр барбершопу 11"></div>
+    <div class="slide" style="background-image:url('img/cl12.jpeg');" role="img" aria-label="Фон: інтер'єр барбершопу 12"></div>
+  </div>
+  <div id="bg-overlay" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="text-white text-2xl font-bold tracking-wide">Salon <span style="color:var(--accent)">Dreamers</span></div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#services" class="text-gray-200 hover:underline">Послуги</a>
+        <a href="#techniques" class="text-gray-200 hover:underline">Техніки</a>
+        <a href="#team" class="text-gray-200 hover:underline">Барбери</a>
+        <a href="#gallery" class="text-gray-200 hover:underline">Галерея</a>
+        <a href="#contacts" class="text-gray-200 hover:underline">Контакти</a>
+        <button id="header-booking" class="btn-accent ml-4">Записатися</button>
+      </nav>
+
+      <div class="md:hidden">
+        <button class="text-white p-2" id="mobile-toggle"><i class="fa fa-bars"></i></button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+      <div class="flex flex-col gap-3">
+        <a href="#services" class="text-gray-200">Послуги</a>
+        <a href="#team" class="text-gray-200">Барбери</a>
+        <a href="#contacts" class="text-gray-200">Контакти</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- HERO -->
+    <section class="min-h-screen flex items-center">
+      <div class="max-w-7xl mx-auto px-6 py-28">
+        <div class="grid md:grid-cols-2 gap-10 items-start">
+          <div class="text-white">
+            <h1 class="hero-title">Salon Dreamers — Стрижки, Борода, Стиль</h1>
+         
+
+            <div class="mt-8 flex gap-4">
+              <button class="btn-accent" data-action="open-booking" data-service="" aria-controls="modal-booking">Записатися</button>
+              <a href="#services" class="btn-ghost">Переглянути послуги</a>
+            </div>
+
+            <blockquote class="mt-10 italic text-gray-200 max-w-md text-lg">
+              «Мистецтво деталей — ось що відрізняє хорошу стрижку від незабутньої.»
+            </blockquote>
+          </div>
+
+          <div class="mt-6 md:mt-0">
+            <div class="glass p-6">
+              <h3 class="text-xl font-semibold">Швидка інформація</h3>
+              <p class="text-gray-300 mt-2">Години: Пн–Пт 09:00–20:00 • Сб 09:00–18:00 • Нд 10:00–16:00</p>
+              <p class="text-gray-300 mt-1">Контакти: <a href="tel:+380501234567" class="text-white">+38 (050) 123-45-67</a></p>
+              <div class="mt-4">
+                <button class="btn-ghost" data-action="open-booking" data-source="quick">Записатися швидко</button>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div class="glass p-4">
+                <h4 class="text-sm font-semibold">Гарантія</h4>
+                <p class="text-xs text-gray-300 mt-2">Корекція форми протягом 7 днів — безкоштовно.</p>
+              </div>
+              <div class="glass p-4">
+                <h4 class="text-sm font-semibold">Професійні засоби</h4>
+                <p class="text-xs text-gray-300 mt-2">Використовуємо лише професійну косметику.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHORT INTRO + CTA -->
+    <section class="py-12">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-white">Що таке справжня чоловіча стрижка?</h2>
+        <p class="mt-4 text-gray-300 leading-relaxed">
+          У нашому барбершопі стрижка — це не просто зачіска, а ритуал. Кожна консультація починається з аналізу типу волосся, форми обличчя та стилю життя.
+          Ми поєднуємо класичні техніки з останніми трендами, щоб результат був модним, практичним та легким у догляді.
+        </p>
+        <p class="mt-3 text-gray-300 leading-relaxed">
+          Наші майстри проходять регулярні навчання та сертифікації — це гарантія якості. Після стрижки ви отримаєте індивідуальні поради по догляду та підбір продуктів.
+        </p>
+        <div class="mt-6">
+          <button class="btn-accent" data-action="open-booking">Записатися</button>
+          <a href="#services" class="btn-ghost ml-3">Детальніше про послуги</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES / TABLE -->
+    <section id="services" class="py-16 bg-transparent">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-3xl font-bold text-white">Послуги / Стрижки</h2>
+          <div class="flex items-center gap-3">
+            <button class="btn-ghost text-sm">Усі</button>
+            <button class="btn-ghost text-sm">Стрижки</button>
+            <button class="btn-ghost text-sm">Борода</button>
+            <button class="btn-ghost text-sm">Комбо</button>
+            <button class="btn-ghost text-sm">Дитячі</button>
+            <button class="btn-ghost text-sm">VIP</button>
+          </div>
+        </div>
+
+        <p class="text-gray-300 mt-3">Оберіть послугу, щоб побачити детальний опис або записатися. Кожна картка має дві кнопки: «Детальніше» та «Записатися» (відкриває модалки).</p>
+
+        <div class="grid md:grid-cols-3 gap-6 mt-8">
+
+          <!-- Service Cards (10 sample, using data attributes for modal content) -->
+          <article class="glass service-card p-4 relative" data-service-id="srv-001" data-service-title="Класична чоловіча стрижка" data-service-duration="40–60 хв" data-service-price="450 грн" data-service-desc="Класична чоловіча стрижка — це поєднання ножиць і машинки, точні контури та природна текстура. Майстер починає з консультації: оцінює тип волосся, напрям росту, форму обличчя та ваші побажання.">
+            <img src="img/ww1.jpg" alt="placeholder" class="service-img rounded" />
+            <div class="mt-4">
+              <h3 class="text-xl font-semibold">Класична чоловіча стрижка</h3>
+              <p class="text-gray-300 mt-2">Класика з ножицями та машинкою — акуратно та професійно.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-200">40–60 хв • 450 грн</div>
+                <div class="flex gap-2">
+                  <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-001">Детальніше</button>
+                  <button class="btn-accent text-sm" data-action="open-booking" data-service="Класична чоловіча стрижка">Записатися</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass service-card p-4 relative" data-service-id="srv-002" data-service-title="Fade / Taper" data-service-duration="35–50 хв" data-service-price="550 грн" data-service-desc="Fade — це техніка плавного переходу довжини, яка створює чисті контури. Ідеально для сучасного вигляду.">
+            <img src="img/zz1.avif" alt="placeholder" class="service-img rounded" />
+            <div class="mt-4">
+              <h3 class="text-xl font-semibold">Fade / Taper</h3>
+              <p class="text-gray-300 mt-2">Градієнт від нуля/середини — сучасний та елегантний.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-200">35–50 хв • 550 грн</div>
+                <div class="flex gap-2">
+                  <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-002">Детальніше</button>
+                  <button class="btn-accent text-sm" data-action="open-booking" data-service="Fade / Taper">Записатися</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass service-card p-4 relative" data-service-id="srv-003" data-service-title="Барбер-комплекс" data-service-duration="60–90 хв" data-service-price="900 грн" data-service-desc="Повний догляд за головою і бородою — миття, масаж, стрижка, корекція бороди, укладка.">
+            <img src="img/zz2.webp" alt="placeholder" class="service-img rounded" />
+            <div class="mt-4">
+              <h3 class="text-xl font-semibold">Барбер-комплекс (стрижка+борода)</h3>
+              <p class="text-gray-300 mt-2">Повний догляд за головою і бородою — VIP-обслуговування.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-200">60–90 хв • 900 грн</div>
+                <div class="flex gap-2">
+                  <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-003">Детальніше</button>
+                  <button class="btn-accent text-sm" data-action="open-booking" data-service="Барбер-комплекс">Записатися</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass service-card p-4 relative" data-service-id="srv-004" data-service-title="Стрижка з укладкою" data-service-duration="45–60 хв" data-service-price="600 грн" data-service-desc="Стрижка з професійною укладкою, підбір стайлінгу згідно вашого типу волосся.">
+            <img src="img/zz3.jpeg" alt="placeholder" class="service-img rounded" />
+            <div class="mt-4">
+              <h3 class="text-xl font-semibold">Стрижка з укладкою</h3>
+              <p class="text-gray-300 mt-2">Включає стайлінг для будь-якого випадку.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-200">45–60 хв • 600 грн</div>
+                <div class="flex gap-2">
+                  <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-004">Детальніше</button>
+                  <button class="btn-accent text-sm" data-action="open-booking" data-service="Стрижка з укладкою">Записатися</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass service-card p-4 relative" data-service-id="srv-005" data-service-title="Корекція бороди" data-service-duration="20–30 хв" data-service-price="300 грн" data-service-desc="Точний тримінг та дизайн — оформлення бакенбардів, щік та шиї.">
+            <img src="img/zz4.jpg" alt="placeholder" class="service-img rounded" />
+            <div class="mt-4">
+              <h3 class="text-xl font-semibold">Корекція бороди</h3>
+              <p class="text-gray-300 mt-2">Точний тримінг та дизайн — ідеальні контури.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-200">20–30 хв • 300 грн</div>
+                <div class="flex gap-2">
+                  <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-005">Детальніше</button>
+                  <button class="btn-accent text-sm" data-action="open-booking" data-service="Корекція бороди">Записатися</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass service-card p-4 relative" data-service-id="srv-006" data-service-title="Бриття небезпечною бритвою" data-service-duration="30–45 хв" data-service-price="500 грн" data-service-desc="Ретродогляд з гарячим рушником, пінка, точне гоління проти росту волосся.">
+            <img src="img/zz5.webp" alt="placeholder" class="service-img rounded" />
+            <div class="mt-4">
+              <h3 class="text-xl font-semibold">Бриття небезпечною бритвою</h3>
+              <p class="text-gray-300 mt-2">Ретродогляд з гарячим рушником.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-200">30–45 хв • 500 грн</div>
+                <div class="flex gap-2">
+                  <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-006">Детальніше</button>
+                  <button class="btn-accent text-sm" data-action="open-booking" data-service="Бриття небезпечною бритвою">Записатися</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass service-card p-4 relative" data-service-id="srv-007" data-service-title="Дитяча стрижка" data-service-duration="30–40 хв" data-service-price="350 грн" data-service-desc="Легко, уважно до дитини — адаптована процедура, ігри та м'який підхід.">
+            <img src="img/zz6.jpg" alt="placeholder" class="service-img rounded" />
+            <div class="mt-4">
+              <h3 class="text-xl font-semibold">Дитяча стрижка</h3>
+              <p class="text-gray-300 mt-2">Легко, уважно до дитини.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-200">30–40 хв • 350 грн</div>
+                <div class="flex gap-2">
+                  <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-007">Детальніше</button>
+                  <button class="btn-accent text-sm" data-action="open-booking" data-service="Дитяча стрижка">Записатися</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass service-card p-4 relative" data-service-id="srv-008" data-service-title="Стрижка для офісу" data-service-duration="35–50 хв" data-service-price="480 грн" data-service-desc="Сучасно і стримано — для тих, хто працює у діловому стилі.">
+            <img src="img/zz7.jpeg" alt="placeholder" class="service-img rounded" />
+            <div class="mt-4">
+              <h3 class="text-xl font-semibold">Стрижка для офісу</h3>
+              <p class="text-gray-300 mt-2">Сучасно, стримано.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-200">35–50 хв • 480 грн</div>
+                <div class="flex gap-2">
+                  <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-008">Детальніше</button>
+                  <button class="btn-accent text-sm" data-action="open-booking" data-service="Стрижка для офісу">Записатися</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass service-card p-4 relative" data-service-id="srv-009" data-service-title="Колорування коренів" data-service-duration="60–90 хв" data-service-price="1200 грн" data-service-desc="Колорування для виділення контурів, нюансні техніки та тонування.">
+            <img src="img/zz8.jfif" alt="placeholder" class="service-img rounded" />
+            <div class="mt-4">
+              <h3 class="text-xl font-semibold">Колорування коренів</h3>
+              <p class="text-gray-300 mt-2">Для виділення контурів, складні техніки.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-200">60–90 хв • 1200 грн</div>
+                <div class="flex gap-2">
+                  <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-009">Детальніше</button>
+                  <button class="btn-accent text-sm" data-action="open-booking" data-service="Колорування коренів">Записатися</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass service-card p-4 relative" data-service-id="srv-010" data-service-title="Пакет преміум" data-service-duration="90–120 хв" data-service-price="1800 грн" data-service-desc="VIP-обслуговування: напої, персональний майстер, підбір засобів, подовжений час сесії.">
+            <img src="img/zz9.jpg" alt="placeholder" class="service-img rounded" />
+            <div class="mt-4">
+              <h3 class="text-xl font-semibold">Пакет преміум</h3>
+              <p class="text-gray-300 mt-2">VIP-обслуговування, напої, персональний супровід.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-gray-200">90–120 хв • 1800 грн</div>
+                <div class="flex gap-2">
+                  <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-010">Детальніше</button>
+                  <button class="btn-accent text-sm" data-action="open-booking" data-service="Пакет преміум">Записатися</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+
+
+
+
+
+
+<article class="glass service-card p-4 relative" data-service-id="srv-011" data-service-title="Спа для шкіри голови" data-service-duration="50–70 хв" data-service-price="700 грн" data-service-desc="Розслаблююча процедура: масаж шкіри голови, доглядові маски та стимуляція росту волосся.">
+  <img src="img/zz10.jfif" alt="placeholder" class="service-img rounded" />
+  <div class="mt-4">
+    <h3 class="text-xl font-semibold">Спа для шкіри голови</h3>
+    <p class="text-gray-300 mt-2">Глибокий догляд, відновлення та релакс для волосся і шкіри.</p>
+    <div class="mt-4 flex items-center justify-between">
+      <div class="text-sm text-gray-200">50–70 хв • 700 грн</div>
+      <div class="flex gap-2">
+        <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-011">Детальніше</button>
+        <button class="btn-accent text-sm" data-action="open-booking" data-service="Спа для шкіри голови">Записатися</button>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="glass service-card p-4 relative" data-service-id="srv-012" data-service-title="Тонування волосся" data-service-duration="40–60 хв" data-service-price="800 грн" data-service-desc="М'яке тонування для вирівнювання відтінку, блиск та захист кольору.">
+  <img src="img/zz11.jfif" alt="placeholder" class="service-img rounded" />
+  <div class="mt-4">
+    <h3 class="text-xl font-semibold">Тонування волосся</h3>
+    <p class="text-gray-300 mt-2">Ніжне вирівнювання тону, додатковий блиск і догляд після фарбування.</p>
+    <div class="mt-4 flex items-center justify-between">
+      <div class="text-sm text-gray-200">40–60 хв • 800 грн</div>
+      <div class="flex gap-2">
+        <button class="btn-ghost text-sm" data-action="open-service" data-id="srv-012">Детальніше</button>
+        <button class="btn-accent text-sm" data-action="open-booking" data-service="Тонування волосся">Записатися</button>
+      </div>
+    </div>
+  </div>
+</article>
+
+
+
+
+
+
+
+        <div class="mt-8">
+          <a href="#price" class="text-gray-300 hover:underline">Переглянути повний прайс-лист →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNIQUES & APPROACH -->
+    <section id="techniques" class="py-16">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-white">Техніки та підходи</h2>
+        <p class="mt-4 text-gray-300">Детально розповідаємо, як і навіщо ми робимо певні кроки — це підвищує довіру клієнта та пояснює різницю між методиками.</p>
+
+        <div class="mt-8 grid md:grid-cols-2 gap-8">
+          <article class="glass p-6">
+            <h3 class="text-xl font-semibold">Fade / Taper</h3>
+            <p class="text-gray-300 mt-3 leading-relaxed">
+              Fade — це техніка плавного переходу довжини, що дозволяє отримати чисті контури.
+              Вона підходить для різних форм обличчя і дозволяє контролювати ступінь індивідуальності образу.
+            </p>
+            <h4 class="mt-4 font-semibold text-white">Процес (кроки)</h4>
+            <ol class="mt-2 text-gray-300 list-decimal list-inside space-y-1">
+              <li>Оцінка структури волосся і напрямку росту</li>
+              <li>Робота машинкою в зоні потилиці</li>
+              <li>Точна корекція ножицями</li>
+              <li>Фініш: тримінг та укладка</li>
+            </ol>
+          </article>
+
+          <article class="glass p-6">
+            <h3 class="text-xl font-semibold">Scissor over Comb / Razor Cut</h3>
+            <p class="text-gray-300 mt-3 leading-relaxed">
+              Scissor over Comb — ідеальний для текстури та натурального вигляду. Razor cut дає гостріші контури та особливу текстуру волосся.
+            </p>
+            <h4 class="mt-4 font-semibold text-white">Переваги</h4>
+            <ul class="mt-2 text-gray-300 list-disc list-inside space-y-1">
+              <li>Контроль текстури</li>
+              <li>Менше видимого пошкодження кінчиків</li>
+              <li>Тривала форма між візитами</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="mt-8 glass p-6">
+          <h4 class="text-lg font-semibold">Інфографіка: 6 етапів стрижки</h4>
+          <div class="mt-4 grid grid-cols-3 gap-4">
+            <div class="p-3 text-center">
+              <div class="text-4xl font-bold">1</div>
+              <div class="mt-2 text-sm text-gray-300">Консультація</div>
+            </div>
+            <div class="p-3 text-center">
+              <div class="text-4xl font-bold">2</div>
+              <div class="mt-2 text-sm text-gray-300">Миття</div>
+            </div>
+            <div class="p-3 text-center">
+              <div class="text-4xl font-bold">3</div>
+              <div class="mt-2 text-sm text-gray-300">Стрижка</div>
+            </div>
+            <div class="p-3 text-center">
+              <div class="text-4xl font-bold">4</div>
+              <div class="mt-2 text-sm text-gray-300">Корекція</div>
+            </div>
+            <div class="p-3 text-center">
+              <div class="text-4xl font-bold">5</div>
+              <div class="mt-2 text-sm text-gray-300">Сушка</div>
+            </div>
+            <div class="p-3 text-center">
+              <div class="text-4xl font-bold">6</div>
+              <div class="mt-2 text-sm text-gray-300">Укладка</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ <!-- BEFORE / AFTER GALLERY -->
+    <section id="gallery" class="py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-white">Before / After галерея</h2>
+        <p class="text-gray-300 mt-3">Клацни на картку, щоб відкрити modal-галерею. (У картках — порожні img для твоєї заміни.)</p>
+
+        <div class="mt-6 grid md:grid-cols-3 gap-6">
+          <div class="glass p-4">
+            <img src="img/ab1.jpg" alt="before-after" class="w-full h-56 object-cover rounded" />
+            <div class="mt-3">
+              <h4 class="text-lg font-semibold">Трансформація: Кейс #1</h4>
+              <p class="text-gray-300 text-sm mt-2">Час: 75 хв • Майстер: Олег</p>
+              <div class="mt-3">
+                <button class="btn-ghost" data-action="open-gallery" data-case="1">Переглянути кейс</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass p-4">
+            <img src="img/ab2.jpg" alt="before-after" class="w-full h-56 object-cover rounded" />
+            <div class="mt-3">
+              <h4 class="text-lg font-semibold">Кейс: Бриття</h4>
+              <p class="text-gray-300 text-sm mt-2">Гострі контури, ретро-стиль.</p>
+              <div class="mt-3">
+                <button class="btn-ghost" data-action="open-gallery" data-case="2">Переглянути кейс</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass p-4">
+            <img src="img/ab3.jpg" alt="before-after" class="w-full h-56 object-cover rounded" />
+            <div class="mt-3">
+              <h4 class="text-lg font-semibold">Кейс: Дитяча стрижка</h4>
+              <p class="text-gray-300 text-sm mt-2">Комфорт та швидкість для дітей.</p>
+              <div class="mt-3">
+                <button class="btn-ghost" data-action="open-gallery" data-case="3">Переглянути кейс</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PRICE LIST (table) -->
+    <section id="price" class="py-16 bg-transparent">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-white">Прайс-лист</h2>
+        <p class="text-gray-300 mt-2">Детальна таблиця з можливістю сортування та друку (фронт-енд демо).</p>
+
+        <div class="mt-6 overflow-auto glass p-4">
+          <table class="w-full text-left">
+            <thead class="text-gray-300 text-sm">
+              <tr>
+                <th class="p-3">Артикул</th>
+                <th class="p-3">Послуга</th>
+                <th class="p-3">Опис</th>
+                <th class="p-3">Тривалість</th>
+                <th class="p-3">Ціна</th>
+                <th class="p-3">VIP</th>
+                <th class="p-3">Детальніше</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-200">
+              <tr class="border-t border-gray-800">
+                <td class="p-3">SRV-001</td>
+                <td class="p-3">Класична чоловіча стрижка</td>
+                <td class="p-3">Ножиці + машинка, фініш укладка</td>
+                <td class="p-3">40–60 хв</td>
+                <td class="p-3">450 грн</td>
+                <td class="p-3">600 грн</td>
+                <td class="p-3"><button class="btn-ghost" data-action="open-service" data-id="srv-001">Деталі</button></td>
+              </tr>
+              <tr class="border-t border-gray-800">
+                <td class="p-3">SRV-002</td>
+                <td class="p-3">Fade / Taper</td>
+                <td class="p-3">Плавний градієнт, контури</td>
+                <td class="p-3">35–50 хв</td>
+                <td class="p-3">550 грн</td>
+                <td class="p-3">750 грн</td>
+                <td class="p-3"><button class="btn-ghost" data-action="open-service" data-id="srv-002">Деталі</button></td>
+              </tr>
+              <tr class="border-t border-gray-800">
+                <td class="p-3">SRV-003</td>
+                <td class="p-3">Барбер-комплекс</td>
+                <td class="p-3">Стрижка + борода + консультація</td>
+                <td class="p-3">60–90 хв</td>
+                <td class="p-3">900 грн</td>
+                <td class="p-3">1300 грн</td>
+                <td class="p-3"><button class="btn-ghost" data-action="open-service" data-id="srv-003">Деталі</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="mt-4 flex items-center gap-3">
+            <button class="btn-accent" onclick="window.print()">Друкувати прайс</button>
+            <button class="btn-ghost">Завантажити PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM (BARBERS) -->
+    <section id="team" class="py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-white">Секція «Працівники»</h2>
+        <p class="text-gray-300 mt-2">Знайомтесь з нашою командою. На кожній картці є кнопки Детальніше та Записатися — вони відкривають модалки.</p>
+
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+          <!-- Barber 1 -->
+          <div class="glass p-6 flex flex-col">
+            <img src="img/ff1.jpg" alt="Олег Коваленко" class="w-full h-44 object-cover rounded mb-4" />
+            <h3 class="text-xl font-semibold">Олег «Razor» Коваленко</h3>
+            <p class="text-gray-300 text-sm mt-1">Старший барбер • Fade specialist</p>
+            <div class="mt-4 flex gap-3">
+              <button class="btn-ghost" data-action="open-barber" data-id="b-1">Детальніше</button>
+              <button class="btn-accent" data-action="open-booking" data-barber="Олег «Razor» Коваленко">Записатися</button>
+            </div>
+          </div>
+
+          <!-- Barber 2 -->
+          <div class="glass p-6 flex flex-col">
+            <img src="img/sd2.jpg" alt="Дмитро Іванов" class="w-full h-44 object-cover rounded mb-4" />
+            <h3 class="text-xl font-semibold">Дмитро «Doc» Іванов</h3>
+            <p class="text-gray-300 text-sm mt-1">Майстер гоління • Бритва & догляд</p>
+            <div class="mt-4 flex gap-3">
+              <button class="btn-ghost" data-action="open-barber" data-id="b-2">Детальніше</button>
+              <button class="btn-accent" data-action="open-booking" data-barber="Дмитро «Doc» Іванов">Записатися</button>
+            </div>
+          </div>
+
+          <!-- Barber 3 -->
+          <div class="glass p-6 flex flex-col">
+            <img src="img/ff3.jpg" alt="Сергій Гнатюк" class="w-full h-44 object-cover rounded mb-4" />
+            <h3 class="text-xl font-semibold">Сергій «Clip» Гнатюк</h3>
+            <p class="text-gray-300 text-sm mt-1">Дитячі стрижки • Делікатний підхід</p>
+            <div class="mt-4 flex gap-3">
+              <button class="btn-ghost" data-action="open-barber" data-id="b-3">Детальніше</button>
+              <button class="btn-accent" data-action="open-booking" data-barber="Сергій «Clip» Гнатюк">Записатися</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <section id="video" class="py-16 bg-transparent">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-white">Відео / Процес</h2>
+    <p class="text-gray-300 mt-2">Демонстраційні ролики — натисни, щоб переглянути в модалці.</p>
+
+    <div class="mt-6 grid md:grid-cols-3 gap-6">
+  
+      <div class="glass p-4">
+    
+        <div class="w-full h-44 rounded overflow-hidden">
+          <img src="https://i.ytimg.com/vi/IxUh-R-eID8/hqdefault.jpg"
+               alt="ASMR Ukrainian Barber Viola — thumbnail"
+               class="w-full h-full object-cover" />
+        </div>
+
+        <h4 class="mt-3 font-semibold text-white">ASMR — Ukrainian Barber Viola</h4>
+        <p class="text-gray-300 text-sm mt-1">Розслаблююча сесія: стрижка, масаж, б'юті-процедури.</p>
+
+        <div class="mt-3">
+          <button class="btn-ghost open-video-btn"
+                  data-video-id="IxUh-R-eID8"
+                  aria-haspopup="dialog">Подивитися</button>
+
+          <a class="btn-ghost ml-2" href="https://www.youtube.com/watch?v=IxUh-R-eID8" target="_blank" rel="noopener">На YouTube</a>
+        </div>
+      </div>
+
+      
+      <div class="glass p-4">
+        <div class="w-full h-44 rounded overflow-hidden">
+          <img src="https://i.ytimg.com/vi/x9ltaHy5-Jg/hqdefault.jpg"
+               alt="Ukrainian Barber Full Service — thumbnail"
+               class="w-full h-full object-cover" />
+        </div>
+
+        <h4 class="mt-3 font-semibold text-white">Ukrainian Barber Full Service (ASMR)</h4>
+        <p class="text-gray-300 text-sm mt-1">Повний сервіс: стрижка, гоління, маска — повний кейс.</p>
+
+        <div class="mt-3">
+          <button class="btn-ghost open-video-btn"
+                  data-video-id="x9ltaHy5-Jg"
+                  aria-haspopup="dialog">Подивитися</button>
+          <a class="btn-ghost ml-2" href="https://www.youtube.com/watch?v=x9ltaHy5-Jg" target="_blank" rel="noopener">На YouTube</a>
+        </div>
+      </div>
+
+  
+      <div class="glass p-4">
+        <div class="w-full h-44 rounded overflow-hidden">
+          <img src="https://i.ytimg.com/vi/0AH7kDY75EU/hqdefault.jpg"
+               alt="Best Haircut by Ukrainian Barber Girl — thumbnail"
+               class="w-full h-full object-cover" />
+        </div>
+
+        <h4 class="mt-3 font-semibold text-white">Best Haircut — Ukrainian Barber Girl</h4>
+        <p class="text-gray-300 text-sm mt-1">Креативна стрижка від української барберки.</p>
+
+        <div class="mt-3">
+          <button class="btn-ghost open-video-btn"
+                  data-video-id="0AH7kDY75EU"
+                  aria-haspopup="dialog">Подивитися</button>
+          <a class="btn-ghost ml-2" href="https://www.youtube.com/watch?v=0AH7kDY75EU" target="_blank" rel="noopener">На YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="video-modal-overlay" class="absolute inset-0 bg-black bg-opacity-80"></div>
+
+    <div role="dialog" aria-modal="true" aria-labelledby="video-modal-title"
+         class="relative max-w-3xl w-full mx-auto bg-black rounded-2xl overflow-hidden shadow-2xl z-10">
+      <div class="flex items-start justify-between p-2 border-b border-gray-700">
+        <h3 id="video-modal-title" class="text-white text-lg font-semibold">Відео</h3>
+        <button id="video-modal-close" class="text-gray-300 hover:text-white" aria-label="Закрити відео">✕</button>
+      </div>
+
+      <div class="p-0">
+        <div class="aspect-w-16 aspect-h-9">
+          
+          <iframe id="video-player" src="" title="YouTube video player" frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen class="w-full h-full"></iframe>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 p-3 border-t border-gray-800">
+        <button id="video-modal-close-footer" class="btn-ghost">Закрити</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  (function () {
+    const openBtns = document.querySelectorAll('.open-video-btn');
+    const modal = document.getElementById('video-modal');
+    const overlay = document.getElementById('video-modal-overlay');
+    const iframe = document.getElementById('video-player');
+    const closeBtn = document.getElementById('video-modal-close');
+    const closeFooter = document.getElementById('video-modal-close-footer');
+
+    function openVideo(videoId) {
+      // use embed URL with autoplay
+      const src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?rel=0&autoplay=1';
+      iframe.src = src;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      closeBtn.focus();
+    }
+
+    function closeVideo() {
+      modal.classList.remove('flex'); modal.classList.add('hidden');
+      // stop video
+      iframe.src = '';
+    }
+
+    openBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.videoId;
+        openVideo(id);
+      });
+    });
+
+    overlay.addEventListener('click', closeVideo);
+    closeBtn.addEventListener('click', closeVideo);
+    closeFooter.addEventListener('click', closeVideo);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeVideo();
+    });
+  })();
+</script>
+
+
+
+
+
+
+
+    
+    <section id="faq" class="py-16">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-white">Часті питання (FAQ)</h2>
+        <div class="mt-6 space-y-4">
+          <details class="glass p-4">
+            <summary class="font-semibold">Скільки часу триває запис?</summary>
+            <div class="mt-2 text-gray-300">Зазвичай 40–60 хвилин. Комплексні послуги — до 120 хвилин.</div>
+          </details>
+
+          <details class="glass p-4">
+            <summary class="font-semibold">Чи можна прийти без запису?</summary>
+            <div class="mt-2 text-gray-300">Рекомендуємо запис, але іноді приймаємо walk-in за наявності вільних місць.</div>
+          </details>
+
+          <details class="glass p-4">
+            <summary class="font-semibold">Яка політика скасування?</summary>
+            <div class="mt-2 text-gray-300">Скасування до 12 годин без штрафу. Пізні скасування можуть потребувати депозиту.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFTERCARE -->
+    <section id="aftercare" class="py-16 bg-transparent">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-white">Як готуємось до стрижки / Aftercare</h2>
+        <div class="mt-6 grid md:grid-cols-2 gap-6">
+          <div class="glass p-6">
+            <h4 class="font-semibold">Підготовка за 24 години</h4>
+            <p class="text-gray-300 mt-2">За день до стрижки рекомендуємо не робити агресивні хімічні процедури.</p>
+          </div>
+          <div class="glass p-6">
+            <h4 class="font-semibold">Поради після стрижки</h4>
+            <p class="text-gray-300 mt-2">Не мийте голову одразу, якщо майстер порадив зачекати; використовуйте рекомендовані засоби.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- Оновлена секція: всі кнопки рівні і на одному рівні -->
+<style>
+  /* Контейнер картки: робимо вертикальний флекс і "розтяг" щоб кнопки були внизу */
+  .offer-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* заголовок/текст вгорі, кнопка — внизу */
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1.5rem; /* відповідає p-6 */
+    border-radius: .75rem; /* зберігаємо скруглення, якщо потрібно */
+    background: rgba(255,255,255,0.03); /* приклад, ваш .glass може додавати інше */
+    /* Якщо хочете, щоб усі картки мали мінімальну однакову висоту — встановіть min-height */
+    min-height: 220px; /* підлаштуйте під дизайн */
+  }
+
+  /* Кнопки: фіксована ширина/висота — "точ у точ" */
+  .btn-accent.btn-equal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 140px;    /* точна ширина кнопки — змініть при необхідності */
+    height: 44px;    /* точна висота кнопки */
+    padding: 0 16px; /* горизонтальний відступ всередині */
+    font-size: 16px;
+    line-height: 1;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Виключаємо вертикальні падінги, якщо btn-accent їх додає */
+  .btn-accent.btn-equal { padding-top: 0; padding-bottom: 0; }
+
+  /* Мобіль: зробити кнопки повноширинними (за бажанням) */
+  @media (max-width: 640px) {
+    .btn-accent.btn-equal {
+      width: 100%;
+      height: 44px;
+    }
+    /* Зменшимо мін. висоту картки, щоби виглядало краще на мобільних */
+    .offer-card { min-height: 0; }
+  }
+</style>
+
+<section id="offers" class="py-16">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-white">Спеціальні пропозиції / Абонементи</h2>
+
+    <div class="mt-6 grid md:grid-cols-3 gap-6">
+      <!-- Кожну картку робимо .offer-card (замість plain .glass.p-6) -->
+      <div class="offer-card glass">
+        <div>
+          <h4 class="font-semibold">VIP-пакет 5 сесій</h4>
+          <p class="text-gray-300 mt-2">5 сесій зі знижкою 15% — деталі у модалці.</p>
+        </div>
+        <div class="mt-4">
+          <button class="btn-accent btn-equal" data-action="open-offer" data-id="1">Детальніше</button>
+        </div>
+      </div>
+
+      <div class="offer-card glass">
+        <div>
+          <h4 class="font-semibold">Подарунковий сертифікат</h4>
+          <p class="text-gray-300 mt-2">PDF+штрихкод — зручно подарувати.</p>
+        </div>
+        <div class="mt-4">
+          <button class="btn-accent btn-equal" data-action="open-offer" data-id="2">Купити</button>
+        </div>
+      </div>
+
+      <div class="offer-card glass">
+        <div>
+          <h4 class="font-semibold">Місячний абонемент</h4>
+          <p class="text-gray-300 mt-2">Щомісячні візити з пріоритетом бронювання.</p>
+        </div>
+        <div class="mt-4">
+          <button class="btn-accent btn-equal" data-action="open-offer" data-id="3">Детальніше</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- BOOKING SECTION CTA -->
+    <section class="py-12">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold text-white">Готові записатися?</h2>
+        <p class="text-gray-300 mt-2">Натисніть кнопку — відкриється професійна форма бронювання.</p>
+        <div class="mt-6">
+          <button class="btn-accent px-8 py-3" data-action="open-booking">Записатися зараз</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS + MAP -->
+    <section id="contacts" class="py-16 bg-transparent">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-2xl font-bold text-white">Контакти</h3>
+          <p class="text-gray-300 mt-2">Адреса: м. Київ, вул. Прикладна, 10</p>
+          <p class="text-gray-300 mt-1">Телефон: <a href="tel:+380501234567" class="text-white">+38 (050) 123-45-67</a></p>
+          <p class="text-gray-300 mt-1">Email: <a href="mailto:info@salondreamers.ua" class="text-white">info@salondreamers.ua</a></p>
+          <div class="mt-4 flex gap-3">
+            <a class="btn-ghost" href="#">Instagram</a>
+            <a class="btn-ghost" href="#">Facebook</a>
+          </div>
+        </div>
+
+    <!-- MAP SECTION: Андріївський узвіз, Київ (рандомне місце) -->
+<section id="map" class="py-16">
+  <div class="max-w-6xl mx-auto px-6">
+    <h3 class="text-2xl font-bold text-white">Карта</h3>
+
+    <div class="mt-4 glass p-4">
+      <!-- Responsive iframe container -->
+      <div class="w-full h-64 bg-black rounded overflow-hidden">
+        <!-- OpenStreetMap embed with marker at Andrіївський узвіз -->
+        <iframe
+          width="100%"
+          height="100%"
+          frameborder="0"
+          scrolling="no"
+          marginheight="0"
+          marginwidth="0"
+          title="Карта — Андріївський узвіз, Київ"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=30.5105%2C50.442%2C30.5305%2C50.462&layer=mapnik&marker=50.452%2C30.5205">
+        </iframe>
+      </div>
+
+      <p class="text-gray-300 mt-2">
+        Місце на мапі: <strong>Андріївський узвіз, Київ</strong>.
+        <br>
+        <small>
+          <a href="https://www.openstreetmap.org/?mlat=50.452&mlon=30.5205#map=15/50.452/30.5205" target="_blank" rel="noopener noreferrer" class="text-orange-400 underline">
+            Відкрити в OpenStreetMap
+          </a>
+        </small>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+    <!-- PRIVACY / TERMS -->
+    <section class="py-12">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="glass p-6">
+          <h4 class="font-semibold">Політика приватності та умови</h4>
+          <p class="text-gray-300 mt-2">Ми зберігаємо дані клієнтів відповідно до законодавства; персональні дані використовуються лише для підтвердження бронювання та сервісу.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-8">
+      <div class="max-w-7xl mx-auto px-6 text-center text-gray-400">
+        <div class="mb-3">© <span id="year"></span> Salon Dreamers — Всі права захищені</div>
+        <div>
+          <input class="black px-3 py-2 rounded" placeholder="Ваш email для підписки" aria-label="email for newsletter" />
+          <button class="btn-accent ml-2">Підписатися</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- REUSABLE MODAL MARKUP (hidden by default) -->
+  <!-- Service modal -->
+  <div id="modal-service" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-service-title">
+    <div class="modal-window" role="document">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 id="modal-service-title" class="text-2xl font-bold text-white"></h2>
+          <p id="modal-service-sub" class="text-gray-300 mt-1"></p>
+        </div>
+        <button class="text-gray-300" data-action="close-modal" data-target="modal-service" aria-label="Закрити модал"><i class="fa fa-times"></i></button>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div>
+          <div id="modal-service-gallery" class="w-full h-48 bg-gray-900 rounded mb-4 flex items-center justify-center text-gray-500">Галерея (placeholder)</div>
+          <p id="modal-service-desc" class="text-gray-300"></p>
+
+          <h4 class="mt-4 font-semibold text-white">Що входить</h4>
+          <ul id="modal-service-includes" class="list-disc list-inside text-gray-300 mt-2">
+            <li>Миття</li>
+            <li>Консультація</li>
+            <li>Стрижка</li>
+            <li>Сушка та укладка</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white">Протипокази</h4>
+          <p id="modal-service-prec" class="text-gray-300 mt-2">Активні шкірні інфекції, відкриті рани — повідомте майстра.</p>
+
+          <h4 class="mt-4 font-semibold text-white">Кому підходить</h4>
+          <p id="modal-service-suitable" class="text-gray-300">Підходить для більшості форм обличчя; майстер підкаже.</p>
+
+          <h4 class="mt-4 font-semibold text-white">FAQ</h4>
+          <div id="modal-service-faq" class="text-gray-300 mt-2">
+            <p><strong>Чи потрібно приходити з чистим волоссям?</strong> Не обов'язково — майстер може мити перед процедурою.</p>
+            <p class="mt-2"><strong>Скільки потрібно часу?</strong> Залежить від послуги; див. duration.</p>
+          </div>
+
+          <div class="mt-6 flex gap-3">
+            <button id="modal-service-book" class="btn-accent">Записатися на цю послугу</button>
+            <button class="btn-ghost" data-action="close-modal" data-target="modal-service">Повернутись</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barber modal -->
+  <div id="modal-barber" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-barber-title">
+    <div class="modal-window">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 id="modal-barber-title" class="text-2xl font-bold text-white"></h2>
+          <p id="modal-barber-role" class="text-gray-300 mt-1"></p>
+        </div>
+        <button class="text-gray-300" data-action="close-modal" data-target="modal-barber" aria-label="Закрити модал"><i class="fa fa-times"></i></button>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div>
+          <p id="modal-barber-bio" class="text-gray-300"></p>
+          <h4 class="mt-4 font-semibold text-white">Сертифікати / Портфоліо</h4>
+          <div class="mt-3 grid grid-cols-3 gap-2">
+            <img src="" alt="cert" class="w-full h-20 object-cover rounded" />
+            <img src="" alt="cert" class="w-full h-20 object-cover rounded" />
+            <img src="" alt="cert" class="w-full h-20 object-cover rounded" />
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white">Послуги та ціни</h4>
+          <ul id="modal-barber-services" class="list-disc list-inside text-gray-300 mt-2">
+            <!-- populated dynamically -->
+          </ul>
+
+          <h4 class="mt-4 font-semibold text-white">Графік</h4>
+          <p id="modal-barber-schedule" class="text-gray-300">Пн–Пт 10:00–19:00</p>
+
+          <div class="mt-6">
+            <button class="btn-accent" data-action="open-booking-from-barber">Записатися до цього барбера</button>
+            <button class="btn-ghost ml-3" data-action="close-modal" data-target="modal-barber">Закрити</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking modal -->
+  <div id="modal-booking" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-booking-title">
+    <div class="modal-window">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 id="modal-booking-title" class="text-2xl font-bold text-white">Записатися на послугу</h2>
+          <p class="text-gray-300 mt-1">Заповніть форму — ми надішлемо підтвердження.</p>
+        </div>
+        <button class="text-gray-300" data-action="close-modal" data-target="modal-booking" aria-label="Закрити модал"><i class="fa fa-times"></i></button>
+      </div>
+
+      <form id="booking-form" class="mt-6 space-y-4" novalidate>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-gray-300 text-sm">Послуга</label>
+            <select id="booking-service" class="black w-full mt-2" required>
+              <option value="">Оберіть послугу</option>
+              <option>Класична чоловіча стрижка</option>
+              <option>Fade / Taper</option>
+              <option>Барбер-комплекс</option>
+              <option>Стрижка з укладкою</option>
+              <option>Корекція бороди</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-gray-300 text-sm">Барбер (опційно)</label>
+            <select id="booking-barber" class="black w-full mt-2">
+              <option value="">Будь-який вільний</option>
+              <option>Олег «Razor» Коваленко</option>
+              <option>Дмитро «Doc» Іванов</option>
+              <option>Сергій «Clip» Гнатюк</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-gray-300 text-sm">Дата</label>
+            <input id="booking-date" type="date" class="black w-full mt-2" required />
+          </div>
+          <div>
+            <label class="text-gray-300 text-sm">Час</label>
+            <select id="booking-time" class="black w-full mt-2" required>
+              <option value="">Оберіть час</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-gray-300 text-sm">Ім'я</label>
+          <input id="booking-name" type="text" class="black w-full mt-2" placeholder="Ваше ім'я" required />
+        </div>
+
+        <div>
+          <label class="text-gray-300 text-sm">Телефон</label>
+          <input id="booking-phone" type="tel" class="black w-full mt-2" placeholder="+38 (0__) ___ __ __" required />
+        </div>
+
+        <div>
+          <label class="text-gray-300 text-sm">Email (необов’язково)</label>
+          <input id="booking-email" type="email" class="black w-full mt-2" placeholder="email@example.com" />
+        </div>
+
+        <div>
+          <label class="text-gray-300 text-sm">Коментар / побажання</label>
+          <textarea id="booking-note" class="black w-full mt-2" rows="3" placeholder="Додаткові побажання"></textarea>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <input id="booking-privacy" type="checkbox" required />
+          <label for="booking-privacy" class="text-gray-300 text-sm">Погоджуюсь на обробку персональних даних</label>
+        </div>
+
+        <div class="flex gap-3">
+          <button class="btn-accent" type="submit">Підтвердити запис</button>
+          <button class="btn-ghost" type="button" data-action="close-modal" data-target="modal-booking">Скасувати</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gallery modal -->
+  <div id="modal-gallery" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-gallery-title">
+    <div class="modal-window">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 id="modal-gallery-title" class="text-2xl font-bold text-white">Before / After</h2>
+        </div>
+        <button class="text-gray-300" data-action="close-modal" data-target="modal-gallery" aria-label="Закрити модал"><i class="fa fa-times"></i></button>
+      </div>
+
+      <div class="mt-4">
+        <div id="modal-gallery-content" class="grid md:grid-cols-2 gap-4">
+          <div class="w-full h-64 bg-gray-900 rounded flex items-center justify-center text-gray-500">Before (placeholder)</div>
+          <div class="w-full h-64 bg-gray-900 rounded flex items-center justify-center text-gray-500">After (placeholder)</div>
+        </div>
+
+        <div class="mt-4 text-gray-300" id="modal-gallery-case-desc">Опис кейсу: що було зроблено, скільки часу, які продукти використовувалися.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video modal -->
+  <div id="modal-video" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-video-title">
+    <div class="modal-window" style="max-width:900px;">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 id="modal-video-title" class="text-2xl font-bold text-white">Відео</h2>
+        </div>
+        <button class="text-gray-300" data-action="close-modal" data-target="modal-video" aria-label="Закрити модал"><i class="fa fa-times"></i></button>
+      </div>
+
+      <div class="mt-4">
+        <div id="modal-video-frame" class="w-full aspect-video bg-black rounded flex items-center justify-center text-gray-400">Video iframe</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offer modal -->
+  <div id="modal-offer" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-offer-title">
+    <div class="modal-window">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 id="modal-offer-title" class="text-2xl font-bold text-white">Пропозиція</h2>
+        </div>
+        <button class="text-gray-300" data-action="close-modal" data-target="modal-offer" aria-label="Закрити модал"><i class="fa fa-times"></i></button>
+      </div>
+
+      <div id="modal-offer-content" class="mt-4 text-gray-300">
+        <!-- populated dynamically -->
+      </div>
+
+      <div class="mt-4">
+        <button class="btn-accent" data-action="open-booking">Записатися</button>
+        <button class="btn-ghost" data-action="close-modal" data-target="modal-offer">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/imask/6.4.2/imask.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.9/dayjs.min.js"></script>
+
+  <script>
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile toggle
+    document.getElementById('mobile-toggle').addEventListener('click', () => {
+      const m = document.getElementById('mobile-menu');
+      m.classList.toggle('hidden');
+    });
+
+    // BACKGROUND SLIDER (simple crossfade)
+    (function(){
+      const slides = Array.from(document.querySelectorAll('#bg-slider .slide'));
+      let index = 0;
+      const total = slides.length;
+      const interval = 6000;
+
+      // Preload
+      slides.forEach(s => {
+        const url = (s.style.backgroundImage || '').replace(/url\(|\)|"|'/g,'');
+        if(url) new Image().src = url;
+      });
+
+      setInterval(() => {
+        slides[index].classList.remove('active');
+        index = (index + 1) % total;
+        slides[index].classList.add('active');
+      }, interval);
+    })();
+
+    // Basic AOS init
+    if(window.AOS) AOS.init();
+
+    // Input mask for phone
+    const phoneEl = document.getElementById('booking-phone');
+    if(phoneEl && window.IMask){
+      IMask(phoneEl, { mask: '+{38} (000) 000-00-00' });
+    }
+
+    // Utilities for modals
+    const openModal = (id) => {
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.style.display = 'flex';
+      // focus trap: focus first focusable element
+      setTimeout(() => {
+        const focusable = el.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if(focusable) focusable.focus();
+      },50);
+      // prevent body scroll
+      document.body.style.overflow = 'hidden';
+      // attach keydown handler for ESC & focus trap
+      el._keydownHandler = function(e){
+        if(e.key === 'Escape') closeModal(id);
+        if(e.key === 'Tab') handleTab(e, el);
+      };
+      document.addEventListener('keydown', el._keydownHandler);
+    };
+
+    const closeModal = (id) => {
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.style.display = 'none';
+      document.body.style.overflow = '';
+      if(el._keydownHandler) document.removeEventListener('keydown', el._keydownHandler);
+    };
+
+    // Simple focus trap
+    function handleTab(e, container){
+      const focusable = Array.from(container.querySelectorAll('a[href], button:not([disabled]), textarea, input, select')).filter(n => n.offsetParent !== null);
+      if(!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length -1];
+      if(e.shiftKey){
+        if(document.activeElement === first){ last.focus(); e.preventDefault(); }
+      } else {
+        if(document.activeElement === last){ first.focus(); e.preventDefault(); }
+      }
+    }
+
+    // Global click handlers for data-action attributes
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if(!btn) return;
+      const action = btn.getAttribute('data-action');
+
+      if(action === 'open-service'){
+        // find service card by data-id or parent
+        const id = btn.dataset.id || btn.closest('[data-service-id]')?.dataset.serviceId;
+        openServiceModal(id || btn.closest('article')?.dataset.serviceId);
+      }
+
+      if(action === 'open-booking'){
+        const service = btn.dataset.service || '';
+        const barber = btn.dataset.barber || '';
+        const source = btn.dataset.source || '';
+        openBookingModal({ service, barber, source });
+      }
+
+      if(action === 'open-barber'){
+        const id = btn.dataset.id;
+        openBarberModal(id);
+      }
+
+      if(action === 'open-gallery'){
+        const caseId = btn.dataset.case || '1';
+        openGalleryModal(caseId);
+      }
+
+      if(action === 'open-video'){
+        const src = btn.dataset.src || '';
+        openVideoModal(src);
+      }
+
+      if(action === 'open-offer'){
+        const id = btn.dataset.id || '1';
+        openOfferModal(id);
+      }
+
+      if(action === 'close-modal'){
+        const target = btn.dataset.target;
+        if(target) closeModal(target);
+      }
+
+      if(action === 'open-booking-from-barber'){
+        // prefill booking barber from barber modal title
+        const barberName = document.getElementById('modal-barber-title').textContent.trim();
+        openBookingModal({ barber: barberName });
+      }
+    });
+
+    // Close modal when click outside modal-window (on backdrop)
+    document.querySelectorAll('.modal-backdrop').forEach(back => {
+      back.addEventListener('click', (e) => {
+        if(e.target === back){
+          back.style.display = 'none';
+          document.body.style.overflow = '';
+          if(back._keydownHandler) document.removeEventListener('keydown', back._keydownHandler);
+        }
+      });
+    });
+
+    // SERVICE MODAL population
+    function openServiceModal(serviceId){
+      // find the article element by data-service-id
+      const el = document.querySelector(`[data-service-id="${serviceId}"]`);
+      if(!el){
+        // fallback: if serviceId not provided, maybe clicked by table button; try dataset on button
+        // default
+        document.getElementById('modal-service-title').textContent = 'Послуга';
+        document.getElementById('modal-service-sub').textContent = '';
+        document.getElementById('modal-service-desc').textContent = '';
+        openModal('modal-service');
+        return;
+      }
+      const title = el.dataset.serviceTitle || el.querySelector('h3')?.textContent || 'Послуга';
+      const duration = el.dataset.serviceDuration || '';
+      const price = el.dataset.servicePrice || '';
+      const desc = el.dataset.serviceDesc || el.querySelector('p')?.innerText || '';
+      document.getElementById('modal-service-title').textContent = title;
+      document.getElementById('modal-service-sub').textContent = `${duration} • ${price}`;
+      document.getElementById('modal-service-desc').textContent = desc + ' ' + 'Детальний опис: майстерність, інструменти, результати, рекомендації по догляду.';
+
+      // includes list (example)
+      const includes = document.getElementById('modal-service-includes');
+      includes.innerHTML = `
+        <li>Професійне миття</li>
+        <li>Консультація майстра</li>
+        <li>Стрижка та корекція контурів</li>
+        <li>Сушка та легка укладка</li>
+      `;
+
+      // faq: leave as static (as required)
+      document.getElementById('modal-service-faq').innerHTML = `
+        <p><strong>Чи потрібна попередня підготовка?</strong> Ні, але рекомендуємо прийти без сильної фіксації.</p>
+        <p class="mt-2"><strong>Чи можна замовити іншого майстра?</strong> Так — обирайте барбера у формі бронювання.</p>
+      `;
+
+      // set booking button to open booking modal with prefilled service
+      const bookBtn = document.getElementById('modal-service-book');
+      bookBtn.onclick = () => openBookingModal({ service: title });
+
+      openModal('modal-service');
+    }
+
+    // BARBER MODAL population
+    function openBarberModal(id){
+      const titleEl = document.getElementById('modal-barber-title');
+      const roleEl = document.getElementById('modal-barber-role');
+      const bioEl = document.getElementById('modal-barber-bio');
+      const servicesEl = document.getElementById('modal-barber-services');
+      const scheduleEl = document.getElementById('modal-barber-schedule');
+
+      if(id === 'b-1'){
+        titleEl.textContent = 'Олег «Razor» Коваленко';
+        roleEl.textContent = 'Старший барбер / Fade specialist';
+        bioEl.textContent = "Олег — 8 років досвіду. Чемпіон регіональних челенджів по fade. Спеціалізація: складні переходи, робота з густим волоссям. Біографія: навчання, семінари, підхід до клієнта, філософія роботи — детальний текст, поради з догляду, сертифікати.";
+        servicesEl.innerHTML = `<li>Класична стрижка — 450 грн</li><li>Fade / Taper — 550 грн</li><li>Барбер-комплекс — 900 грн</li>`;
+        scheduleEl.textContent = 'Пн–Пт 10:00–19:00 • Сб 10:00–16:00';
+      } else if(id === 'b-2'){
+        titleEl.textContent = 'Дмитро «Doc» Іванов';
+        roleEl.textContent = 'Майстер гоління / Бритвенник';
+        bioEl.textContent = "Дмитро спеціалізується на бритві небезпечною бритвою, підготовці шкіри та релаксації. Має авторські техніки та багатий досвід у роботі з різними типами шкіри.";
+        servicesEl.innerHTML = `<li>Бриття небезпечною бритвою — 500 грн</li><li>Корекція бороди — 300 грн</li>`;
+        scheduleEl.textContent = 'Пн–Пт 11:00–20:00 • Нд 10:00–14:00';
+      } else {
+        titleEl.textContent = 'Сергій «Clip» Гнатюк';
+        roleEl.textContent = 'Майстер дитячих стрижок';
+        bioEl.textContent = "Сергій — делікатний барбер, спеціалізується на дитячих стрижках та чутливому підході. Має сертифікати по роботі з дітьми та психологічний підхід.";
+        servicesEl.innerHTML = `<li>Дитяча стрижка — 350 грн</li><li>Легка корекція — 200 грн</li>`;
+        scheduleEl.textContent = 'Пн–Пт 09:00–17:00';
+      }
+      openModal('modal-barber');
+    }
+
+    // BOOKING modal
+    function openBookingModal(prefill = {}){
+      // prefill form fields if provided
+      if(prefill.service) document.getElementById('booking-service').value = prefill.service;
+      if(prefill.barber) document.getElementById('booking-barber').value = prefill.barber;
+      if(prefill.source) document.getElementById('booking-note').value = 'Заявка з: ' + prefill.source;
+
+      // populate time slots for selected date
+      populateTimeSlots();
+
+      // open modal and focus
+      openModal('modal-booking');
+    }
+
+    // Populate time slots (simple: 10:00 to 18:00 every 30 minutes)
+    function populateTimeSlots(){
+      const select = document.getElementById('booking-time');
+      select.innerHTML = '<option value="">Оберіть час</option>';
+      const start = 10, end = 18;
+      for(let h = start; h <= end; h++){
+        ['00','30'].forEach(m=>{
+          const val = (h<10?'0':'')+h + ':' + m;
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = val;
+          select.appendChild(opt);
+        });
+      }
+    }
+
+    // Booking form submit
+    document.getElementById('booking-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('booking-name').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const service = document.getElementById('booking-service').value;
+      const date = document.getElementById('booking-date').value;
+      const time = document.getElementById('booking-time').value;
+      const privacy = document.getElementById('booking-privacy').checked;
+
+      if(!name || !phone || !service || !date || !time || !privacy){
+        alert('Будь ласка, заповніть обов\'язкові поля: ім\'я, телефон, послуга, дата, час та погодження з політикою.');
+        return;
+      }
+
+      // simple confirmation modal
+      closeModal('modal-booking');
+      alert(`Дякуємо ${name}! Ваш запис на ${service} (${date} ${time}) прийнято. Ми зв'яжемося підтвердити.`);
+      // reset form
+      document.getElementById('booking-form').reset();
+    });
+
+    // GALLERY modal
+    function openGalleryModal(caseId){
+      // fill content depending on caseId
+      document.getElementById('modal-gallery-title').textContent = 'Before / After — кейс #' + caseId;
+      document.getElementById('modal-gallery-case-desc').textContent = 'Короткий кейс: що було зроблено, які техніки, скільки часу, використані продукти. (Заповніть детально при наповненні сайту).';
+      openModal('modal-gallery');
+    }
+
+    // VIDEO modal
+    function openVideoModal(src){
+      const frame = document.getElementById('modal-video-frame');
+      frame.innerHTML = '';
+      if(src){
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.width = '100%';
+        iframe.height = '480';
+        iframe.setAttribute('allowfullscreen','');
+        iframe.style.border = '0';
+        frame.appendChild(iframe);
+      } else {
+        frame.textContent = 'Відео недоступне.';
+      }
+      openModal('modal-video');
+    }
+
+    // Offer modal
+    function openOfferModal(id){
+      const title = document.getElementById('modal-offer-title');
+      const content = document.getElementById('modal-offer-content');
+      if(id === '1'){
+        title.textContent = 'VIP-пакет 5 сесій';
+        content.innerHTML = '<p class="text-gray-300">5 сесій зі знижкою 15%. Включає пріоритетне бронювання, персональний супровід, один подарунок при покупці.</p>';
+      } else if(id === '2'){
+        title.textContent = 'Подарунковий сертифікат';
+        content.innerHTML = '<p class="text-gray-300">PDF сертифікат із штрихкодом — зручний подарунок. Термін дії: 12 місяців.</p>';
+      } else {
+        title.textContent = 'Місячний абонемент';
+        content.innerHTML = '<p class="text-gray-300">Щомісячний абонемент з перевагами та знижками. Деталі у модалці.</p>';
+      }
+      openModal('modal-offer');
+    }
+
+    // attach header booking button
+    document.getElementById('header-booking').addEventListener('click', ()=> openBookingModal({}));
+
+    // On page load, populate default slots
+    window.addEventListener('load', () => {
+      populateTimeSlots();
+    });
+
+    // Ensure all buttons open events etc. Buttons in content already handled via dataset attributes.
+
+  </script>
+
+
+<style>
+/* Додатково: запасна плавна прокрутка (на випадок, якщо JS не спрацює) */
+html { scroll-behavior: smooth; }
+</style>
+
+<script>
+(function(){
+  // Визначаємо селектор header (підтягнеться з твоєї верстки)
+  const headerSelector = '.site-header';
+
+  // Функція — отримати висоту header + невеликий відступ
+  function getHeaderOffset() {
+    const header = document.querySelector(headerSelector);
+    if (!header) return 80; // запасне значення
+    // Якщо header має змінну висоту (padding), беремо реальний bounding rect
+    return Math.ceil(header.getBoundingClientRect().height) + 12; // +12px запасу
+  }
+
+  // Головний обробник для внутрішніх анкорових посилань
+  function handleAnchorClick(e) {
+    const link = e.currentTarget;
+    const href = link.getAttribute('href');
+
+    // лише локальні анкори
+    if (!href || !href.startsWith('#') || href === '#') return;
+
+    const target = document.querySelector(href);
+    if (!target) return;
+
+    e.preventDefault();
+
+    // розрахунок цілі з урахуванням header offset
+    const headerOffset = getHeaderOffset();
+    const targetY = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+
+    // плавна прокрутка
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+
+    // Закрити мобільне меню, якщо відкрите (в твоїй верстці id="mobile-menu")
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // Після скролу встановити фокус на ціль (для доступності)
+    // Використовуємо таймаут — час має покрити анімацію скролу
+    setTimeout(() => {
+      try {
+        // Надаємо тимчасовий tabindex, щоб елемент мав фокус
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        // видаляємо tabindex, якщо потрібно
+        // (залишати не будемо щоб не порушувати семантику)
+        target.removeAttribute('tabindex');
+      } catch (err) { /* ignore */ }
+    }, 550);
+
+    // Оновимо hash в адресному рядку без ривка
+    try {
+      history.pushState(null, '', href);
+    } catch (err) {
+      // якщо pushState не доступний — можна fallback на location.hash (але воно може скакнути)
+      // location.hash = href;
+    }
+  }
+
+  // Прив'язуємо обробник до всіх локальних анкорових посилань
+  function initSmoothAnchors() {
+    const anchors = document.querySelectorAll('a[href^="#"]');
+    anchors.forEach(a => {
+      // Ігноруємо посилання, які просто "#"
+      if (a.getAttribute('href') === '#') return;
+      a.addEventListener('click', handleAnchorClick);
+    });
+  }
+
+  // Якщо header може змінювати висоту під час скролу (при прикріпленні/відкриванні),
+  // можна оновити offset при ресайзі
+  window.addEventListener('resize', () => { /* просто тримаємо функцію доступною */ });
+
+  // Ініціалізація після DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSmoothAnchors);
+  } else {
+    initSmoothAnchors();
+  }
+})();
+</script>
+
+<style>
+  /* Стилі для плавного ховання/показу хедера */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    transition: transform 0.36s cubic-bezier(.22,.9,.35,1), opacity 0.36s ease;
+    will-change: transform, opacity;
+    background: rgba(11,13,18,0.6); /* змінити під дизайн */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  /* видимий стан (за замовчуванням) */
+  .site-header--visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* прихований стан */
+  .site-header--hidden {
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* (опціонально) щоб контент не "стрибай" під фіксований хедер,
+     додай padding-top на <body> рівний висоті хедера у своїй верстці */
+</style>
+
+<script>
+(function () {
+  const HEADER_SELECTOR = '.site-header'; // <- замінити якщо потрібен інший селектор
+  const TOP_REVEAL_OFFSET = 60; // px: якщо близько до верху — завжди показувати
+  const DELTA_THRESHOLD = 8;    // мінімальна зміна скролу щоб реагувати
+
+  const header = document.querySelector(HEADER_SELECTOR);
+  if (!header) return; // якщо немає хедера — нічого не робимо
+
+  // Початкові класи
+  header.classList.add('site-header--visible');
+
+  let lastScroll = window.pageYOffset || document.documentElement.scrollTop;
+  let ticking = false;
+
+  function onScrollFrame() {
+    const current = window.pageYOffset || document.documentElement.scrollTop;
+    const delta = current - lastScroll;
+
+    // Ігноруємо дуже маленькі рухи
+    if (Math.abs(delta) > DELTA_THRESHOLD) {
+      if (current <= TOP_REVEAL_OFFSET) {
+        // Якщо дуже близько до верху — показуємо хедер
+        header.classList.remove('site-header--hidden');
+        header.classList.add('site-header--visible');
+      } else if (delta > 0) {
+        // Скролимо вниз -> ховаємо
+        header.classList.remove('site-header--visible');
+        header.classList.add('site-header--hidden');
+      } else {
+        // Скролимо вгору -> показуємо
+        header.classList.remove('site-header--hidden');
+        header.classList.add('site-header--visible');
+      }
+      lastScroll = current;
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(onScrollFrame);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // підстраховка: при ресайзі оновлюємо lastScroll
+  window.addEventListener('resize', function () {
+    lastScroll = window.pageYOffset || document.documentElement.scrollTop;
+  });
+
+  // (опціонально) якщо хочеш хедер видимим після навігації по anchor-links:
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) {
+      header.classList.remove('site-header--hidden');
+      header.classList.add('site-header--visible');
+    }
+  });
+})();
+</script>
+
+
+</body>
+</html>

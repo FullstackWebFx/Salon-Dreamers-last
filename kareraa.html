@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Кар'єра — Dreamers Salon</title>
+  <meta name="description" content="Кар'єра в Dreamers Salon — вакансії барбершоп, навчання, бенефіти, подати заявку. Приєднуйтесь до команди професіоналів." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@400;600;700&family=Inter:wght@300;400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --accent:#c99a6b;
+      --accent-strong:#b77d42;
+      --bg-dark:#0b0c0d;
+      --panel: rgba(255,255,255,0.02);
+      --muted:#aeb6bd;
+      --card-border: rgba(255,255,255,0.035);
+      --header-height:84px;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg-dark);
+      color:#eef3f5;
+      font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    /* Типографіка */
+    .display{ font-family:"Playfair Display",serif; }
+    .accent{ font-family:"Cormorant Garamond",serif; }
+    .ui{ font-family:"Montserrat","Poppins",sans-serif; }
+
+    /* background slideshow */
+    .bg-swiper{ position:fixed; inset:0; z-index:-20; overflow:hidden; }
+    .bg-swiper .swiper-slide{ width:100%; height:100vh; background-size:cover; background-position:center; filter:brightness(.58) contrast(.95) saturate(.95); transition: transform 12s ease; }
+    .bg-mask{ position:fixed; inset:0; z-index:-10; background:linear-gradient(180deg, rgba(6,6,6,0.28), rgba(6,6,6,0.86)); pointer-events:none; }
+
+    .page{ position:relative; z-index:10; max-width:1250px; margin:0 auto; padding:140px 20px 80px; }
+
+    /* — ВЕЛИКА ЗМІНА: header тепер full-width, більш презентабельний */
+    header.site-header{
+      position:fixed;
+      left:0;
+      top:0;
+      z-index:80;
+      width:100%;
+      height:var(--header-height);
+      background:linear-gradient(90deg, rgba(10,11,12,0.88), rgba(18,18,18,0.75));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      padding:12px calc(50% - 600px); /* центрування внутрішнього контенту при широких екранів */
+      box-sizing:border-box;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      transition: transform .36s cubic-bezier(.2,.9,.2,1), opacity .28s, height .28s;
+    }
+    /* адаптація для вузьких екранів */
+    @media(max-width:1250px){
+      header.site-header{ padding:12px 20px; }
+    }
+    header.site-header.hidden { transform: translateY(-120%); opacity:0; pointer-events:none; }
+    header.site-header.pressed { transform: translateY(2px); }
+
+    /* Бренд — більше, жирніше, елегантніше */
+    .brand{
+      font-family:"Playfair Display",serif;
+      color:var(--accent);
+      font-weight:900;
+      font-size:1.25rem; /* ~20px */
+      letter-spacing:0.2px;
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .brand .sub { font-family:"Inter",sans-serif; color:var(--muted); font-size:12px; font-weight:600; letter-spacing:0.6px; margin-top:2px; }
+
+    nav.primary{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .nav-btn{ background:transparent; border:0; color:#fff; font-weight:600; padding:8px 10px; border-radius:8px; cursor:pointer; font-family:"Montserrat",sans-serif; font-size:14px; }
+    .nav-btn:hover{ background:rgba(255,255,255,0.02); }
+    .nav-cta{ background:linear-gradient(90deg,var(--accent),var(--accent-strong)); color:#081018; padding:10px 16px; border-radius:12px; font-weight:800; font-size:14px; box-shadow:0 6px 18px rgba(183,125,66,0.12); }
+
+    /* HERO */
+    .hero{ display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:start; margin-top:8px; }
+    @media(max-width:980px){ .hero{ grid-template-columns:1fr; } }
+
+    .hero-panel{ background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:36px; border-radius:18px; border:1px solid var(--card-border); box-shadow:0 30px 100px rgba(0,0,0,0.6); }
+    /* цитата: велика, але помірна і дуже елегантна */
+    .hero-quote{
+      font-size: clamp(34px, 4.2vw, 46px); /* видно добре, але не занадто гігантська */
+      line-height:1.02;
+      margin:0;
+      font-weight:900;
+      letter-spacing:-0.6px;
+      font-family:"Playfair Display",serif;
+      color:#fff;
+      text-shadow:0 6px 22px rgba(0,0,0,0.45);
+    }
+    .hero-sub{ color:var(--muted); margin-top:12px; font-size:16px; max-width:72ch; font-family:"Inter",sans-serif; }
+
+    .vac-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px; }
+    @media(max-width:1100px){ .vac-grid{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:700px){ .vac-grid{ grid-template-columns:1fr; } }
+
+    .vac-card{ padding:12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01)); border:1px solid var(--card-border); display:flex; flex-direction:column; justify-content:space-between; transition: transform .22s, box-shadow .22s; min-height:320px; }
+    .vac-card:hover{ transform:translateY(-10px); box-shadow:0 28px 80px rgba(0,0,0,0.6); }
+    .vac-salary{ color:var(--accent); font-weight:800; }
+
+    .vac-img{ width:100%; height:140px; border-radius:10px; overflow:hidden; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); display:block; margin-bottom:10px; border:1px solid rgba(0,0,0,0.2); }
+    .vac-img img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .benefits-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:14px; }
+    @media(max-width:1200px){ .benefits-grid{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:700px){ .benefits-grid{ grid-template-columns:1fr; } }
+    .benefit-card{ background:var(--panel); padding:16px; border-radius:12px; border:1px solid var(--card-border); min-height:150px; display:flex; flex-direction:column; gap:8px; }
+
+    .traj-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:12px; }
+    @media(max-width:1000px){ .traj-grid{ grid-template-columns:1fr; } }
+    .traj-card{ background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01)); padding:16px; border-radius:12px; border:1px solid var(--card-border); }
+
+    .faq-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:12px; }
+    @media(max-width:900px){ .faq-grid{ grid-template-columns:1fr; } }
+    .faq-item{ background:var(--panel); padding:12px; border-radius:10px; border:1px solid var(--card-border); }
+    .accordion-answer{ overflow:hidden; transition:max-height .34s, opacity .22s; max-height:0; opacity:0; color:var(--muted); }
+    .accordion-open{ max-height:800px; opacity:1; }
+
+    .modal-backdrop{ position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:20px; background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.85)); }
+    .modal-panel{ width:min(1100px,98%); max-height:calc(100vh - 80px); overflow:auto; background:linear-gradient(180deg,#0b0d0f,#0f1113); border-radius:12px; padding:22px; border:1px solid var(--card-border); box-shadow:0 30px 140px rgba(0,0,0,0.75); }
+    .modal-facts{ min-width:260px; max-width:320px; padding:16px; background: rgba(255,255,255,0.02); border-radius:10px; border:1px solid var(--card-border); }
+
+    .test-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:12px; }
+    @media(max-width:900px){ .test-grid{ grid-template-columns:1fr; } }
+
+    #toast{ position:fixed; right:18px; bottom:18px; z-index:140; display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+
+    :focus{ outline:3px solid rgba(201,154,107,0.14); outline-offset:4px; }
+
+    @media(max-width:700px){
+      .page{ padding:110px 14px 80px; }
+      .brand{ font-size:18px; }
+      .hero-panel{ padding:20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- background slideshow -->
+  <div class="bg-swiper" aria-hidden="true">
+    <div class="swiper bgSlides">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide" style="background-image:url('img/kar1.png')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar2.jpg')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar3.jpg')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar4.webp')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar5.jpg')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar6.jpg')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar7.webp')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar8.avif')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar9.jpg')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar10.jpg')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar11.webp')"></div>
+        <div class="swiper-slide" style="background-image:url('img/kar12.jpg')"></div>
+      </div>
+    </div>
+  </div>
+  <div class="bg-mask" aria-hidden="true"></div>
+
+
+<!-- ПЛАВАЮЧИЙ ХЕДЕР (вставте цей блок у <body>, шрифти/normalize/tailwind вже підключені в <head>) -->
+<header id="siteHeader" class="site-header-floating" role="banner" aria-label="Головна навігація">
+  <div class="sh-container" role="group" aria-label="Навігація сайту">
+    <div class="brand" aria-hidden="false">
+      <div class="brand-name">Dreamers Salon</div>
+      <div class="brand-sub">Кар'єра • Професіоналізм • Зростання</div>
+    </div>
+
+    <nav class="primary" role="navigation" aria-label="Основна навігація">
+      <button class="nav-btn" data-target="#hero">Dreamers Salon</button>
+      <button class="nav-btn" data-target="#vacancies">Вакансії</button>
+      <button class="nav-btn" data-target="#benefits">Бенефіти</button>
+      <button class="nav-btn" data-target="#trajectory">Траєкторії</button>
+      <button class="nav-btn" data-target="#contacts">Контакти</button>
+      <button class="nav-btn" data-target="#vacancies">Поточні вакансії</button>
+      <button class="nav-cta" id="openApplyTop" aria-haspopup="dialog" aria-label="Подати резюме">Подати резюме</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  :root{
+    /* налаштуйте відтінки при потребі */
+    --gold-a: #c78b52; /* світліша нота */
+    --gold-b: #8b4f2a; /* глибша нота */
+    --glass-border: rgba(255,255,255,0.04);
+    --header-bg-1: rgba(12,12,12,0.78);
+    --header-bg-2: rgba(8,8,8,0.6);
+  }
+
+  /* Плаваючий хедер */
+  .site-header-floating{
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    width: calc(100% - 44px);
+    max-width: 1180px;
+    z-index: 9999;
+    border-radius: 14px;
+    background: linear-gradient(180deg, var(--header-bg-1), var(--header-bg-2));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 14px 34px rgba(6,6,6,0.6), inset 0 1px 0 rgba(255,255,255,0.03);
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    padding: 8px;
+    transition: transform .34s cubic-bezier(.2,.9,.2,1), opacity .34s cubic-bezier(.2,.9,.2,1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Прихований стан (плавне зникнення вгору) */
+  .site-header-floating.site-header-hidden{
+    transform: translateX(-50%) translateY(-18px) scale(.995);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sh-container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    padding: 6px 14px;
+  }
+
+  /* Бренд */
+  .brand{ display:flex; flex-direction:column; gap:4px; user-select:none; cursor:default; }
+  .brand-name{
+    font-family: "Playfair Display", serif;
+    font-weight:700;
+    font-size:20px;
+    line-height:1;
+    /* градієнтний текст — такий же тон як кнопка */
+    background: linear-gradient(180deg, var(--gold-a), var(--gold-b));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 0.2px;
+  }
+  .brand-sub{
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    font-size:12px;
+    color: rgba(255,255,255,0.56);
+    letter-spacing:0.6px;
+  }
+
+  /* Навігація */
+  nav.primary{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .nav-btn{
+    font-family: "Inter", sans-serif;
+    font-size:13px;
+    color: rgba(255,255,255,0.82);
+    padding:8px 12px;
+    border-radius:8px;
+    border: none;
+    background: transparent;
+    cursor:pointer;
+    transition: color .14s ease, transform .14s ease;
+  }
+  .nav-btn:hover, .nav-btn:focus{
+    color: #fff;
+    transform: translateY(-2px);
+    outline: none;
+  }
+
+  /* CTA — пілл-кнопка */
+  .nav-cta{
+    font-family: "Inter", sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(0,0,0,0.16);
+    background: linear-gradient(180deg, var(--gold-a), var(--gold-b));
+    color: #120c07;
+    box-shadow: 0 8px 20px rgba(139,79,42,0.14), inset 0 1px 0 rgba(255,255,255,0.12);
+    cursor:pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .nav-cta:hover{ transform: translateY(-3px); box-shadow: 0 12px 32px rgba(139,79,42,0.22), inset 0 1px 0 rgba(255,255,255,0.14); }
+  .nav-cta:active{ transform: translateY(0); box-shadow: 0 6px 14px rgba(0,0,0,0.28); }
+  .nav-cta:focus{ outline: 3px solid rgba(199,139,82,0.18); outline-offset: 3px; }
+
+  /* Мобільна адаптація */
+  @media (max-width:880px){
+    .site-header-floating{ width: calc(100% - 20px); top: 12px; border-radius:10px; }
+    .brand-sub{ display:none; }
+    .nav-btn{ display:none; } /* замініть на бургер-меню при потребі */
+    .nav-cta{ padding:9px 14px; font-size:13px; }
+  }
+
+  /* reduced motion respectful */
+  @media (prefers-reduced-motion: reduce){
+    .site-header-floating, .site-header-floating.site-header-hidden, .nav-btn, .nav-cta { transition: none !important; }
+  }
+</style>
+
+<script>
+  // Show-on-scroll-up / hide-on-scroll-down with smooth transitions
+  (function(){
+    const header = document.getElementById('siteHeader');
+    if(!header) return;
+
+    let lastY = window.scrollY || 0;
+    let ticking = false;
+    const delta = 6;      // мінімальна відмінність щоб тригернути
+    const topOffset = 80; // якщо близько до верху — завжди показувати
+
+    function update(){
+      const currentY = window.scrollY || 0;
+
+      if(currentY < topOffset){
+        header.classList.remove('site-header-hidden');
+        lastY = currentY;
+        ticking = false;
+        return;
+      }
+
+      if(currentY > lastY + delta){
+        // скролимо вниз -> ховаємось
+        header.classList.add('site-header-hidden');
+      } else if(currentY < lastY - delta){
+        // скролимо вгору -> показуємо
+        header.classList.remove('site-header-hidden');
+      }
+      lastY = currentY;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function(){
+      if(!ticking){
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, {passive:true});
+
+    // Повернути при наведені миші в верхню зону (зручно для десктопу)
+    header.addEventListener('mouseenter', ()=> header.classList.remove('site-header-hidden'));
+
+    // Плавний скрол для кнопок з data-target
+    document.querySelectorAll('#siteHeader .nav-btn').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        const sel = e.currentTarget.getAttribute('data-target');
+        if(!sel) return;
+        const el = document.querySelector(sel);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Hook для кнопки "Подати резюме" — замініть на модал/редірект
+    const apply = document.getElementById('openApplyTop');
+    if(apply){
+      apply.addEventListener('click', ()=>{
+        // ваша логіка: відкриття модалки або redirect
+        // пример: window.location.href = '/apply';
+        console.log('Подати резюме clicked');
+      });
+    }
+  })();
+</script>
+
+
+  <div class="page" id="page">
+    <main>
+      <!-- HERO -->
+      <section id="hero" class="hero" aria-labelledby="heroTitle">
+        <div class="hero-panel" data-aos="fade-up">
+          <div style="display:flex; gap:14px; align-items:flex-start;">
+            <!-- removed emblem / icon intentionally as requested -->
+            <div style="min-width:76px;"></div>
+
+            <div style="flex:1;">
+              <div style="font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:1px;">Кар'єра • Майстерність • Бренд</div>
+              <h1 id="heroTitle" class="hero-quote" style="margin-top:8px;">
+                «Майстерність — це система. Ми навчаємо, підкріплюємо практикою і даємо інструменти — щоб ви стали лідером у своїй ніші»
+              </h1>
+
+              <p class="hero-sub" style="margin-top:18px;">
+                Dreamers Salon — це середовище для амбіційних професіоналів: від структурованих навчальних планів до просунутої маркетингової підтримки.
+                Ми будуємо кар'єру як повноцінний продукт: вимірюємо прогрес, винагороджуємо результати й інвестуємо в людей.
+              </p>
+
+              <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+                <button class="nav-cta" data-target="#vacancies">Поточні вакансії</button>
+                <button class="nav-btn" id="heroApply">Подати резюме</button>
+                <button class="nav-btn" data-target="#benefits">Детальніше про бенефіти</button>
+              </div>
+
+              <div style="margin-top:18px; color:var(--muted); font-size:14px; display:flex; gap:12px; flex-wrap:wrap;">
+                <div><strong>Фокус:</strong> навчання, практика, персональний бренд</div>
+                <div><strong>Термін відповіді:</strong> 3 робочі дні</div>
+                <div><strong>Формат:</strong> full-time, part-time, freelance partners</div>
+              </div>
+
+              <div style="margin-top:18px; color:var(--muted);">
+                <p>
+                  Наша програма охоплює технічну підготовку (fade, scissor-over-comb, clipper artistry), клієнтський сервіс, продажі та контент-навички.
+                  Кожен співробітник отримує індивідуальний план розвитку, mentor check-ins та KPI, які відкрито відстежуються.
+                </p>
+                <p style="margin-top:8px;">
+                  Якщо ви шукаєте середовище, де інвестиції у ваш розвиток — це не виняток, а стандарт, заповніть коротку анкету та прикріпіть портфоліо — ми підкажемо наступні кроки.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPLACED: "Швидкі факти" → професійний, масштабний "Експрес-огляд" -->
+        <aside class="hero-panel" data-aos="fade-left" aria-labelledby="overviewTitle">
+          <h3 id="overviewTitle" class="accent" style="margin:0; font-size:20px;">Експрес-огляд для кандидатів</h3>
+
+          <p style="color:var(--muted); margin-top:10px; font-size:13px;">
+            Консолідована інформація про позицію, умови та можливості росту — зручна для прийняття рішення.
+          </p>
+
+          <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+
+            <div style="background:rgba(255,255,255,0.01); padding:12px; border-radius:10px; border:1px solid var(--card-border);">
+              <div style="font-weight:800; font-size:14px;">Локації</div>
+              <div style="color:var(--muted); margin-top:6px; font-size:13px;">Центральні студії в Києві, професійні робочі місця, фотозони та навчальні аудиторії.</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.01); padding:12px; border-radius:10px; border:1px solid var(--card-border);">
+              <div style="font-weight:800; font-size:14px;">Команда & Масштаб</div>
+              <div style="color:var(--muted); margin-top:6px; font-size:13px;">Понад 40 спеціалістів, мультидисциплінарні команди, внутрішні трейнери.</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.01); padding:12px; border-radius:10px; border:1px solid var(--card-border);">
+              <div style="font-weight:800; font-size:14px;">Компенсація</div>
+              <div style="color:var(--muted); margin-top:6px; font-size:13px;">Модель: ставка + бонуси + KPI; орієнтир для майстрів: 12 000 — 70 000+ грн (залежить від рівня).</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.01); padding:12px; border-radius:10px; border:1px solid var(--card-border);">
+              <div style="font-weight:800; font-size:14px;">Навчання & Розвиток</div>
+              <div style="color:var(--muted); margin-top:6px; font-size:13px;">Щоквартальні практичні блоки, менторські програми, Career Boost з SMM та контентом.</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.01); padding:12px; border-radius:10px; border:1px solid var(--card-border); grid-column:1 / -1;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <div style="font-weight:800; font-size:15px;">Маркетинг & Підтримка</div>
+                  <div style="color:var(--muted); margin-top:6px; font-size:13px;">Професійна фотозона, контент-підтримка, просування майстрів у каналах салону.</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:900; font-size:18px; color:var(--accent);">Фокус на результат</div>
+                  <div style="color:var(--muted); font-size:12px;">(NPS ≈ 4.8, retention-focused)</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.01); padding:12px; border-radius:10px; border:1px solid var(--card-border);">
+              <div style="font-weight:800; font-size:14px;">Професіональні гарантії</div>
+              <div style="color:var(--muted); margin-top:6px; font-size:13px;">Стерилізація за протоколом, преміальне обладнання, доступ до конференцій.</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.01); padding:12px; border-radius:10px; border:1px solid var(--card-border);">
+              <div style="font-weight:800; font-size:14px;">Кар'єрні метрики</div>
+              <div style="color:var(--muted); margin-top:6px; font-size:13px;">Чіткі KPI: клієнтський retention, середній чек, кількість repeat-клієнтів; прозора траєкторія росту.</div>
+            </div>
+
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px; align-items:center;">
+            <button class="nav-cta" data-target="#vacancies">Переглянути вакансії</button>
+            <button class="nav-btn" id="overviewMore">Детальніше про програми</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Vacancies with placeholders and detailed modals (buttons open long content) -->
+      <section id="vacancies" class="mt-10" data-aos="fade-up">
+        <h2 class="display" style="font-size:32px;">Поточні вакансії</h2>
+        <p style="color:var(--muted); margin-top:8px;">
+          Ми відкриті до талановитих майстрів і менеджерів з життєздатними амбіціями. Тут — чіткі вимоги, прозора зарплатна модель та траєкторія росту.
+        </p>
+
+        <div class="vac-grid" style="margin-top:18px;">
+          <!-- Senior -->
+          <article class="vac-card">
+            <div>
+              <div class="vac-img"><img src="img/va1.png" alt="Фото вакансії: Senior Barber (замініть на своє)" /></div>
+              <div style="color:var(--muted); font-size:13px;">Senior</div>
+              <h3 style="margin:8px 0; font-family:'Poppins',sans-serif;">Senior Barber</h3>
+              <div style="color:var(--muted); font-size:13px;">Київ · Повний день</div>
+              <div class="vac-salary" style="margin-top:10px;">30 000–60 000 грн</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="nav-btn" data-open-detail data-key="senior">Детальніше</button>
+              <button class="nav-cta" data-open-apply data-vac="Senior Barber">Подати заявку</button>
+            </div>
+          </article>
+
+          <!-- Junior -->
+          <article class="vac-card">
+            <div>
+              <div class="vac-img"><img src="img/va2.png" alt="Фото вакансії: Junior Barber (замініть)" /></div>
+              <div style="color:var(--muted); font-size:13px;">Junior</div>
+              <h3 style="margin:8px 0; font-family:'Poppins',sans-serif;">Junior Barber / Apprentice</h3>
+              <div style="color:var(--muted); font-size:13px;">Київ · Часткова/Повна</div>
+              <div class="vac-salary" style="margin-top:10px;">12 000–22 000 грн</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="nav-btn" data-open-detail data-key="junior">Детальніше</button>
+              <button class="nav-cta" data-open-apply data-vac="Junior Barber">Подати заявку</button>
+            </div>
+          </article>
+
+          <!-- Manager -->
+          <article class="vac-card">
+            <div>
+              <div class="vac-img"><img src="img/va3.png" alt="Фото вакансії: Salon Manager (замініть)" /></div>
+              <div style="color:var(--muted); font-size:13px;">Manager</div>
+              <h3 style="margin:8px 0; font-family:'Poppins',sans-serif;">Salon Manager</h3>
+              <div style="color:var(--muted); font-size:13px;">Київ · Повний день</div>
+              <div class="vac-salary" style="margin-top:10px;">35 000–70 000 грн</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="nav-btn" data-open-detail data-key="manager">Детальніше</button>
+              <button class="nav-cta" data-open-apply data-vac="Salon Manager">Подати заявку</button>
+            </div>
+          </article>
+
+          <!-- Reception -->
+          <article class="vac-card">
+            <div>
+              <div class="vac-img"><img src="img/va4.png" alt="Фото вакансії: Receptionist (замініть)" /></div>
+              <div style="color:var(--muted); font-size:13px;">Entry</div>
+              <h3 style="margin:8px 0; font-family:'Poppins',sans-serif;">Receptionist / Guest Relations</h3>
+              <div style="color:var(--muted); font-size:13px;">Київ · Змінний графік</div>
+              <div class="vac-salary" style="margin-top:10px;">10 000–18 000 грн</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="nav-btn" data-open-detail data-key="reception">Детальніше</button>
+              <button class="nav-cta" data-open-apply data-vac="Receptionist">Подати заявку</button>
+            </div>
+          </article>
+
+          <!-- Trainee -->
+          <article class="vac-card">
+            <div>
+              <div class="vac-img"><img src="img/va5.png" alt="Фото вакансії: Trainee (замініть)" /></div>
+              <div style="color:var(--muted); font-size:13px;">Trainee</div>
+              <h3 style="margin:8px 0; font-family:'Poppins',sans-serif;">Trainee / Barber Intern</h3>
+              <div style="color:var(--muted); font-size:13px;">Київ · Стажування 3–6 міс.</div>
+              <div class="vac-salary" style="margin-top:10px;">Стипендія</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="nav-btn" data-open-detail data-key="trainee">Детальніше</button>
+              <button class="nav-cta" data-open-apply data-vac="Trainee">Подати заявку</button>
+            </div>
+          </article>
+
+          <!-- Grooming Specialist (new) -->
+          <article class="vac-card">
+            <div>
+              <div class="vac-img"><img src="img/va6.png" alt="Фото вакансії: Grooming Specialist (замініть)" /></div>
+              <div style="color:var(--muted); font-size:13px;">Specialist</div>
+              <h3 style="margin:8px 0; font-family:'Poppins',sans-serif;">Grooming Specialist — VIP Sessions</h3>
+              <div style="color:var(--muted); font-size:13px;">Київ · Часткова/Повна, VIP-сервіс</div>
+              <div class="vac-salary" style="margin-top:10px;">45 000–85 000 грн (комісії + VIP fee)</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="nav-btn" data-open-detail data-key="grooming">Детальніше</button>
+              <button class="nav-cta" data-open-apply data-vac="Grooming Specialist">Подати заявку</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Benefits, trajectories, FAQ, testimonials, contacts (kept rich) -->
+      <section id="benefits" class="mt-12" data-aos="fade-up">
+        <h2 class="display" style="font-size:30px;">Бенефіти і навчання</h2>
+        <p style="color:var(--muted); margin-top:8px;">
+          Dreamers інвестує в майстрів: регулярні практичні сесії, робота над персональним брендом, програми стажувань та кар'єрні бонуси.
+        </p>
+        <div class="benefits-grid">
+          <div class="benefit-card"><div style="font-weight:800;">Щоквартальні тренінги</div><div style="color:var(--muted);">Практичні блоки, відпрацювання технік з експертами.</div></div>
+          <div class="benefit-card"><div style="font-weight:800;">Career Boost</div><div style="color:var(--muted);">Блоки з SMM, фотопози, тайм-менеджменту та продажів.</div></div>
+          <div class="benefit-card"><div style="font-weight:800;">Стипендії</div><div style="color:var(--muted);">Фінансування просунутих курсів при виконанні KPI.</div></div>
+          <div class="benefit-card"><div style="font-weight:800;">Referral</div><div style="color:var(--muted);">Винагорода за успішні рекомендації кандидатів.</div></div>
+          <div class="benefit-card"><div style="font-weight:800;">Професійні інструменти</div><div style="color:var(--muted);">Преміальні інструменти, стерилізаційні системи і знижки.</div></div>
+          <div class="benefit-card"><div style="font-weight:800;">Професійні конференції</div><div style="color:var(--muted);">Покриваємо участь у конференціях і show.</div></div>
+          <div class="benefit-card"><div style="font-weight:800;">Менторська програма</div><div style="color:var(--muted);">Кожен новачок отримує ментора: індивідуальні плани і рев’ю.</div></div>
+          <div class="benefit-card"><div style="font-weight:800;">Health & Partners</div><div style="color:var(--muted);">Партнерські програми для співробітників.</div></div>
+        </div>
+      </section>
+
+      <section id="trajectory" class="mt-12" data-aos="fade-up">
+        <h2 class="display" style="font-size:30px;">Кар'єрні траєкторії</h2>
+        <p style="color:var(--muted); margin-top:8px;">Прозора карта розвитку: від Trainee до Lead із вимірюваними KPI і чіткими навчальними цілями.</p>
+        <div class="traj-grid">
+          <div class="traj-card"><div style="display:flex;justify-content:space-between;"><div style="font-weight:800;">Trainee</div><div style="color:var(--muted);">3–6 міс.</div></div><p style="color:var(--muted);">Навички: базові стрижки, гігієна.</p><div style="font-weight:700;">KPI</div><ul style="color:var(--muted);"><li>70% позитивних відгуків</li></ul></div>
+          <div class="traj-card"><div style="display:flex;justify-content:space-between;"><div style="font-weight:800;">Junior Barber</div><div style="color:var(--muted);">6–12 міс.</div></div><p style="color:var(--muted);">Навички: clipper work, basic fades.</p><div style="font-weight:700;">KPI</div><ul style="color:var(--muted);"><li>80% retention</li></ul></div>
+          <div class="traj-card"><div style="display:flex;justify-content:space-between;"><div style="font-weight:800;">Mid Barber</div><div style="color:var(--muted);">12–24 міс.</div></div><p style="color:var(--muted);">Навички: advanced techniques, client relations.</p><div style="font-weight:700;">KPI</div><ul style="color:var(--muted);"><li>продаж + repeat clients</li></ul></div>
+          <div class="traj-card"><div style="display:flex;justify-content:space-between;"><div style="font-weight:800;">Senior Barber</div><div style="color:var(--muted);">12–36 міс.</div></div><p style="color:var(--muted);">Навички: mentorship, advanced grooming.</p><div style="font-weight:700;">KPI</div><ul style="color:var(--muted);"><li>team performance</li></ul></div>
+          <div class="traj-card"><div style="display:flex;justify-content:space-between;"><div style="font-weight:800;">Lead / Trainer</div><div style="color:var(--muted);">Індивідуально</div></div><p style="color:var(--muted);">Навички: управління, навчання, бізнес.</p></div>
+          <div class="traj-card"><div style="font-weight:800;">Кар'єрний супровід</div><p style="color:var(--muted);">Індивідуальні плани розвитку, регулярні оцінювання, контент-менторство.</p></div>
+        </div>
+      </section>
+
+      <section id="faq" class="mt-12" data-aos="fade-up">
+        <h2 class="display" style="font-size:30px;">FAQ — відповіді на часті питання</h2>
+        <div class="faq-grid">
+          <div class="faq-item"><button class="nav-btn" data-toggle-accordion data-target="#f1">Чи потрібна медична книжка?</button><div id="f1" class="accordion-answer"><p>Для деяких позицій бажана, ми допомагаємо з оформленням.</p></div></div>
+          <div class="faq-item"><button class="nav-btn" data-toggle-accordion data-target="#f2">Як проходить відбір?</button><div id="f2" class="accordion-answer"><p>Онлайн-резюме → телефонна співбесіда → технічне тестування/пробна зміна → рішення.</p></div></div>
+          <div class="faq-item"><button class="nav-btn" data-toggle-accordion data-target="#f3">Чи оплачуються зовнішні курси?</button><div id="f3" class="accordion-answer"><p>Так — можливі стипендії та часткова/повна оплата курсів за умови KPI.</p></div></div>
+          <div class="faq-item"><button class="nav-btn" data-toggle-accordion data-target="#f4">Чи можна поєднувати навчання з роботою?</button><div id="f4" class="accordion-answer"><p>Так. Ми пропонуємо гнучкий графік та часткову зайнятість.</p></div></div>
+          <div class="faq-item"><button class="nav-btn" data-toggle-accordion data-target="#f5">Чи потрібна база клієнтів?</button><div id="f5" class="accordion-answer"><p>Ні — база не обов'язкова, але це перевага.</p></div></div>
+          <div class="faq-item"><button class="nav-btn" data-toggle-accordion data-target="#f6">Який тримається пробний період?</button><div id="f6" class="accordion-answer"><p>1–2 місяці для permanent; 3–6 місяців для стажувань з проміжними рев’ю.</p></div></div>
+        </div>
+      </section>
+
+      <section id="reviews" class="mt-12" data-aos="fade-up">
+        <h2 class="display" style="font-size:30px;">Відгуки працівників</h2>
+        <div class="test-grid">
+          <div style="background:var(--panel); padding:16px; border-radius:12px; border:1px solid var(--card-border);">
+            <div style="font-weight:800;">Іван — Senior Barber (3 роки)</div>
+            <div style="color:var(--muted); margin-top:8px;">«Я прийшов як Junior і отримав чіткий план розвитку, наставника та інструменти. Через рік — Mid, ще через рік — Senior. Тут цінують працю й формують кар’єру.»</div>
+            <div style="margin-top:10px; color:var(--muted); font-size:13px;">— Іван</div>
+          </div>
+          <div style="background:var(--panel); padding:16px; border-radius:12px; border:1px solid var(--card-border);">
+            <div style="font-weight:800;">Марина — Receptionist (2 роки)</div>
+            <div style="color:var(--muted); margin-top:8px;">«Гнучкий графік, навчання CRM та дружній колектив — відчуваєш команду та підтримку.»</div>
+            <div style="margin-top:10px; color:var(--muted); font-size:13px;">— Марина</div>
+          </div>
+        </div>
+      </section>
+
+
+
+<section id="contacts" class="relative z-20 mt-12 px-6 md:px-12 lg:px-24" data-aos="fade-up">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-8 items-stretch">
+      <div class="panel p-8 rounded-2xl border shadow-lg flex flex-col justify-between">
+        <div>
+          <h2 class="display-heading text-3xl md:text-4xl lg:text-5xl font-serif leading-tight">Умови праці — що важливо</h2>
+          <p class="mt-4 text-base md:text-lg text-muted max-w-prose">Ми створюємо середовище, де майстерність і турбота про клієнта поєднуються з безпекою та розвитком.</p>
+          <ul class="mt-6 space-y-3 text-muted list-inside pl-4">
+            <li>Модерні робочі місця та преміальне обладнання</li>
+            <li>Стерилізація та контроль гігієни за протоколами</li>
+            <li>Зона для контенту — фотозона, професійне освітлення, підтримка контент-менеджера</li>
+            <li>Навчальна аудиторія для теорії та практики</li>
+            <li>Інструменти та знижки на професійну продукцію</li>
+            <li>Оплачувані стажування, стипендії та конференції</li>
+          </ul>
+        </div>
+
+        <blockquote class="mt-8 p-6 rounded-xl bg-clip-padding bg-opacity-60 border-l-4 border-accent quote">
+          <p class="font-serif text-xl md:text-2xl lg:text-3xl">«Краса — це ремесло, яке потребує пристрасті, дисципліни та можливості зростати щодня.»</p>
+          <footer class="mt-3 text-sm text-muted">— Dreamers Salon · Кар'єра</footer>
+        </blockquote>
+      </div>
+
+      <div class="panel p-8 rounded-2xl border shadow-lg flex flex-col">
+        <div>
+          <h3 class="font-semibold text-xl">Контакти рекрутера</h3>
+          <div class="mt-4 text-muted">
+            <div class="font-medium">Олександра Козак — Talent Lead</div>
+            <a href="mailto:careers@dreamers.com" class="inline-block mt-2 text-accent underline">careers@dreamers.com</a>
+            <div class="mt-2 text-muted">+380 67 123 45 67</div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            <button id="bookBtn" class="action-btn w-full flex items-center justify-center gap-3 py-3 px-4">
+              <i class="fa-solid fa-calendar-check"></i>
+              Записатися на співбесіду
+            </button>
+            <button id="messageBtn" class="action-secondary w-full flex items-center justify-center gap-3 py-3 px-4">
+              <i class="fa-regular fa-message"></i>
+              Поставити питання
+            </button>
+          </div>
+
+          <div class="mt-6 text-sm text-muted">Ми відповідаємо протягом 3 робочих днів.</div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-3">
+          <div class="info-card p-4 rounded-lg text-center">
+            <div class="text-2xl font-semibold">Стажування</div>
+            <div class="text-sm text-muted mt-1">Оплачені, з менторською підтримкою</div>
+          </div>
+          <div class="info-card p-4 rounded-lg text-center">
+            <div class="text-2xl font-semibold">Профорієнтація</div>
+            <div class="text-sm text-muted mt-1">Навчальні курси і воркшопи</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-12 text-muted text-center pb-10">&copy; Dreamers Salon — Кар'єра • Всі права захищені</footer>
+  </div>
+</section>
+
+<!-- Модальне вікно: Записатися на співбесіду / Поставити питання -->
+<div id="modalOverlay" class="modal-overlay hidden" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" aria-label="Закрити модалку">&times;</button>
+    <div class="modal-inner">
+      <header>
+        <h2 id="modalTitle" class="text-2xl font-semibold">Запис на співбесіду • Dreamers Salon</h2>
+        <p class="text-muted mt-2">Заповніть форму нижче — ми зв'яжемося для підтвердження дати та деталей.</p>
+      </header>
+
+      <form id="applyForm" class="mt-6 space-y-4" novalidate>
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="field">
+            <span class="field-label">Ім'я та прізвище</span>
+            <input name="fullname" type="text" required placeholder="Марія Іванова" />
+          </label>
+          <label class="field">
+            <span class="field-label">Телефон</span>
+            <input name="phone" type="tel" required placeholder="+380 67 000 00 00" />
+          </label>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="field">
+            <span class="field-label">Електронна пошта</span>
+            <input name="email" type="email" required placeholder="you@example.com" />
+          </label>
+          <label class="field">
+            <span class="field-label">Бажана позиція</span>
+            <select name="position" required>
+              <option value="">Оберіть позицію</option>
+              <option>Майстер волосся</option>
+              <option>Майстер нігтьового сервісу</option>
+              <option>Косметолог</option>
+              <option>Адміністратор</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Досвід (коротко)</span>
+          <textarea name="experience" rows="4" placeholder="Рік(и), сертифікати, спеціалізації..."></textarea>
+        </label>
+
+        <div class="grid md:grid-cols-2 gap-4 items-end">
+          <label class="field file-field">
+            <span class="field-label">Додати CV (опційно)</span>
+            <input name="cv" type="file" accept=".pdf,.doc,.docx" />
+          </label>
+
+          <div class="text-right">
+            <button type="submit" class="submit-btn">Надіслати заявку</button>
+          </div>
+        </div>
+
+        <div class="text-sm text-muted">Після надсилання ми зв'яжемося телефоном або на пошту для узгодження співбесіди.</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+      
+  <!-- modal root & toast -->
+  <div id="modalRoot" aria-live="polite"></div>
+  <div id="toast"></div>
+
+  <!-- scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=> {
+      if (typeof AOS !== 'undefined') AOS.init({duration:700, once:true, easing:'ease-out-cubic'});
+
+      new Swiper('.bgSlides', {
+        loop:true, effect:'fade', fadeEffect:{crossFade:true}, speed:1200,
+        autoplay:{delay:4800, disableOnInteraction:false}, allowTouchMove:false
+      });
+
+      if (typeof gsap !== 'undefined') {
+        gsap.utils.toArray('main section').forEach(sec=>{
+          gsap.fromTo(sec, {y:18, opacity:0}, {y:0, opacity:1, duration:0.8, ease:'power2.out', scrollTrigger:{trigger:sec, start:'top 85%'}});
+        });
+      }
+    });
+
+    function smoothScrollTo(selector){
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const header = document.querySelector('header.site-header');
+      const offset = header ? header.offsetHeight + 12 : 20;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior:'smooth' });
+    }
+    document.querySelectorAll('button[data-target]').forEach(btn=>{ btn.addEventListener('click', ()=> smoothScrollTo(btn.getAttribute('data-target'))); });
+
+    document.getElementById('heroApply').addEventListener('click', ()=> openApplyModal(''));
+    document.getElementById('openApplyTop').addEventListener('click', ()=> openApplyModal(''));
+    document.getElementById('howApplyBtn')?.addEventListener('click', ()=> openApplyModal(''));
+    document.getElementById('overviewMore')?.addEventListener('click', ()=> smoothScrollTo('#benefits'));
+
+    // header hide/show on scroll
+    (function(){
+      const header = document.getElementById('siteHeader');
+      let last = window.scrollY, ticking=false;
+      window.addEventListener('scroll', ()=> {
+        const current = window.scrollY;
+        if (!ticking) {
+          window.requestAnimationFrame(()=> {
+            if (current > last + 10 && current > 120) header.classList.add('hidden');
+            else if (current < last - 10) header.classList.remove('hidden');
+            last = current;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+    })();
+
+    // modal system
+    (function(){
+      const root = document.getElementById('modalRoot');
+
+      function createModal(html){
+        const backdrop = document.createElement('div');
+        backdrop.className = 'modal-backdrop';
+        backdrop.innerHTML = `<div class="modal-panel" role="dialog" aria-modal="true">${html}</div>`;
+        backdrop.addEventListener('click', (e)=> { if (e.target === backdrop) backdrop.remove(); });
+        root.appendChild(backdrop);
+        backdrop.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click', ()=> backdrop.remove()));
+        return backdrop;
+      }
+
+      function showToast(msg, t=2400){
+        const toastRoot = document.getElementById('toast');
+        const el = document.createElement('div');
+        el.style.background = 'linear-gradient(90deg,#111,#222)';
+        el.style.color = '#fff';
+        el.style.padding = '10px 14px';
+        el.style.borderRadius = '10px';
+        el.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+        el.innerText = msg;
+        toastRoot.appendChild(el);
+        setTimeout(()=> el.style.opacity = '0', t);
+        setTimeout(()=> el.remove(), t+300);
+      }
+      window.showToast = showToast;
+
+      // detailed vacancy data (expanded content for each "Детальніше")
+      const details = {
+        senior: {
+          title: 'Senior Barber — Dreamers Salon (Київ)',
+          facts: 'Локація: Київ • Рівень: Senior • Тип: Повний день / Контракт • Зарплата: 30 000 — 60 000 грн (ставка + бонуси)',
+          long: [
+            'Senior Barber — це позиція лідера якості та стандартизації. Ви будете не тільки виконувати преміальні послуги, але і формувати стандарти обслуговування салону, навчати junior-майстрів, брати участь у створенні контенту та у внутрішніх тренінгах.',
+            'Ми очікуємо високий рівень технічних навичок (fade, scissor-over-comb, clipper artistry), розуміння доглядових продуктів і вміння складати індивідуальні рекомендації клієнту.',
+            'У ролі Senior ви будете проводити демонстрації, брати участь у фотосесіях, формувати кейси та давати фідбек молодшим колегам. Також важливими є управлінські навички: планування робочого дня та підтримка клієнтського досвіду.'
+          ],
+          responsibilities: [
+            'Проведення персоналізованих консультацій і складних стрижок',
+            'Формування та підтримка технічних стандартів салону',
+            'Менторство і проведення навчальних сесій для junior-майстрів',
+            'Участь у контент-проектах (фотосесії, відео, кейси)'
+          ],
+          requirements_must: [
+            '3+ роки професійного досвіду у чоловічих стрижках',
+            'Володіння техніками fade, scissor-over-comb, clipper work',
+            'Комунікабельність і клієнтоорієнтованість'
+          ],
+          requirements_nice: [
+            'Наявність портфоліо і кейсів',
+            'Досвід у навчанні або виступах',
+            'Особиста клієнтська база'
+          ],
+          offers: [
+            'Оплачувані тренінги 2 рази на квартал',
+            'Бонусна програма за продажі і утримання клієнтів',
+            'Гнучкий графік і участь у конференціях',
+            'Підтримка у створенні контент-портфоліо'
+          ],
+          career: [
+            ['Junior Barber','6–12 міс.','clipper work, basic fades','80% retention'],
+            ['Mid Barber','12–24 міс.','advanced techniques','sales + repeat clients'],
+            ['Senior Barber','12–36 міс.','mentorship','team performance'],
+            ['Lead / Trainer','Індивідуально','управління, навчання','regional KPIs']
+          ],
+          faq: [
+            {q:'Чи є пробний період?', a:'Так, зазвичай 1–2 місяці з регулярним фідбеком.'},
+            {q:'Чи оплачуються зовнішні курси?', a:'Більшість зовнішніх курсів покриває салон частково або повністю при виконанні KPI.'},
+            {q:'Чи потрібна особиста база клієнтів?', a:'Не обов’язково, але наявність бази — сильна перевага.'}
+          ]
+        },
+
+        junior: {
+          title: 'Junior Barber / Apprentice — Програма наставництва',
+          facts: 'Київ • Junior • Часткова/повна • 12 000—22 000 грн (стипендія/ставка + бонуси)',
+          long: [
+            'Програма Junior — це інтенсивне навчання в рамках робочого процесу. Ми дбаємо про практичні навички: від базових стрижок до технік роботи з інструментом.',
+            'Кожному Junior прикріплюється ментор, проводяться щотижневі рев’ю та тестові завдання з оцінкою прогресу.',
+            'Програма включає також блоки з клієнтської комунікації, основ продажів та базового контенту.'
+          ],
+          responsibilities: [
+            'Підготовка робочого місця і асистування senior-майстрам',
+            'Виконання простих стрижок під супервізією',
+            'Участь у тренінгах і виконання тестових завдань'
+          ],
+          requirements_must: [
+            'Базові навички стрижки',
+            'Пунктуальність і мотивація вчитися',
+            'Готовність до швидкого зворотного зв\'язку'
+          ],
+          requirements_nice: [
+            'Курси barber-school',
+            'Початкове портфоліо або фото робіт'
+          ],
+          offers: [
+            'Оплачуване стажування або стипендія',
+            'Поступове підвищення ставки за виконання KPI',
+            'Знижки на інструменти і продукцію'
+          ],
+          career: [
+            ['Trainee','3–6 міс.','базові стрижки','70% позитивних відгуків'],
+            ['Junior','6–12 міс.','clipper work','80% retention']
+          ],
+          faq: [
+            {q:'Скільки триває навчання?', a:'Стандартно 3–6 місяців, залежно від прогресу.'},
+            {q:'Чи дають інструменти?', a:'Базовий комплект на період стажування — так.'}
+          ]
+        },
+
+        manager: {
+          title: 'Salon Manager — Керівник салону',
+          facts: 'Київ • Manager • 35 000—70 000 грн + KPI',
+          long: [
+            'Менеджер салону — операційна та стратегічна роль. Ви відповідатимете за планування графіку, бюджетування, підбір і мотивацію команди, а також за якість сервісу.',
+            'Роль передбачає роботу з CRM, моніторинг KPI та ініціативи по підвищенню клієнтського досвіду.',
+            'Також менеджер взаємодіє з маркетингом та content team задля просування послуг і підтримки майстрів.'
+          ],
+          responsibilities: [
+            'Планування операційної діяльності салону',
+            'Рекрутинг і адаптація персоналу',
+            'Бюджетування та звітність',
+            'Співпраця з маркетингом та аналітика KPI'
+          ],
+          requirements_must: [
+            'Досвід управління (2+ роки)',
+            'Розуміння CRM та процесів салону',
+            'Аналітичні та лідерські навички'
+          ],
+          requirements_nice: [
+            'Досвід масштабування точки або мережі',
+            'Знання в галузі beauty-індустрії'
+          ],
+          offers: [
+            'Висока ставка + бонуси за виконання KPI',
+            'Навчання лідерству та управлінню',
+            'Можливість кар\'єрного росту до регіонального менеджера'
+          ],
+          career: [
+            ['Manager','1–3 роки','управління','profit KPIs'],
+            ['Regional Manager','3+ роки','масштабування','region KPIs']
+          ],
+          faq: [
+            {q:'Який графік менеджера?', a:'Гнучкий залежно від операційних потреб; можливі ранкові або вечірні зміни.'},
+            {q:'Чи потрібно мати досвід у салонній сфері?', a:'Бажано, але ми розглядаємо кандидатів з суміжним досвідом управління.'}
+          ]
+        },
+
+        reception: {
+          title: 'Receptionist / Guest Relations',
+          facts: 'Київ • Entry • 10 000—18 000 грн',
+          long: [
+            'Receptionist — перший контакт клієнта і ключовий елемент клієнтського досвіду. Ви опікуєтесь бронюваннями, приходами, координацією майстрів та базовим upsell.',
+            'Роль вимагає комфортного володіння CRM, клієнтоорієнтованості та вміння працювати в стресових ситуаціях.',
+            'Ми даємо навчання по CRM, технікам продажів та стандартам обслуговування.'
+          ],
+          responsibilities: [
+            'Обробка дзвінків і записів через CRM',
+            'Координація робочого дня майстрів',
+            'Upsell продукції та пакунків',
+            'Підтримка клієнтів до і після послуги'
+          ],
+          requirements_must: [
+            'Комунікабельність і клієнтоорієнтованість',
+            'Базовий досвід роботи з CRM',
+            'Професійна поведінка та презентабельність'
+          ],
+          requirements_nice: [
+            'Знання англійської на розмовному рівні',
+            'Досвід продажів у retail/beauty'
+          ],
+          offers: [
+            'Гнучкий графік і бонуси з продажів',
+            'Тренінги по CRM і клієнтському сервісу',
+            'Кар\'єрне зростання до Guest Relations Lead'
+          ],
+          career: [
+            ['Receptionist','6–24 міс.','комунікація','customer satisfaction']
+          ],
+          faq: [
+            {q:'Чи потрібно знати CRM?', a:'Базове знання бажане — ми проводимо внутрішні тренінги.'},
+            {q:'Чи є нічні зміни?', a:'Можливі зміни відповідно до графіку студії.'}
+          ]
+        },
+
+        trainee: {
+          title: 'Trainee / Barber Intern',
+          facts: 'Київ • Trainee • 3–6 міс. • Стипендія',
+          long: [
+            'Стажування для тих, хто хоче інтенсивно увійти в професію. Комбінація теорії з практикою під наглядом менторів.',
+            'Програма включає щоденні практичні заняття, тестові кейси, роботу на моделях і оцінювання прогресу.',
+            'Ми надаємо базовий інструментарій на час стажування та доступ до внутрішніх тренінгів.'
+          ],
+          responsibilities: [
+            'Відпрацювання базових технік під наглядом',
+            'Підтримка робочого місця та допомога команді',
+            'Виконання тестових завдань і участь у рев’ю'
+          ],
+          requirements_must: [
+            'Випуск barber-курсу або базові навички',
+            'Бажання інтенсивно вчитися',
+            'Пунктуальність і відповідальність'
+          ],
+          requirements_nice: [
+            'Початкове портфоліо',
+            'Готовність до гнучкого графіку'
+          ],
+          offers: [
+            'Оплачуване стажування, стипендія за прогрес',
+            'Менторський супровід і шанс на перехід в штат',
+            'Знижки на продукцію і інструменти'
+          ],
+          career: [
+            ['Trainee','3–6 міс.','базові навички','70% positive'],
+            ['Junior','6–12 міс.','clipper work','80% retention']
+          ],
+          faq: [
+            {q:'Чи оплачуване стажування?', a:'Так, у вигляді стипендії та бонусів за прогрес.'},
+            {q:'Чи дають інструменти?', a:'Базовий комплект на період стажування — так.'}
+          ]
+        },
+
+        grooming: {
+          title: 'Grooming Specialist — VIP Sessions',
+          facts: 'Київ • Specialist • VIP-сервіс • 45 000—85 000 грн (комісії + VIP fee)',
+          long: [
+            'Grooming Specialist — експерт для преміальної клієнтури. Позиція передбачає високий рівень персоналізації сервісу, консультування по догляду і продажу пакетних послуг.',
+            'Робота включає формат VIP-сесій, індивідуальні програми догляду, виїзні кейси і тісну співпрацю з контент-командою для просування преміальних послуг.',
+            'Спеціаліст відповідає за формування лояльності VIP-клієнтів, якість обслуговування та розвиток ексклюзивних пропозицій.'
+          ],
+          responsibilities: [
+            'Проведення VIP-сесій та персональних консультацій',
+            'Розробка пакетних пропозицій та програм лояльності',
+            'Індивідуальні рекомендації по догляду'
+          ],
+          requirements_must: [
+            'Досвід у роботі з преміум-клієнтами',
+            'Відпрацьовані техніки grooming і доглядових процедур',
+            'Сильні комунікаційні навички'
+          ],
+          requirements_nice: [
+            'Портфоліо з VIP-кейсами',
+            'Досвід у продажах преміум-продукції'
+          ],
+          offers: [
+            'Високий фікс + комісійні, премії за VIP-retention',
+            'Підтримка у персональному брендуванні і контенті',
+            'Участь у міжнародних програмах'
+          ],
+          career: [
+            ['Specialist','необмежено','VIP service','client retention'],
+            ['Head of VIP','Індивідуально','стратегія, розвиток','VIP KPIs']
+          ],
+          faq: [
+            {q:'Чи передбачені виїзди?', a:'Так, можливі виїзні сесії для VIP-клієнтів.'},
+            {q:'Чи є вимоги до портфоліо?', a:'Портфоліо бажане; ми також допомагаємо з контентом.'}
+          ]
+        }
+      };
+
+      // open detail modal
+      document.body.addEventListener('click', (e)=>{
+        const btn = e.target.closest('[data-open-detail]');
+        if (!btn) return;
+        const key = btn.getAttribute('data-key') || 'trainee';
+        const d = details[key];
+        if (!d) return;
+
+        // build long HTML
+        const html = `
+          <div style="display:flex; gap:18px; align-items:flex-start;">
+            <div style="flex:1;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <h2 class="display" style="margin:0 0 6px;">${d.title}</h2>
+                  <div style="color:var(--muted);">${d.facts}</div>
+                </div>
+                <div><button class="nav-btn" data-close>Закрити</button></div>
+              </div>
+
+              <div style="margin-top:12px; color:var(--muted);">
+                ${d.long.map(p => `<p style="margin-top:8px;">${p}</p>`).join('')}
+              </div>
+
+              <h4 style="margin-top:14px;">Обов'язки</h4>
+              <ul style="color:var(--muted); margin-left:18px;">
+                ${d.responsibilities ? d.responsibilities.map(li=>`<li>${li}</li>`).join('') : ''}
+              </ul>
+
+              <h4 style="margin-top:12px;">Вимоги</h4>
+              <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <div style="background:rgba(255,255,255,0.02); padding:10px; border-radius:8px; border:1px solid var(--card-border); min-width:200px;">
+                  <div style="font-weight:700;">Обов'язково</div>
+                  <ul style="color:var(--muted); margin-left:14px; margin-top:8px;">
+                    ${d.requirements_must ? d.requirements_must.map(it=>`<li>${it}</li>`).join('') : ''}
+                  </ul>
+                </div>
+                <div style="background:rgba(255,255,255,0.02); padding:10px; border-radius:8px; border:1px solid var(--card-border); min-width:200px;">
+                  <div style="font-weight:700;">Перевагою</div>
+                  <ul style="color:var(--muted); margin-left:14px; margin-top:8px;">
+                    ${d.requirements_nice ? d.requirements_nice.map(it=>`<li>${it}</li>`).join('') : ''}
+                  </ul>
+                </div>
+              </div>
+
+              <h4 style="margin-top:12px;">Що ми пропонуємо</h4>
+              <ul style="color:var(--muted); margin-left:18px;">
+                ${d.offers ? d.offers.map(it=>`<li>${it}</li>`).join('') : ''}
+              </ul>
+
+              <h4 style="margin-top:12px;">Кар'єрна траєкторія</h4>
+              <div style="overflow:auto; border:1px solid rgba(255,255,255,0.03); padding:8px; border-radius:8px;">
+                <table style="width:100%; color:var(--muted); border-collapse:collapse;">
+                  <thead><tr><th style="text-align:left; padding:8px;">Рівень</th><th style="text-align:left; padding:8px;">Тривалість</th><th style="text-align:left; padding:8px;">Навички</th><th style="text-align:left; padding:8px;">KPI</th></tr></thead>
+                  <tbody>
+                    ${d.career ? d.career.map(r=>`<tr style="border-top:1px solid rgba(255,255,255,0.03);"><td style="padding:8px;">${r[0]}</td><td style="padding:8px;">${r[1]}</td><td style="padding:8px;">${r[2]}</td><td style="padding:8px;">${r[3]}</td></tr>`).join('') : ''}
+                  </tbody>
+                </table>
+              </div>
+
+              <h4 style="margin-top:12px;">FAQ по позиції</h4>
+              <div style="display:grid; gap:8px; margin-top:8px;">
+                ${d.faq ? d.faq.map((f, idx)=>`
+                  <div style="background:rgba(255,255,255,0.02); padding:10px; border-radius:8px; border:1px solid var(--card-border);">
+                    <button class="nav-btn" data-toggle-acc data-target="acc-${key}-${idx}" aria-expanded="false">${f.q}</button>
+                    <div id="acc-${key}-${idx}" class="accordion-answer" style="margin-top:8px;"><div style="color:var(--muted);">${f.a}</div></div>
+                  </div>`).join('') : ''}
+              </div>
+            </div>
+
+            <aside style="width:320px;">
+              <div class="modal-facts">
+                <div style="font-weight:800;">Швидкі facts</div>
+                <div style="color:var(--muted); margin-top:8px;">${d.facts}</div>
+                <div style="margin-top:12px; display:flex; gap:8px;">
+                  <button class="nav-cta" data-close data-open-apply data-vac="${d.title}">Подати заявку</button>
+                  <button class="nav-btn" data-close>Закрити</button>
+                </div>
+                <div style="margin-top:12px; color:var(--muted); font-size:13px;">Контакт: <a href="mailto:careers@dreamers.com" style="color:var(--accent);">careers@dreamers.com</a></div>
+              </div>
+            </aside>
+          </div>
+        `;
+
+        const modal = createModal(html);
+
+        // attach accordion toggles inside modal
+        setTimeout(()=> {
+          modal.querySelectorAll('[data-toggle-acc]').forEach(btn=>{
+            btn.addEventListener('click', ()=>{
+              const id = btn.getAttribute('data-target');
+              const el = modal.querySelector('#' + id);
+              if (!el) return;
+              const isOpen = el.classList.contains('accordion-open');
+              modal.querySelectorAll('.accordion-answer').forEach(a=>{ if (a !== el) { a.classList.remove('accordion-open'); a.style.maxHeight = null; }});
+              if (!isOpen){ el.classList.add('accordion-open'); el.style.maxHeight = el.scrollHeight + 'px'; btn.setAttribute('aria-expanded','true'); }
+              else { el.classList.remove('accordion-open'); el.style.maxHeight = null; btn.setAttribute('aria-expanded','false'); }
+            });
+          });
+        }, 40);
+      });
+
+      // apply modal
+      window.openApplyModal = function(vacancy=''){
+        const html = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <h3 class="display" style="margin:0;">Подати заявку ${vacancy ? '— ' + vacancy : ''}</h3>
+              <div style="color:var(--muted); margin-top:6px;">Залиште резюме і мотиваційне повідомлення — ми зв'яжемося протягом 3 робочих днів.</div>
+            </div>
+            <button class="nav-btn" data-close>Закрити</button>
+          </div>
+
+          <form id="applyForm" style="margin-top:12px; display:grid; gap:8px;">
+            <input type="hidden" name="vacancy" value="${vacancy}" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <input name="fullname" placeholder="Повне ім'я *" required class="p-3 rounded bg-transparent" />
+              <input name="phone" placeholder="Телефон *" required class="p-3 rounded bg-transparent" />
+              <input name="email" placeholder="Email *" type="email" required class="p-3 rounded bg-transparent" />
+              <input name="linked" placeholder="Посилання на портфоліо / Instagram" class="p-3 rounded bg-transparent" />
+            </div>
+            <div>
+              <label style="color:var(--muted); font-size:13px;">Резюме (pdf, doc, docx)</label>
+              <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx" style="display:block; margin-top:6px;" />
+            </div>
+            <textarea name="message" rows="5" placeholder="Мотиваційне повідомлення" class="p-3 rounded bg-transparent"></textarea>
+            <label style="display:flex; gap:8px; align-items:center;"><input type="checkbox" name="consent" required /> <span style="color:var(--muted);">Згода на обробку даних *</span></label>
+            <div style="display:flex; gap:8px;">
+              <button class="nav-cta" id="submitApply">Надіслати заявку</button>
+              <button class="nav-btn" data-close>Відмінити</button>
+            </div>
+            <div id="applyMsg" style="color:var(--muted); margin-top:8px;"></div>
+          </form>
+        `;
+        const m = createModal(html);
+
+        setTimeout(()=>{
+          const form = m.querySelector('#applyForm');
+          m.querySelector('#submitApply').addEventListener('click', (ev)=>{
+            ev.preventDefault();
+            const fullname = form.fullname.value.trim();
+            const phone = form.phone.value.trim();
+            const email = form.email.value.trim();
+            const consent = form.consent.checked;
+            if (!fullname || !phone || !email || !consent) { showToast('Заповніть обов\'язкові поля', 2200); return; }
+            const submit = ev.target;
+            submit.disabled = true; submit.innerText = 'Відправляємо...';
+            setTimeout(()=> {
+              submit.disabled = false; submit.innerText = 'Надіслати заявку';
+              m.querySelector('#applyMsg').innerText = 'Дякуємо — ваша заявка отримана.';
+              showToast('Заявка успішно надіслана', 2000);
+            }, 1100);
+          });
+        }, 20);
+      };
+
+      // delegate open apply
+      document.body.addEventListener('click', (e)=>{
+        const btn = e.target.closest('[data-open-apply]');
+        if (!btn) return;
+        const vac = btn.getAttribute('data-vac') || '';
+        document.querySelectorAll('.modal-backdrop').forEach(md=>md.remove());
+        openApplyModal(vac);
+      });
+
+      // booking and messaging buttons
+      document.getElementById('bookBtn')?.addEventListener('click', ()=>{
+        const html = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div><h3 class="display" style="margin:0;">Запис на співбесіду</h3><div style="color:var(--muted); margin-top:6px;">Виберіть дату та час — ми підтверджуємо дзвінком.</div></div>
+            <button class="nav-btn" data-close>Закрити</button>
+          </div>
+          <div style="margin-top:12px; display:grid; gap:8px;">
+            <input type="date" class="p-3 rounded" />
+            <input type="time" class="p-3 rounded" />
+            <div style="display:flex; gap:8px;"><button class="nav-cta" data-close>Підтвердити</button><button class="nav-btn" data-close>Скасувати</button></div>
+          </div>`;
+        createModal(html);
+      });
+
+      document.getElementById('messageBtn')?.addEventListener('click', ()=>{
+        const html = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div><h3 class="display" style="margin:0;">Поставити питання</h3><div style="color:var(--muted); margin-top:6px;">Напишіть питання рекрутеру — ми відповімо.</div></div>
+            <button class="nav-btn" data-close>Закрити</button>
+          </div>
+          <form style="margin-top:12px; display:grid; gap:8px;">
+            <input type="email" placeholder="Email *" required class="p-3 rounded" />
+            <textarea placeholder="Ваше питання *" required class="p-3 rounded" rows="5"></textarea>
+            <div style="display:flex; gap:8px;"><button class="nav-cta" data-close>Відправити</button><button class="nav-btn" data-close>Скасувати</button></div>
+          </form>`;
+        createModal(html);
+      });
+
+      // ESC to close
+      document.addEventListener('keydown', (e)=> { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop').forEach(md=>md.remove()); });
+    })();
+
+    // FAQ accordion
+    (function(){
+      document.body.addEventListener('click', (e)=>{
+        const btn = e.target.closest('[data-toggle-accordion]');
+        if (!btn) return;
+        const target = document.querySelector(btn.getAttribute('data-target'));
+        if (!target) return;
+        const wasOpen = target.classList.contains('accordion-open');
+        const root = btn.closest('.faq-grid') || document;
+        root.querySelectorAll('.accordion-answer').forEach(a=>{ if (a !== target) { a.classList.remove('accordion-open'); a.style.maxHeight = null; }});
+        if (!wasOpen){ target.classList.add('accordion-open'); target.style.maxHeight = target.scrollHeight + 'px'; }
+        else { target.classList.remove('accordion-open'); target.style.maxHeight = null; }
+      });
+    })();
+  </script>
+
+<style id="dark-modal-styles">
+/* Вбудований CSS для чорного фону і білого тексту в модалках */
+[role="dialog"], .modal, .modal-content, .modal__content, .dialog, .create-modal, .dark-modal {
+  background: #000 !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7) !important;
+}
+
+/* Інпути/селект/textarea всередині модалки */
+[role="dialog"] input, [role="dialog"] select, [role="dialog"] textarea,
+.modal input, .modal-content input, .dark-modal input, .dark-modal select, .dark-modal textarea {
+  background: #0b0b0b !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  padding: 10px !important;
+  border-radius: 8px !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Плейсхолдери */
+[role="dialog"] ::placeholder, .dark-modal ::placeholder { color: rgba(255,255,255,0.45) !important; }
+
+/* Кнопки */
+[role="dialog"] .nav-btn, .modal .nav-btn, .dark-modal .nav-btn {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+}
+[role="dialog"] .nav-cta, .modal .nav-cta, .dark-modal .nav-cta {
+  background: #fff !important;
+  color: #000 !important;
+  border: none !important;
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+}
+
+/* Заголовки всередині модалки */
+[role="dialog"] h1, [role="dialog"] h2, [role="dialog"] h3,
+.dark-modal h1, .dark-modal h2, .dark-modal h3 {
+  color: #fff !important;
+  margin: 0 !important;
+}
+
+/* Дрібні адаптивні поліпшення */
+@media (max-width:520px){
+  [role="dialog"], .dark-modal { padding: 12px !important; border-radius: 10px !important; }
+}
+</style>
+
+
+
+</body>
+</html>
